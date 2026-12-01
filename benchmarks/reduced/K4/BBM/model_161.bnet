@@ -1,0 +1,14 @@
+targets, factors
+v_AhR, ((!v_IRF4 & v_STAT6 & ((!v_KLF4 & v_PU1_b1) | v_KLF4) & v_NCOR2) | (v_IRF4 & v_STAT6 & !((!v_KLF4 & v_PU1_b1) | v_KLF4) & !v_CSF2) | (v_IRF4 & v_STAT6 & ((!v_KLF4 & v_PU1_b1) | v_KLF4) & !v_NCOR2 & !v_CSF2) | (v_IRF4 & v_STAT6 & ((!v_KLF4 & v_PU1_b1) | v_KLF4) & v_NCOR2))
+v_CSF2, v_CSF2
+v_IL4, v_IL4
+v_IRF4, ((!v_AhR & v_IRF4 & v_CSF2 & v_PU1_b1 & v_PU1_b2 & v_STAT6) | v_AhR)
+v_IRF8, ((!v_KLF4 & v_PU1_b1 & !v_NCOR2) | (v_KLF4 & !v_NCOR2))
+v_KLF4, ((!v_CSF2 & v_PU1_b1) | (v_CSF2 & v_IRF8 & v_STAT6))
+v_MAFB, ((!v_AhR & !(v_MAFB & v_PU1_b1) & v_IRF8 & !v_PU1_b1) | (!v_AhR & !(v_MAFB & v_PU1_b1) & v_IRF8 & v_PU1_b1 & !v_PU1_b2) | (!v_AhR & v_MAFB & v_PU1_b1 & !v_PU1_b2))
+v_NCOR2, ((!v_AhR & !v_IRF4 & v_STAT6) | (!v_AhR & v_IRF4) | v_AhR)
+v_PU1_b1, ((!v_PU1_b1 & !v_STAT6 & v_CSF2) | (!v_PU1_b1 & v_STAT6) | (v_PU1_b1 & !v_PU1_b2 & !v_STAT6 & v_CSF2) | (v_PU1_b1 & !v_PU1_b2 & v_STAT6) | (v_PU1_b1 & v_PU1_b2))
+v_PU1_b2, (v_PU1_b1 & v_STAT6 & v_CSF2)
+v_STAT3_b1, ((!v_STAT3_b1 & v_IL4) | (v_STAT3_b1 & !v_STAT3_b2 & v_IL4) | (v_STAT3_b1 & v_STAT3_b2))
+v_STAT3_b2, (v_STAT3_b1 & v_IL4 & !(((!v_KLF4 & v_PU1_b1) | v_KLF4) & !(v_IRF4 & v_PU1_b1 & v_CSF2)))
+v_STAT6, v_IL4

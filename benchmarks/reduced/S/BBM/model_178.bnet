@@ -1,0 +1,21 @@
+targets, factors
+v_AP_1, (v_Syk & v_RAS)
+v_Ag_b1, v_Ag_b1
+v_Ag_b2, (v_Ag_b1 & v_Ag_b2)
+v_Btk, (v_Lyn & v_Syk)
+v_DAG, (v_PIP2 & v_PLCG1)
+v_Elk_1, ((!v_RAS & v_Syk) | v_RAS)
+v_FceRI_IgE, (v_Ag_b1 & v_Lyn)
+v_FcgRIIB, (v_Ag_b1 & v_Ag_b2)
+v_FcgRIIB_P, (v_FcgRIIB & v_Lyn)
+v_GRB2_SOS, (v_Syk & !v_RAS & !v_FcgRIIB_P)
+v_Gab2, (!v_Lyn & v_LAT2)
+v_IP3, (v_PIP2 & v_PLCG1)
+v_LAT2, (v_Lyn & v_Syk)
+v_Lyn, (!v_cCbl & v_Lyn)
+v_PIP2, v_PIP2
+v_PIP3, (v_Gab2 & v_PIP2 & !v_FcgRIIB_P)
+v_PLCG1, (v_Btk & v_Syk)
+v_RAS, ((!v_GRB2_SOS & v_DAG) | v_GRB2_SOS)
+v_Syk, ((!v_cCbl & !v_RAS & v_FceRI_IgE & v_Lyn) | (!v_cCbl & v_RAS & !v_FceRI_IgE & v_Syk) | (!v_cCbl & v_RAS & v_FceRI_IgE & !v_Lyn & v_Syk) | (!v_cCbl & v_RAS & v_FceRI_IgE & v_Lyn))
+v_cCbl, v_cCbl

@@ -1,0 +1,27 @@
+targets, factors
+v_AKT, (v_PI3K & !v_p53)
+v_DNA_damage, v_DNA_damage
+v_EGFR, ((v_EGFR_stimulus & !(v_PKC | v_GRB2)) | (v_ERK & !(v_PKC | v_GRB2)))
+v_EGFR_stimulus, v_EGFR_stimulus
+v_ERK, v_MEK1_2
+v_FGFR3, (v_FGFR3_stimulus & !(v_PKC | v_GRB2))
+v_FGFR3_stimulus, v_FGFR3_stimulus
+v_FRS2, (v_FGFR3 & !(v_GRB2 | v_ERK))
+v_GRB2, (v_EGFR | v_TGFBR | v_FRS2)
+v_JNK, ((v_DNA_damage & v_MAP3K1_3) | (v_TGFBR & !v_MSK) | (v_MAP3K1_3 & v_MTK1) | (v_TGFBR & v_MAP3K1_3) | (v_MAP3K1_3 & !v_MSK) | (v_TGFBR & v_MTK1) | (v_TGFBR & v_DNA_damage) | (v_DNA_damage & v_MTK1) | (v_MTK1 & !v_MSK) | (v_DNA_damage & !v_MSK))
+v_MAP3K1_3, v_RAS
+v_MDM2, ((v_AKT & !v_MYC) | (v_p53 & !v_MYC))
+v_MEK1_2, ((v_RAF & !(v_p38 | v_JNK)) | (v_MAP3K1_3 & !(v_p38 | v_JNK)))
+v_MSK, (v_p38 | v_ERK)
+v_MTK1, (v_p53 | v_TGFBR)
+v_MYC, ((v_MSK & v_AKT) | (v_MSK & v_p38))
+v_PI3K, (v_PI3K | v_GRB2 | (v_RAS & v_SOS))
+v_PKC, v_PLCG
+v_PLCG, (v_EGFR | v_FGFR3)
+v_RAF, ((v_PKC & !(v_ERK | v_AKT)) | (v_RAS & !(v_ERK | v_AKT)))
+v_RAS, (v_SOS | v_PLCG)
+v_SOS, (v_GRB2 & !v_ERK)
+v_TGFBR, v_TGFBR_stimulus
+v_TGFBR_stimulus, v_TGFBR_stimulus
+v_p38, ((v_MAP3K1_3 & v_MTK1) | (v_TGFBR & !v_MSK) | (v_DNA_damage & v_MAP3K1_3) | (v_MAP3K1_3 & !v_MSK) | (v_TGFBR & v_MAP3K1_3) | (v_DNA_damage & !v_MSK) | (v_TGFBR & v_MTK1) | (v_TGFBR & v_DNA_damage) | (v_MTK1 & !v_MSK) | (v_DNA_damage & v_MTK1))
+v_p53, ((v_p38 & !v_MDM2) | (v_DNA_damage & !v_MDM2) | (v_DNA_damage & v_p38))

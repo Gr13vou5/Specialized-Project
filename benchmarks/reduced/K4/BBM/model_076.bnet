@@ -1,0 +1,12 @@
+targets, factors
+v_DNAD, v_DNAD
+v_E2F, ((((v_E2F & !((v_Hypoxia & !v_DNAD) | v_DNAD)) | !((v_Hypoxia & !v_DNAD) | v_DNAD | v_IL6 | v_NFkB | (v_cJun & v_cFos))) & ((v_E2F & !((v_Hypoxia & !v_DNAD) | v_DNAD)) | !((v_Hypoxia & !v_DNAD) | v_DNAD) | !((v_Hypoxia & !v_DNAD) | v_DNAD | v_IL6 | v_NFkB | (v_cJun & v_cFos)))) | (v_E2F & ((v_E2F & !((v_Hypoxia & !v_DNAD) | v_DNAD)) | !((v_Hypoxia & !v_DNAD) | v_DNAD) | !((v_Hypoxia & !v_DNAD) | v_DNAD | v_IL6 | v_NFkB | (v_cJun & v_cFos)))))
+v_Hypoxia, v_Hypoxia
+v_IKK, ((v_IL6 & !v_STAT3) | v_IRAK | v_DNAD)
+v_IL6, (v_NFkB | v_IL6)
+v_IRAK, (v_IRAK | v_NFkB)
+v_IkB, ((v_NFkB & !(v_IKK & v_DNAD)) | (v_IkB & !(v_IKK & v_DNAD)))
+v_NFkB, (v_IKK & !v_IkB)
+v_STAT3, ((v_IL6 & !v_STAT3) | (v_cFos & v_cJun))
+v_cFos, (v_STAT3 | v_IL6 | (v_IRAK & !(v_cJun & v_cFos)))
+v_cJun, (v_cFos & (v_IL6 | (v_IRAK & !(v_cJun & v_cFos))))

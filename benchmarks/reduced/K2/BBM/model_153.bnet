@@ -1,0 +1,11 @@
+targets, factors
+v_AKT, v_RTK
+v_E2F, v_cycE
+v_FOXO3, (!v_RTK | (v_RTK & !v_AKT))
+v_GFs, v_GFs
+v_Proliferation_b1, ((!v_E2F & !v_mTORC1 & v_Proliferation_b1 & v_Proliferation_b2) | (!v_E2F & v_mTORC1 & !v_S6K & v_Proliferation_b1 & v_Proliferation_b2) | (!v_E2F & v_mTORC1 & v_S6K) | v_E2F)
+v_Proliferation_b2, (v_E2F & v_mTORC1 & v_S6K & v_Proliferation_b1)
+v_RTK, ((!v_RTK & !v_FOXO3 & !v_S6K & v_GFs) | (!v_RTK & v_FOXO3 & v_GFs) | (v_RTK & v_FOXO3 & v_GFs))
+v_S6K, v_mTORC1
+v_cycE, ((!v_FOXO3 & !v_AKT & v_E2F) | (!v_FOXO3 & v_AKT) | (v_FOXO3 & v_E2F))
+v_mTORC1, v_AKT

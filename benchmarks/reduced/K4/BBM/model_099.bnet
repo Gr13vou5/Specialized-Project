@@ -1,0 +1,8 @@
+targets, factors
+v_Efg1_active, ((!v_pH & !v_Farnesol & v_Temperature & (!v_Efg1_active | (v_Efg1_active & !v_Nrg1_HAGs))) | (v_pH & (!v_Efg1_active | (v_Efg1_active & !v_Nrg1_HAGs))))
+v_Farnesol, v_Farnesol
+v_NRG1_T, ((!v_pH & !(!v_Farnesol & v_Temperature) & v_Nrg1_HAGs) | (!v_pH & !(!v_Farnesol & v_Temperature) & !v_Nrg1_HAGs & v_hyphal_initiation) | (!v_pH & !v_Farnesol & v_Temperature & !v_Efg1_active & v_Nrg1_HAGs) | (!v_pH & !v_Farnesol & v_Temperature & !v_Efg1_active & !v_Nrg1_HAGs & v_hyphal_initiation) | (!v_pH & !v_Farnesol & v_Temperature & v_Efg1_active & v_hyphal_initiation) | (v_pH & !v_Efg1_active & v_Nrg1_HAGs) | (v_pH & !v_Efg1_active & !v_Nrg1_HAGs & v_hyphal_initiation) | (v_pH & v_Efg1_active & v_hyphal_initiation))
+v_Nrg1_HAGs, (v_NRG1_T & v_Nrg1_HAGs)
+v_Temperature, v_Temperature
+v_hyphal_initiation, v_hyphal_initiation
+v_pH, v_pH

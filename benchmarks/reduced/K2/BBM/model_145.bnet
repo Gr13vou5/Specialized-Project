@@ -1,0 +1,15 @@
+targets, factors
+v_ASK1, (v_UVB & !v_Akt & !v_Melanin)
+v_Akt, (v_EGFR & !v_PTEN)
+v_EGFR, (v_UVB & !v_Melanin)
+v_ERK, (v_EGFR & !v_ERK & !v_Akt & !v_ASK1)
+v_ERK_m, ((v_PKC | v_Ras_m) & v_PI3K_m)
+v_IL_1, (v_UVB & !v_Melanin)
+v_Melanin, (v_ERK_m & v_PI3K_m)
+v_P53, (!v_Akt & (v_ERK | v_ASK1))
+v_PI3K_m, ((v_PKC | v_Ras_m) & !v_cAMP)
+v_PKC, (v_IL_1 | v_P53)
+v_PTEN, ((v_Melanin & !v_Akt & !v_ERK) | (!v_Melanin & !v_UVB & !v_Akt & !v_ERK))
+v_Ras_m, (((v_IL_1 | v_P53) & !v_ERK_m) | v_cAMP)
+v_UVB, v_UVB
+v_cAMP, (!v_cAMP & (v_Akt | v_IL_1 | v_P53))

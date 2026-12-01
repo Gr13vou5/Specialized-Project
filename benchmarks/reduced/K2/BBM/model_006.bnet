@@ -1,0 +1,16 @@
+targets, factors
+v_AKAP12, v_AKAP12
+v_Cdc42_Rac1, (v_PI3K & !v_PTEN & v_Grb2)
+v_DUSP1, v_DUSP1
+v_EGF, v_EGF
+v_EGFR, (v_Cdc42_Rac1 | v_Erk | v_EGF)
+v_Erk, (v_Cdc42_Rac1 | v_Raf)
+v_Fak, (v_Erk & v_Cdc42_Rac1 & v_PAI_1 & v_Grb2 & !v_PTEN)
+v_Grb2, v_Shc
+v_HGF, v_HGF
+v_MET, v_HGF
+v_PAI_1, v_PAI_1
+v_PI3K, (v_MET | (v_EGFR & v_Fak))
+v_PTEN, v_PTEN
+v_Raf, (v_Grb2 & v_Cdc42_Rac1 & (v_MET | v_EGFR) & !v_AKAP12)
+v_Shc, (v_MET | v_Fak | v_EGFR)

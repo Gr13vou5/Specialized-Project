@@ -132,3 +132,6 @@ with open(f"{RESULTS_DIRNAME}/cpu_selected.csv", "w") as f:
                 r[solver.value] = format_time(res.cpu)
 
         writer.writerow(r)
+
+
+print(f"results written to {RESULTS_DIRNAME}/")

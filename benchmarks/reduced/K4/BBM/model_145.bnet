@@ -1,0 +1,8 @@
+targets, factors
+v_ASK1, (v_UVB & !v_Akt & !v_Melanin)
+v_Akt, (v_UVB & !v_Melanin & !(v_Melanin | (!v_Melanin & !v_UVB)))
+v_ERK, (v_UVB & !v_Melanin & !v_ERK & !v_Akt & !v_ASK1)
+v_Melanin, (((v_UVB & !v_Melanin) | v_P53 | v_cAMP) & !v_cAMP)
+v_P53, (!v_Akt & (v_ERK | v_ASK1))
+v_UVB, v_UVB
+v_cAMP, (!v_cAMP & (v_Akt | (v_UVB & !v_Melanin) | v_P53))

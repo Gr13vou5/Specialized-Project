@@ -1,0 +1,1062 @@
+# Host: MSI
+# Start date: Tue Dec 01 04:26:33 +07 2026
+# Machine: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz; 6 logical CPUs; 11.7 GiB RAM; Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+# Limits: cpu_time_s=1800 memory_kb=9437184 wall_s=3720
+# Input: benchmarks/reduced/K6/BBM/model_120.sbml (bn_reduce.py variant K6)
+# Command: docker run --rm --name bench-19125-268 --network none --ulimit cpu=1800:1800 --memory 9216m --memory-swap 9216m --user 1000:1000 -v /mnt/c/Users/USER/Desktop/Specialized-Project/benchmarks/reduced/K6/BBM:/benchmark:ro bsaf /app/solve-bmsa.sh 7168m 1g h3 model_120.sbml
+------------------------------------------------------------
+# ENCODE START
++ cmd_pid=11
++ wait 11
++ java -Xms7168m -Xmx7168m -Xss1g -jar /app/bsaf.jar --sbml /benchmark/model_120.sbml --cnf /tmp/tmp.ddCkRvcvhr.cnf -h3
+
+Config(sbmlFileName = /benchmark/model_120.sbml, bnetFileName = , cnfFileName = /tmp/tmp.ddCkRvcvhr.cnf, tseitin = false, tseitinProj = false, pi = false, hybrid1 = false, hybrid2 = false, hybrid3 = true)
+
+WARNING: sun.reflect.Reflection.getCallerClass is not supported. This will impact performance.
+2026-11-30 21:26:34,462 main ERROR Could not determine local host name java.net.UnknownHostException: 06ce43458c99: 06ce43458c99: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1670)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:54)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:620)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1705)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:620)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:699)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:716)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:270)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:155)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:47)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:309)
+	at org.apache.log4j.Logger$PrivateManager.getContext(Logger.java:59)
+	at org.apache.log4j.Logger.getLogger(Logger.java:41)
+	at org.sbml.jsbml.JSBML.loadClasses(JSBML.java:294)
+	at org.sbml.jsbml.xml.stax.SBMLReader.<clinit>(SBMLReader.java:110)
+	at org.sbml.jsbml.SBMLReader.readSBMLFromFile(SBMLReader.java:235)
+	at jp.kobe_u.bsaf.sbml.SbmlQualModel$.fromFile(SbmlQualModel.scala:15)
+	at jp.kobe_u.bsaf.Main$.main(Main.scala:25)
+	at jp.kobe_u.bsaf.Main.main(Main.scala)
+Caused by: java.net.UnknownHostException: 06ce43458c99: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:930)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:848)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1665)
+	... 18 more
+
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+
+Some(Vector(Set(v_O2_simple_molecule, v_NFK_simple_molecule, v_H__ion_cell, v_AFMID, v_KMO, v_H2O_simple_molecule_cell, v_NADPH_simple_molecule_cell)))
+Some(Vector(Set(!v_NFK_simple_molecule), Set(!v_H__ion_cell), Set(!v_O2_simple_molecule), Set(!v_H2O_simple_molecule_cell), Set(!v_AFMID), Set(!v_NADPH_simple_molecule_cell), Set(!v_KMO)))
+(Set(v_O2_simple_molecule, v_NFK_simple_molecule, v_H__ion_cell, v_AFMID, v_KMO, v_H2O_simple_molecule_cell, v_NADPH_simple_molecule_cell),Set(-39, -22, -50, -18, -63, -4, -29))
+(Set(!v_NFK_simple_molecule),Set(50))
+(Set(!v_H__ion_cell),Set(22))
+(Set(!v_O2_simple_molecule),Set(63))
+(Set(!v_H2O_simple_molecule_cell),Set(18))
+(Set(!v_AFMID),Set(4))
+(Set(!v_NADPH_simple_molecule_cell),Set(39))
+(Set(!v_KMO),Set(29))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_O2_simple_molecule, v_HAAO, v_3HKYN_simple_molecule, v_KYNU, v_H2O_simple_molecule_cell)))
+Some(Vector(Set(!v_HAAO), Set(!v_O2_simple_molecule), Set(!v_H2O_simple_molecule_cell), Set(!v_KYNU), Set(!v_3HKYN_simple_molecule)))
+(Set(v_O2_simple_molecule, v_HAAO, v_3HKYN_simple_molecule, v_KYNU, v_H2O_simple_molecule_cell),Set(-18, -63, -30, -1, -21))
+(Set(!v_HAAO),Set(21))
+(Set(!v_O2_simple_molecule),Set(63))
+(Set(!v_H2O_simple_molecule_cell),Set(18))
+(Set(!v_KYNU),Set(30))
+(Set(!v_3HKYN_simple_molecule),Set(1))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_Heme_simple_molecule, v_O2_simple_molecule, v_NADPH_simple_molecule_cell, v_sa352_HMOX1_cell)))
+Some(Vector(Set(!v_sa352_HMOX1_cell), Set(!v_NADPH_simple_molecule_cell), Set(!v_O2_simple_molecule), Set(!v_Heme_simple_molecule)))
+(Set(v_Heme_simple_molecule, v_O2_simple_molecule, v_NADPH_simple_molecule_cell, v_sa352_HMOX1_cell),Set(-24, -63, -39, -83))
+(Set(!v_sa352_HMOX1_cell),Set(83))
+(Set(!v_NADPH_simple_molecule_cell),Set(39))
+(Set(!v_O2_simple_molecule),Set(63))
+(Set(!v_Heme_simple_molecule),Set(24))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_sa352_HMOX1_cell, v_O2_simple_molecule, v_Heme_simple_molecule, v_NADPH_simple_molecule_cell), Set(v_ACS_simple_molecule)))
+Some(Vector(Set(!v_ACS_simple_molecule, !v_H__ion_cell, !v_sa352_HMOX1_cell, v_I3PROPA), Set(!v_KMO, !v_ACS_simple_molecule, !v_sa352_HMOX1_cell, v_I3PROPA), Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, v_I3PROPA), Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, v_I3PROPA), Set(!v_O2_simple_molecule, v_I3PROPA, !v_ACS_simple_molecule), Set(v_I3PROPA, !v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule), Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, v_I3LACT), Set(!v_ACS_simple_molecule, !v_H__ion_cell, !v_sa352_HMOX1_cell, !v_PXLP_KYAT1_complex), Set(!v_KMO, !v_ACS_simple_molecule, !v_sa352_HMOX1_cell, !v_PXLP_KYAT1_complex), Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_PXLP_KYAT1_complex), Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, !v_PXLP_KYAT1_complex), Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_PXLP_KYAT1_complex), Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_PXLP_KYAT1_complex), Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_NFK_simple_molecule), Set(!v_ACS_simple_molecule, !v_H__ion_cell, !v_PYR_simple_molecule, !v_sa352_HMOX1_cell), Set(!v_KMO, !v_ACS_simple_molecule, !v_PYR_simple_molecule, !v_sa352_HMOX1_cell), Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_PYR_simple_molecule), Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, !v_PYR_simple_molecule), Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_PYR_simple_molecule), Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_PYR_simple_molecule), Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, v_L_Phe_simple_molecule), Set(!v_ACS_simple_molecule, !v_H__ion_cell, v_L_Phe_simple_molecule, !v_sa352_HMOX1_cell), Set(!v_KMO, !v_ACS_simple_molecule, v_L_Phe_simple_molecule, !v_sa352_HMOX1_cell), Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, v_L_Phe_simple_molecule), Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, v_L_Phe_simple_molecule), Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, v_L_Phe_simple_molecule), Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, v_I3LACT), Set(!v_ACS_simple_molecule, v_I3LACT, !v_H__ion_cell, !v_sa352_HMOX1_cell), Set(!v_KMO, !v_ACS_simple_molecule, v_I3LACT, !v_sa352_HMOX1_cell), Set(!v_ACS_simple_molecule, v_I3LACT, !v_Heme_simple_molecule, !v_H__ion_cell), Set(!v_KMO, !v_ACS_simple_molecule, v_I3LACT, !v_Heme_simple_molecule), Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_NFK_simple_molecule), Set(!v_sa352_HMOX1_cell, !v_ACS_simple_molecule, !v_NFK_simple_molecule), Set(!v_AFMID, !v_sa352_HMOX1_cell, !v_ACS_simple_molecule), Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_NFK_simple_molecule), Set(!v_AFMID, !v_ACS_simple_molecule, !v_Heme_simple_molecule), Set(!v_AFMID, !v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule), Set(!v_O2_simple_molecule, !v_AFMID, !v_ACS_simple_molecule)))
+(Set(v_sa352_HMOX1_cell, v_O2_simple_molecule, v_Heme_simple_molecule, v_NADPH_simple_molecule_cell),Set(-39, -63, -83, -24))
+(Set(v_ACS_simple_molecule),Set(-3))
+(Set(!v_ACS_simple_molecule, !v_H__ion_cell, !v_sa352_HMOX1_cell, v_I3PROPA),Set(-26, 22, 3, 83))
+(Set(!v_KMO, !v_ACS_simple_molecule, !v_sa352_HMOX1_cell, v_I3PROPA),Set(29, -26, 3, 83))
+(Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, v_I3PROPA),Set(24, -26, 22, 3))
+(Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, v_I3PROPA),Set(24, 29, -26, 3))
+(Set(!v_O2_simple_molecule, v_I3PROPA, !v_ACS_simple_molecule),Set(63, -26, 3))
+(Set(v_I3PROPA, !v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule),Set(-26, 39, 3))
+(Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, v_I3LACT),Set(63, 3, -25))
+(Set(!v_ACS_simple_molecule, !v_H__ion_cell, !v_sa352_HMOX1_cell, !v_PXLP_KYAT1_complex),Set(22, 71, 3, 83))
+(Set(!v_KMO, !v_ACS_simple_molecule, !v_sa352_HMOX1_cell, !v_PXLP_KYAT1_complex),Set(29, 71, 3, 83))
+(Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_PXLP_KYAT1_complex),Set(63, 3, 71))
+(Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, !v_PXLP_KYAT1_complex),Set(24, 22, 71, 3))
+(Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_PXLP_KYAT1_complex),Set(24, 29, 71, 3))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_PXLP_KYAT1_complex),Set(39, 3, 71))
+(Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_NFK_simple_molecule),Set(63, 3, 50))
+(Set(!v_ACS_simple_molecule, !v_H__ion_cell, !v_PYR_simple_molecule, !v_sa352_HMOX1_cell),Set(22, 3, 72, 83))
+(Set(!v_KMO, !v_ACS_simple_molecule, !v_PYR_simple_molecule, !v_sa352_HMOX1_cell),Set(29, 3, 72, 83))
+(Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_PYR_simple_molecule),Set(63, 3, 72))
+(Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, !v_PYR_simple_molecule),Set(24, 22, 3, 72))
+(Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_PYR_simple_molecule),Set(24, 29, 3, 72))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_PYR_simple_molecule),Set(39, 3, 72))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, v_L_Phe_simple_molecule),Set(39, 3, -33))
+(Set(!v_ACS_simple_molecule, !v_H__ion_cell, v_L_Phe_simple_molecule, !v_sa352_HMOX1_cell),Set(22, 3, -33, 83))
+(Set(!v_KMO, !v_ACS_simple_molecule, v_L_Phe_simple_molecule, !v_sa352_HMOX1_cell),Set(29, 3, -33, 83))
+(Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, v_L_Phe_simple_molecule),Set(63, 3, -33))
+(Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_H__ion_cell, v_L_Phe_simple_molecule),Set(24, 22, 3, -33))
+(Set(!v_KMO, !v_ACS_simple_molecule, !v_Heme_simple_molecule, v_L_Phe_simple_molecule),Set(24, 29, 3, -33))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, v_I3LACT),Set(39, 3, -25))
+(Set(!v_ACS_simple_molecule, v_I3LACT, !v_H__ion_cell, !v_sa352_HMOX1_cell),Set(22, -25, 3, 83))
+(Set(!v_KMO, !v_ACS_simple_molecule, v_I3LACT, !v_sa352_HMOX1_cell),Set(29, -25, 3, 83))
+(Set(!v_ACS_simple_molecule, v_I3LACT, !v_Heme_simple_molecule, !v_H__ion_cell),Set(24, 22, -25, 3))
+(Set(!v_KMO, !v_ACS_simple_molecule, v_I3LACT, !v_Heme_simple_molecule),Set(24, 29, -25, 3))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_NFK_simple_molecule),Set(39, 3, 50))
+(Set(!v_sa352_HMOX1_cell, !v_ACS_simple_molecule, !v_NFK_simple_molecule),Set(83, 3, 50))
+(Set(!v_AFMID, !v_sa352_HMOX1_cell, !v_ACS_simple_molecule),Set(4, 83, 3))
+(Set(!v_ACS_simple_molecule, !v_Heme_simple_molecule, !v_NFK_simple_molecule),Set(3, 24, 50))
+(Set(!v_AFMID, !v_ACS_simple_molecule, !v_Heme_simple_molecule),Set(4, 3, 24))
+(Set(!v_AFMID, !v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule),Set(4, 39, 3))
+(Set(!v_O2_simple_molecule, !v_AFMID, !v_ACS_simple_molecule),Set(63, 4, 3))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_NAR_simple_molecule, v_ATP_simple_molecule_cell, v_NMRK1), Set(v_NAR_simple_molecule, v_NMRK2, v_ATP_simple_molecule_cell), Set(v_H2O_simple_molecule_cell, v_NAD__simple_molecule_cell, v_ACS_simple_molecule, v_ACMSD), Set(v_NR_simple_molecule, v_ATP_simple_molecule_cell, v_NMRK1), Set(v_NR_simple_molecule, v_NMRK2, v_ATP_simple_molecule_cell), Set(v_O2_simple_molecule, !v_CO_simple_molecule, v_NADPH_simple_molecule_cell, v_L_Arginine_simple_molecule)))
+Some(Vector(Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_H2O_simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_ACMSD, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_ACS_simple_molecule, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_H2O_simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_ACMSD, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_ACS_simple_molecule, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_H2O_simple_molecule_cell, !v_NADPH_simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_NADPH_simple_molecule_cell, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_NADPH_simple_molecule_cell, !v_ACMSD, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_NR_simple_molecule), Set(!v_NAR_simple_molecule, !v_H2O_simple_molecule_cell, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule), Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule), Set(!v_NAR_simple_molecule, !v_ACMSD, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule), Set(!v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule), Set(!v_O2_simple_molecule, !v_ACMSD, !v_NMRK2, !v_NMRK1), Set(v_CO_simple_molecule, !v_H2O_simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(v_CO_simple_molecule, !v_H2O_simple_molecule_cell, !v_ATP_simple_molecule_cell), Set(v_CO_simple_molecule, !v_NAD__simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(v_CO_simple_molecule, !v_NAD__simple_molecule_cell, !v_ATP_simple_molecule_cell), Set(v_CO_simple_molecule, !v_ACMSD, !v_NMRK2, !v_NMRK1), Set(v_CO_simple_molecule, !v_ACMSD, !v_ATP_simple_molecule_cell), Set(v_CO_simple_molecule, !v_ACS_simple_molecule, !v_NMRK2, !v_NMRK1), Set(v_CO_simple_molecule, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell), Set(!v_O2_simple_molecule, !v_H2O_simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(!v_O2_simple_molecule, !v_H2O_simple_molecule_cell, !v_ATP_simple_molecule_cell), Set(!v_O2_simple_molecule, !v_NAD__simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(!v_O2_simple_molecule, !v_NAD__simple_molecule_cell, !v_ATP_simple_molecule_cell), Set(!v_O2_simple_molecule, !v_ACMSD, !v_ATP_simple_molecule_cell), Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_NMRK2, !v_NMRK1), Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell), Set(!v_H2O_simple_molecule_cell, !v_NADPH_simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(!v_H2O_simple_molecule_cell, !v_NADPH_simple_molecule_cell, !v_ATP_simple_molecule_cell), Set(!v_NADPH_simple_molecule_cell, !v_NAD__simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(!v_NADPH_simple_molecule_cell, !v_NAD__simple_molecule_cell, !v_ATP_simple_molecule_cell), Set(!v_NADPH_simple_molecule_cell, !v_ACMSD, !v_NMRK2, !v_NMRK1), Set(!v_NADPH_simple_molecule_cell, !v_ACMSD, !v_ATP_simple_molecule_cell), Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_NMRK2, !v_NMRK1), Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell), Set(!v_H2O_simple_molecule_cell, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1), Set(!v_H2O_simple_molecule_cell, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell), Set(!v_NAD__simple_molecule_cell, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1), Set(!v_NAD__simple_molecule_cell, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell), Set(!v_ACMSD, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1), Set(!v_ACMSD, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell), Set(!v_ACS_simple_molecule, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1), Set(!v_ACS_simple_molecule, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell)))
+(Set(v_NAR_simple_molecule, v_ATP_simple_molecule_cell, v_NMRK1),Set(-49, -8, -54))
+(Set(v_NAR_simple_molecule, v_NMRK2, v_ATP_simple_molecule_cell),Set(-49, -55, -8))
+(Set(v_H2O_simple_molecule_cell, v_NAD__simple_molecule_cell, v_ACS_simple_molecule, v_ACMSD),Set(-18, -41, -3, -2))
+(Set(v_NR_simple_molecule, v_ATP_simple_molecule_cell, v_NMRK1),Set(-58, -8, -54))
+(Set(v_NR_simple_molecule, v_NMRK2, v_ATP_simple_molecule_cell),Set(-58, -55, -8))
+(Set(v_O2_simple_molecule, !v_CO_simple_molecule, v_NADPH_simple_molecule_cell, v_L_Arginine_simple_molecule),Set(-63, 16, -39, -31))
+(Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_H2O_simple_molecule_cell, !v_NR_simple_molecule),Set(49, -16, 18, 58))
+(Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule),Set(49, -16, 41, 58))
+(Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_ACMSD, !v_NR_simple_molecule),Set(49, -16, 2, 58))
+(Set(!v_NAR_simple_molecule, v_CO_simple_molecule, !v_ACS_simple_molecule, !v_NR_simple_molecule),Set(49, -16, 3, 58))
+(Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_H2O_simple_molecule_cell, !v_NR_simple_molecule),Set(49, 63, 18, 58))
+(Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule),Set(49, 63, 41, 58))
+(Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_ACMSD, !v_NR_simple_molecule),Set(49, 63, 2, 58))
+(Set(!v_NAR_simple_molecule, !v_O2_simple_molecule, !v_ACS_simple_molecule, !v_NR_simple_molecule),Set(49, 63, 3, 58))
+(Set(!v_NAR_simple_molecule, !v_H2O_simple_molecule_cell, !v_NADPH_simple_molecule_cell, !v_NR_simple_molecule),Set(49, 18, 39, 58))
+(Set(!v_NAR_simple_molecule, !v_NADPH_simple_molecule_cell, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule),Set(49, 39, 41, 58))
+(Set(!v_NAR_simple_molecule, !v_NADPH_simple_molecule_cell, !v_ACMSD, !v_NR_simple_molecule),Set(49, 39, 2, 58))
+(Set(!v_NAR_simple_molecule, !v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_NR_simple_molecule),Set(49, 39, 3, 58))
+(Set(!v_NAR_simple_molecule, !v_H2O_simple_molecule_cell, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule),Set(49, 18, 58, 31))
+(Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule),Set(49, 41, 58, 31))
+(Set(!v_NAR_simple_molecule, !v_ACMSD, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule),Set(49, 2, 58, 31))
+(Set(!v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_NR_simple_molecule, !v_L_Arginine_simple_molecule),Set(49, 3, 58, 31))
+(Set(!v_O2_simple_molecule, !v_ACMSD, !v_NMRK2, !v_NMRK1),Set(63, 2, 55, 54))
+(Set(v_CO_simple_molecule, !v_H2O_simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(-16, 18, 55, 54))
+(Set(v_CO_simple_molecule, !v_H2O_simple_molecule_cell, !v_ATP_simple_molecule_cell),Set(-16, 18, 8))
+(Set(v_CO_simple_molecule, !v_NAD__simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(-16, 41, 55, 54))
+(Set(v_CO_simple_molecule, !v_NAD__simple_molecule_cell, !v_ATP_simple_molecule_cell),Set(-16, 41, 8))
+(Set(v_CO_simple_molecule, !v_ACMSD, !v_NMRK2, !v_NMRK1),Set(-16, 2, 55, 54))
+(Set(v_CO_simple_molecule, !v_ACMSD, !v_ATP_simple_molecule_cell),Set(-16, 2, 8))
+(Set(v_CO_simple_molecule, !v_ACS_simple_molecule, !v_NMRK2, !v_NMRK1),Set(-16, 3, 55, 54))
+(Set(v_CO_simple_molecule, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell),Set(-16, 3, 8))
+(Set(!v_O2_simple_molecule, !v_H2O_simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(63, 18, 55, 54))
+(Set(!v_O2_simple_molecule, !v_H2O_simple_molecule_cell, !v_ATP_simple_molecule_cell),Set(63, 18, 8))
+(Set(!v_O2_simple_molecule, !v_NAD__simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(63, 41, 55, 54))
+(Set(!v_O2_simple_molecule, !v_NAD__simple_molecule_cell, !v_ATP_simple_molecule_cell),Set(63, 41, 8))
+(Set(!v_O2_simple_molecule, !v_ACMSD, !v_ATP_simple_molecule_cell),Set(63, 2, 8))
+(Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_NMRK2, !v_NMRK1),Set(63, 3, 55, 54))
+(Set(!v_O2_simple_molecule, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell),Set(63, 3, 8))
+(Set(!v_H2O_simple_molecule_cell, !v_NADPH_simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(18, 39, 55, 54))
+(Set(!v_H2O_simple_molecule_cell, !v_NADPH_simple_molecule_cell, !v_ATP_simple_molecule_cell),Set(18, 39, 8))
+(Set(!v_NADPH_simple_molecule_cell, !v_NAD__simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(39, 41, 55, 54))
+(Set(!v_NADPH_simple_molecule_cell, !v_NAD__simple_molecule_cell, !v_ATP_simple_molecule_cell),Set(39, 41, 8))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACMSD, !v_NMRK2, !v_NMRK1),Set(39, 2, 55, 54))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACMSD, !v_ATP_simple_molecule_cell),Set(39, 2, 8))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_NMRK2, !v_NMRK1),Set(39, 3, 55, 54))
+(Set(!v_NADPH_simple_molecule_cell, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell),Set(39, 3, 8))
+(Set(!v_H2O_simple_molecule_cell, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1),Set(18, 55, 31, 54))
+(Set(!v_H2O_simple_molecule_cell, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell),Set(18, 31, 8))
+(Set(!v_NAD__simple_molecule_cell, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1),Set(41, 55, 31, 54))
+(Set(!v_NAD__simple_molecule_cell, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell),Set(41, 31, 8))
+(Set(!v_ACMSD, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1),Set(2, 55, 31, 54))
+(Set(!v_ACMSD, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell),Set(2, 31, 8))
+(Set(!v_ACS_simple_molecule, !v_NMRK2, !v_L_Arginine_simple_molecule, !v_NMRK1),Set(3, 55, 31, 54))
+(Set(!v_ACS_simple_molecule, !v_L_Arginine_simple_molecule, !v_ATP_simple_molecule_cell),Set(3, 31, 8))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_NR_simple_molecule, v_NMRK2, v_NMNAT2_Mg2__complex, v_ATP_simple_molecule_cell), Set(v_NR_simple_molecule, v_NMNAT2_Mg2__complex, v_ATP_simple_molecule_cell, v_NMRK1), Set(v_NAMN_simple_molecule_cell, v_ATP_simple_molecule_cell, v_H2O_simple_molecule_cell, v_NADSYN1_hexamer, v_NMNAT2_Mg2__complex, v_L_Gln_simple_molecule)))
+Some(Vector(Set(!v_H2O_simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(!v_NAMN_simple_molecule_cell, !v_NMRK2, !v_NMRK1), Set(!v_NMRK2, !v_NADSYN1_hexamer, !v_NMRK1), Set(!v_L_Gln_simple_molecule, !v_NMRK2, !v_NMRK1), Set(!v_H2O_simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NAMN_simple_molecule_cell, !v_NR_simple_molecule), Set(!v_NR_simple_molecule, !v_NADSYN1_hexamer), Set(!v_L_Gln_simple_molecule, !v_NR_simple_molecule), Set(!v_ATP_simple_molecule_cell), Set(!v_NMNAT2_Mg2__complex)))
+(Set(v_NR_simple_molecule, v_NMRK2, v_NMNAT2_Mg2__complex, v_ATP_simple_molecule_cell),Set(-58, -55, -52, -8))
+(Set(v_NR_simple_molecule, v_NMNAT2_Mg2__complex, v_ATP_simple_molecule_cell, v_NMRK1),Set(-58, -52, -8, -54))
+(Set(v_NAMN_simple_molecule_cell, v_ATP_simple_molecule_cell, v_H2O_simple_molecule_cell, v_NADSYN1_hexamer, v_NMNAT2_Mg2__complex, v_L_Gln_simple_molecule),Set(-32, -8, -40, -18, -44, -52))
+(Set(!v_H2O_simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(18, 55, 54))
+(Set(!v_NAMN_simple_molecule_cell, !v_NMRK2, !v_NMRK1),Set(44, 55, 54))
+(Set(!v_NMRK2, !v_NADSYN1_hexamer, !v_NMRK1),Set(55, 40, 54))
+(Set(!v_L_Gln_simple_molecule, !v_NMRK2, !v_NMRK1),Set(32, 55, 54))
+(Set(!v_H2O_simple_molecule_cell, !v_NR_simple_molecule),Set(18, 58))
+(Set(!v_NAMN_simple_molecule_cell, !v_NR_simple_molecule),Set(44, 58))
+(Set(!v_NR_simple_molecule, !v_NADSYN1_hexamer),Set(58, 40))
+(Set(!v_L_Gln_simple_molecule, !v_NR_simple_molecule),Set(32, 58))
+(Set(!v_ATP_simple_molecule_cell),Set(8))
+(Set(!v_NMNAT2_Mg2__complex),Set(52))
+
+Some(Vector())
+Some(Vector(Set(!v_RNLS_FAD_complex), Set(!v_CD38, !v_BST1), Set(!v_H2O_simple_molecule_human_host), Set(!v_O2_ion), Set(!v_dh_beta_NAD_simple_molecule)))
+(Set(!v_RNLS_FAD_complex),Set(74))
+(Set(!v_CD38, !v_BST1),Set(15, 12))
+(Set(!v_H2O_simple_molecule_human_host),Set(19))
+(Set(!v_O2_ion),Set(62))
+(Set(!v_dh_beta_NAD_simple_molecule),Set(80))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_NAR_simple_molecule, v_ATP_simple_molecule_cell, v_NMRK1), Set(v_NAR_simple_molecule, v_NMRK2, v_ATP_simple_molecule_cell), Set(v_NAD__simple_molecule_cell, v_PARPs, v_PRPP_simple_molecule, v__ADP_D_ribosyl__n__acceptor_simple_molecule, v_NAMPT), Set(v_ACS_simple_molecule, v_H__ion_cell, v_PRPP_simple_molecule, v_QPRT), Set(v_Mg2__ion, v_H__ion_cell, v_PRPP_simple_molecule, v_SLC22A13), Set(v_NAPRT1, v_H__ion_cell, v_PRPP_simple_molecule, v_SLC22A13)))
+Some(Vector(Set(!v_NMRK2, !v_NMRK1, !v_QPRT, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NMRK2, !v_NMRK1, !v_ACS_simple_molecule, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NMRK2, !v_NMRK1, !v_QPRT, !v_SLC22A13, !v_NAD__simple_molecule_cell), Set(!v_NMRK2, !v_NMRK1, !v_ACS_simple_molecule, !v_SLC22A13, !v_NAD__simple_molecule_cell), Set(!v_NMRK2, !v_NMRK1, !v_NAMPT, !v_QPRT, !v_SLC22A13), Set(!v_NMRK2, !v_NMRK1, !v_NAMPT, !v_ACS_simple_molecule, !v_SLC22A13), Set(!v_NMRK2, !v_NMRK1, !v_PARPs, !v_QPRT, !v_SLC22A13), Set(!v_NMRK2, !v_NMRK1, !v_PARPs, !v_ACS_simple_molecule, !v_SLC22A13), Set(!v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NAD__simple_molecule_cell, !v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell), Set(!v_NAD__simple_molecule_cell, !v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell), Set(!v_NAMPT, !v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell), Set(!v_NAMPT, !v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell), Set(!v_PARPs, !v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell), Set(!v_PARPs, !v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell), Set(!v_NAR_simple_molecule, !v_QPRT, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_QPRT, !v_SLC22A13), Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_ACS_simple_molecule, !v_SLC22A13), Set(!v_NAR_simple_molecule, !v_NAMPT, !v_QPRT, !v_SLC22A13), Set(!v_NAR_simple_molecule, !v_NAMPT, !v_ACS_simple_molecule, !v_SLC22A13), Set(!v_NAR_simple_molecule, !v_PARPs, !v_QPRT, !v_SLC22A13), Set(!v_NAR_simple_molecule, !v_PARPs, !v_ACS_simple_molecule, !v_SLC22A13), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_QPRT, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_ACS_simple_molecule, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_QPRT, !v_NAPRT1, !v_NAD__simple_molecule_cell), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_ACS_simple_molecule, !v_NAPRT1, !v_NAD__simple_molecule_cell), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_NAMPT, !v_QPRT, !v_NAPRT1), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_NAMPT, !v_ACS_simple_molecule, !v_NAPRT1), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_PARPs, !v_QPRT, !v_NAPRT1), Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_PARPs, !v_ACS_simple_molecule, !v_NAPRT1), Set(!v_Mg2__ion, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_Mg2__ion, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_Mg2__ion, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v_NAD__simple_molecule_cell), Set(!v_Mg2__ion, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v_NAD__simple_molecule_cell), Set(!v_Mg2__ion, !v_NAMPT, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1), Set(!v_Mg2__ion, !v_NAMPT, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1), Set(!v_Mg2__ion, !v_PARPs, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1), Set(!v_Mg2__ion, !v_PARPs, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_QPRT, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_QPRT, !v_NAPRT1, !v_NAD__simple_molecule_cell), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_NAPRT1, !v_NAD__simple_molecule_cell), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_NAMPT, !v_QPRT, !v_NAPRT1), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_NAMPT, !v_ACS_simple_molecule, !v_NAPRT1), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_PARPs, !v_QPRT, !v_NAPRT1), Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_PARPs, !v_ACS_simple_molecule, !v_NAPRT1), Set(!v_H__ion_cell, !v_NMRK2, !v_NMRK1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NAD__simple_molecule_cell, !v_H__ion_cell, !v_NMRK2, !v_NMRK1), Set(!v_NAMPT, !v_H__ion_cell, !v_NMRK2, !v_NMRK1), Set(!v_PARPs, !v_H__ion_cell, !v_NMRK2, !v_NMRK1), Set(!v_PRPP_simple_molecule, !v_NMRK2, !v_NMRK1), Set(!v_H__ion_cell, !v_ATP_simple_molecule_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NAD__simple_molecule_cell, !v_H__ion_cell, !v_ATP_simple_molecule_cell), Set(!v_NAMPT, !v_H__ion_cell, !v_ATP_simple_molecule_cell), Set(!v_PARPs, !v_H__ion_cell, !v_ATP_simple_molecule_cell), Set(!v_PRPP_simple_molecule, !v_ATP_simple_molecule_cell), Set(!v_NAR_simple_molecule, !v_H__ion_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule), Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_H__ion_cell), Set(!v_NAR_simple_molecule, !v_NAMPT, !v_H__ion_cell), Set(!v_NAR_simple_molecule, !v_PARPs, !v_H__ion_cell), Set(!v_NAR_simple_molecule, !v_PRPP_simple_molecule)))
+(Set(v_NAR_simple_molecule, v_ATP_simple_molecule_cell, v_NMRK1),Set(-49, -8, -54))
+(Set(v_NAR_simple_molecule, v_NMRK2, v_ATP_simple_molecule_cell),Set(-49, -55, -8))
+(Set(v_NAD__simple_molecule_cell, v_PARPs, v_PRPP_simple_molecule, v__ADP_D_ribosyl__n__acceptor_simple_molecule, v_NAMPT),Set(-67, -79, -47, -65, -41))
+(Set(v_ACS_simple_molecule, v_H__ion_cell, v_PRPP_simple_molecule, v_QPRT),Set(-3, -22, -67, -73))
+(Set(v_Mg2__ion, v_H__ion_cell, v_PRPP_simple_molecule, v_SLC22A13),Set(-35, -22, -67, -76))
+(Set(v_NAPRT1, v_H__ion_cell, v_PRPP_simple_molecule, v_SLC22A13),Set(-48, -22, -67, -76))
+(Set(!v_NMRK2, !v_NMRK1, !v_QPRT, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(73, 54, 76, 55, 79))
+(Set(!v_NMRK2, !v_NMRK1, !v_ACS_simple_molecule, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(54, 76, 3, 55, 79))
+(Set(!v_NMRK2, !v_NMRK1, !v_QPRT, !v_SLC22A13, !v_NAD__simple_molecule_cell),Set(41, 73, 54, 76, 55))
+(Set(!v_NMRK2, !v_NMRK1, !v_ACS_simple_molecule, !v_SLC22A13, !v_NAD__simple_molecule_cell),Set(41, 54, 76, 3, 55))
+(Set(!v_NMRK2, !v_NMRK1, !v_NAMPT, !v_QPRT, !v_SLC22A13),Set(73, 54, 76, 55, 47))
+(Set(!v_NMRK2, !v_NMRK1, !v_NAMPT, !v_ACS_simple_molecule, !v_SLC22A13),Set(54, 76, 3, 55, 47))
+(Set(!v_NMRK2, !v_NMRK1, !v_PARPs, !v_QPRT, !v_SLC22A13),Set(65, 73, 54, 76, 55))
+(Set(!v_NMRK2, !v_NMRK1, !v_PARPs, !v_ACS_simple_molecule, !v_SLC22A13),Set(65, 54, 76, 3, 55))
+(Set(!v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(73, 76, 8, 79))
+(Set(!v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(3, 76, 8, 79))
+(Set(!v_NAD__simple_molecule_cell, !v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell),Set(41, 73, 76, 8))
+(Set(!v_NAD__simple_molecule_cell, !v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell),Set(41, 3, 76, 8))
+(Set(!v_NAMPT, !v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell),Set(47, 73, 76, 8))
+(Set(!v_NAMPT, !v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell),Set(47, 3, 76, 8))
+(Set(!v_PARPs, !v_QPRT, !v_SLC22A13, !v_ATP_simple_molecule_cell),Set(65, 73, 76, 8))
+(Set(!v_PARPs, !v_ACS_simple_molecule, !v_SLC22A13, !v_ATP_simple_molecule_cell),Set(65, 3, 76, 8))
+(Set(!v_NAR_simple_molecule, !v_QPRT, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(49, 73, 76, 79))
+(Set(!v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_SLC22A13, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(49, 3, 76, 79))
+(Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_QPRT, !v_SLC22A13),Set(49, 41, 73, 76))
+(Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_ACS_simple_molecule, !v_SLC22A13),Set(49, 41, 3, 76))
+(Set(!v_NAR_simple_molecule, !v_NAMPT, !v_QPRT, !v_SLC22A13),Set(49, 47, 73, 76))
+(Set(!v_NAR_simple_molecule, !v_NAMPT, !v_ACS_simple_molecule, !v_SLC22A13),Set(49, 47, 3, 76))
+(Set(!v_NAR_simple_molecule, !v_PARPs, !v_QPRT, !v_SLC22A13),Set(49, 65, 73, 76))
+(Set(!v_NAR_simple_molecule, !v_PARPs, !v_ACS_simple_molecule, !v_SLC22A13),Set(49, 65, 3, 76))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_QPRT, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(73, 54, 35, 48, 55, 79))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_ACS_simple_molecule, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(54, 3, 35, 48, 55, 79))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_QPRT, !v_NAPRT1, !v_NAD__simple_molecule_cell),Set(41, 73, 54, 35, 48, 55))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_ACS_simple_molecule, !v_NAPRT1, !v_NAD__simple_molecule_cell),Set(41, 54, 3, 35, 48, 55))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_NAMPT, !v_QPRT, !v_NAPRT1),Set(73, 54, 35, 48, 55, 47))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_NAMPT, !v_ACS_simple_molecule, !v_NAPRT1),Set(54, 3, 35, 48, 55, 47))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_PARPs, !v_QPRT, !v_NAPRT1),Set(65, 73, 54, 35, 48, 55))
+(Set(!v_NMRK2, !v_NMRK1, !v_Mg2__ion, !v_PARPs, !v_ACS_simple_molecule, !v_NAPRT1),Set(65, 54, 3, 35, 48, 55))
+(Set(!v_Mg2__ion, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(73, 35, 48, 8, 79))
+(Set(!v_Mg2__ion, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(3, 35, 48, 8, 79))
+(Set(!v_Mg2__ion, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v_NAD__simple_molecule_cell),Set(41, 73, 35, 48, 8))
+(Set(!v_Mg2__ion, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1, !v_NAD__simple_molecule_cell),Set(41, 3, 35, 48, 8))
+(Set(!v_Mg2__ion, !v_NAMPT, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1),Set(73, 35, 48, 8, 47))
+(Set(!v_Mg2__ion, !v_NAMPT, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1),Set(3, 35, 48, 8, 47))
+(Set(!v_Mg2__ion, !v_PARPs, !v_QPRT, !v_ATP_simple_molecule_cell, !v_NAPRT1),Set(65, 73, 35, 48, 8))
+(Set(!v_Mg2__ion, !v_PARPs, !v_ACS_simple_molecule, !v_ATP_simple_molecule_cell, !v_NAPRT1),Set(65, 3, 35, 48, 8))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_QPRT, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(73, 49, 35, 48, 79))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_NAPRT1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(49, 3, 35, 48, 79))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_QPRT, !v_NAPRT1, !v_NAD__simple_molecule_cell),Set(41, 73, 49, 35, 48))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_ACS_simple_molecule, !v_NAPRT1, !v_NAD__simple_molecule_cell),Set(41, 49, 3, 35, 48))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_NAMPT, !v_QPRT, !v_NAPRT1),Set(73, 49, 35, 48, 47))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_NAMPT, !v_ACS_simple_molecule, !v_NAPRT1),Set(49, 3, 35, 48, 47))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_PARPs, !v_QPRT, !v_NAPRT1),Set(65, 73, 49, 35, 48))
+(Set(!v_Mg2__ion, !v_NAR_simple_molecule, !v_PARPs, !v_ACS_simple_molecule, !v_NAPRT1),Set(65, 49, 3, 35, 48))
+(Set(!v_H__ion_cell, !v_NMRK2, !v_NMRK1, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(22, 55, 54, 79))
+(Set(!v_NAD__simple_molecule_cell, !v_H__ion_cell, !v_NMRK2, !v_NMRK1),Set(41, 22, 55, 54))
+(Set(!v_NAMPT, !v_H__ion_cell, !v_NMRK2, !v_NMRK1),Set(47, 22, 55, 54))
+(Set(!v_PARPs, !v_H__ion_cell, !v_NMRK2, !v_NMRK1),Set(65, 22, 55, 54))
+(Set(!v_PRPP_simple_molecule, !v_NMRK2, !v_NMRK1),Set(67, 55, 54))
+(Set(!v_H__ion_cell, !v_ATP_simple_molecule_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(22, 8, 79))
+(Set(!v_NAD__simple_molecule_cell, !v_H__ion_cell, !v_ATP_simple_molecule_cell),Set(41, 22, 8))
+(Set(!v_NAMPT, !v_H__ion_cell, !v_ATP_simple_molecule_cell),Set(47, 22, 8))
+(Set(!v_PARPs, !v_H__ion_cell, !v_ATP_simple_molecule_cell),Set(65, 22, 8))
+(Set(!v_PRPP_simple_molecule, !v_ATP_simple_molecule_cell),Set(67, 8))
+(Set(!v_NAR_simple_molecule, !v_H__ion_cell, !v__ADP_D_ribosyl__n__acceptor_simple_molecule),Set(49, 22, 79))
+(Set(!v_NAR_simple_molecule, !v_NAD__simple_molecule_cell, !v_H__ion_cell),Set(49, 41, 22))
+(Set(!v_NAR_simple_molecule, !v_NAMPT, !v_H__ion_cell),Set(49, 47, 22))
+(Set(!v_NAR_simple_molecule, !v_PARPs, !v_H__ion_cell),Set(49, 65, 22))
+(Set(!v_NAR_simple_molecule, !v_PRPP_simple_molecule),Set(49, 67))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_IDO2, v_O2_simple_molecule, v_L_Tryptophan_simple_molecule_human_host, v_SLC36A4), Set(!v_Epacadostat_drug, !v_NO_simple_molecule, v_L_Tryptophan_simple_molecule_human_host, v_O2_simple_molecule, v_Heme_simple_molecule, v_IFN_G, v_SLC36A4)))
+Some(Vector(Set(!v_IDO2, v_NO_simple_molecule), Set(!v_IFN_G, !v_IDO2), Set(!v_IDO2, !v_Heme_simple_molecule), Set(!v_IDO2, v_Epacadostat_drug), Set(!v_O2_simple_molecule), Set(!v_SLC36A4), Set(!v_L_Tryptophan_simple_molecule_human_host)))
+(Set(v_IDO2, v_O2_simple_molecule, v_L_Tryptophan_simple_molecule_human_host, v_SLC36A4),Set(-27, -63, -34, -77))
+(Set(!v_Epacadostat_drug, !v_NO_simple_molecule, v_L_Tryptophan_simple_molecule_human_host, v_O2_simple_molecule, v_Heme_simple_molecule, v_IFN_G, v_SLC36A4),Set(57, -63, 17, -34, -24, -77, -28))
+(Set(!v_IDO2, v_NO_simple_molecule),Set(27, -57))
+(Set(!v_IFN_G, !v_IDO2),Set(28, 27))
+(Set(!v_IDO2, !v_Heme_simple_molecule),Set(27, 24))
+(Set(!v_IDO2, v_Epacadostat_drug),Set(27, -17))
+(Set(!v_O2_simple_molecule),Set(63))
+(Set(!v_SLC36A4),Set(77))
+(Set(!v_L_Tryptophan_simple_molecule_human_host),Set(34))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_L_Arginine_simple_molecule, v_NADPH_simple_molecule_cell, v_O2_simple_molecule, !v_CO_simple_molecule)))
+Some(Vector(Set(v_CO_simple_molecule), Set(!v_O2_simple_molecule), Set(!v_NADPH_simple_molecule_cell), Set(!v_L_Arginine_simple_molecule)))
+(Set(v_L_Arginine_simple_molecule, v_NADPH_simple_molecule_cell, v_O2_simple_molecule, !v_CO_simple_molecule),Set(-31, -39, -63, 16))
+(Set(v_CO_simple_molecule),Set(-16))
+(Set(!v_O2_simple_molecule),Set(63))
+(Set(!v_NADPH_simple_molecule_cell),Set(39))
+(Set(!v_L_Arginine_simple_molecule),Set(31))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_KYNU, v_H2O_simple_molecule_cell, v_3HKYN_simple_molecule, v_Orf3a), Set(v_NO_simple_molecule, v_Orf3a), Set(v_IFN_G, v_Orf3a)))
+Some(Vector(Set(!v_Orf3a), Set(!v_IFN_G, !v_KYNU, !v_NO_simple_molecule), Set(!v_IFN_G, !v_NO_simple_molecule, !v_H2O_simple_molecule_cell), Set(!v_IFN_G, !v_NO_simple_molecule, !v_3HKYN_simple_molecule)))
+(Set(v_KYNU, v_H2O_simple_molecule_cell, v_3HKYN_simple_molecule, v_Orf3a),Set(-30, -18, -1, -64))
+(Set(v_NO_simple_molecule, v_Orf3a),Set(-57, -64))
+(Set(v_IFN_G, v_Orf3a),Set(-28, -64))
+(Set(!v_Orf3a),Set(64))
+(Set(!v_IFN_G, !v_KYNU, !v_NO_simple_molecule),Set(28, 30, 57))
+(Set(!v_IFN_G, !v_NO_simple_molecule, !v_H2O_simple_molecule_cell),Set(28, 57, 18))
+(Set(!v_IFN_G, !v_NO_simple_molecule, !v_3HKYN_simple_molecule),Set(28, 57, 1))
+Map(v_CD38 -> 15, v_dh_beta_NAD_simple_molecule -> 80, v_IFN_G -> 28, v_H__ion_endoplasmic_reticulum -> 23, v_NAMN_simple_molecule_cell -> 44, v_NADH_simple_molecule_peroxisome -> 36, v_NMNAT1_Zn2__complex -> 51, v_NAD__simple_molecule_human_host -> 42, v_IDO2 -> 27, v_NAD__simple_molecule_mitochondrial_matrix -> 43, v_APOA1BP -> 7, v_NAR_simple_molecule -> 49, v_KYNU -> 30, v_O2_ion -> 62, v_SLC5A8 -> 78, v_NAMN_simple_molecule_nucleus -> 46, v_NUDT12 -> 60, v_NAMPT -> 47, v_PTCS2_celecoxib_complex -> 68, v_O2_simple_molecule -> 63, v_PARPs -> 65, v_CO_simple_molecule -> 16, v_H2O_simple_molecule_peroxisome -> 20, v_AFMID -> 4, v_NO_simple_molecule -> 57, v_H2O_simple_molecule_cell -> 18, v_L_Gln_simple_molecule -> 32, v_e__ion -> 81, v_I3PROPA -> 26, v_NADPH_simple_molecule_cell -> 39, v_NAD__simple_molecule_cell -> 41, v_sa352_HMOX1_cell -> 83, v_NAPRT1 -> 48, v_ACS_simple_molecule -> 3, v_NNMT -> 56, v_KMO -> 29, v_Mg2__ion -> 35, v_NADK2 -> 37, v_H__ion_cell -> 22, v_PRPP_simple_molecule -> 67, v_AHR -> 5, v_ACMSD -> 2, v_BST1 -> 12, v_QPRT -> 73, v_H2O_simple_molecule_human_host -> 19, v_NR_simple_molecule -> 58, v_SLC22A13 -> 76, v_NMRK2 -> 55, v_NMNAT3_Mg2__complex -> 53, v_CCBL2 -> 14, v_CARKD -> 13, v_AMP_simple_molecule_peroxisome -> 6, v_PXLP_KYAT1_complex -> 71, v_NMNAT2_Mg2__complex -> 52, v_L_Tryptophan_simple_molecule_human_host -> 34, v_SLC36A4 -> 77, v_I3LACT -> 25, v_L_Phe_simple_molecule -> 33, v_RNLS_FAD_complex -> 74, v_AdoMet_simple_molecule -> 11, v_3HKYN_simple_molecule -> 1, v_Na__ion_human_host -> 61, v_monocarboxylates_transported_by_SLC5A8_simple_molecule_human_host -> 82, v_L_Arginine_simple_molecule -> 31, v_PGG2_simple_molecule -> 66, v_Epacadostat_drug -> 17, v_Heme_simple_molecule -> 24, v_NFK_simple_molecule -> 50, v_PTGIS -> 69, v_ATP_simple_molecule_mitochondrial_matrix -> 9, v_NT5E_Zn2__complex -> 59, v_PYR_simple_molecule -> 72, v_Orf3a -> 64, v_HAAO -> 21, v_NADK_Zn2__tetramer_complex -> 38, v_NAMN_simple_molecule_mitochondrial_matrix -> 45, v_NADSYN1_hexamer -> 40, v_ATP_simple_molecule_cell -> 8, v_PTGS2 -> 70, v_R_NADPHX_simple_molecule -> 75, v_NMRK1 -> 54, v_ATP_simple_molecule_nucleus -> 10, v__ADP_D_ribosyl__n__acceptor_simple_molecule -> 79)
+p cnf 83 221
+-39 -22 -50 -18 1 -63 -4 -29 0
+50 -1 0
+22 -1 0
+63 -1 0
+18 -1 0
+4 -1 0
+39 -1 0
+29 -1 0
+-18 -63 -30 3 -1 -21 0
+21 -3 0
+63 -3 0
+18 -3 0
+30 -3 0
+1 -3 0
+-39 -63 -83 16 -24 0
+83 -16 0
+39 -16 0
+63 -16 0
+24 -16 0
+-39 -63 -83 18 -24 0
+-3 18 0
+-18 -26 22 3 83 0
+-18 29 -26 3 83 0
+24 -18 -26 22 3 0
+24 -18 29 -26 3 0
+63 -26 3 -18 0
+-26 39 3 -18 0
+63 3 -25 -18 0
+-18 22 71 3 83 0
+-18 29 71 3 83 0
+63 3 71 -18 0
+24 -18 22 71 3 0
+24 -18 29 71 3 0
+39 3 71 -18 0
+63 3 50 -18 0
+-18 22 3 72 83 0
+-18 29 3 72 83 0
+63 3 72 -18 0
+24 -18 22 3 72 0
+24 -18 29 3 72 0
+39 3 72 -18 0
+39 3 -33 -18 0
+-18 22 3 -33 83 0
+-18 29 3 -33 83 0
+63 3 -33 -18 0
+24 -18 22 3 -33 0
+24 -18 29 3 -33 0
+39 3 -25 -18 0
+-18 22 -25 3 83 0
+-18 29 -25 3 83 0
+24 -18 22 -25 3 0
+24 -18 29 -25 3 0
+39 3 50 -18 0
+83 3 50 -18 0
+4 83 3 -18 0
+3 24 50 -18 0
+4 3 24 -18 0
+4 39 3 -18 0
+63 4 3 -18 0
+-49 -8 -54 22 0
+-49 -55 -8 22 0
+-3 -18 22 -41 -2 0
+-58 -8 -54 22 0
+-58 -55 -8 22 0
+-39 -31 -63 22 16 0
+-22 49 18 -16 58 0
+-22 41 49 -16 58 0
+-22 2 49 -16 58 0
+-22 49 3 -16 58 0
+-22 49 63 18 58 0
+-22 41 49 63 58 0
+-22 2 49 63 58 0
+-22 49 3 63 58 0
+-22 49 39 18 58 0
+-22 41 49 39 58 0
+-22 2 49 39 58 0
+-22 49 39 3 58 0
+-22 49 18 31 58 0
+-22 41 49 31 58 0
+-22 2 49 31 58 0
+-22 49 3 31 58 0
+-22 2 54 63 55 0
+-22 54 18 -16 55 0
+-16 18 8 -22 0
+-22 41 54 -16 55 0
+-16 41 8 -22 0
+-22 2 54 -16 55 0
+-16 2 8 -22 0
+-22 54 3 -16 55 0
+-16 3 8 -22 0
+-22 54 63 18 55 0
+63 18 8 -22 0
+-22 41 54 63 55 0
+63 41 8 -22 0
+63 2 8 -22 0
+-22 54 3 63 55 0
+63 3 8 -22 0
+-22 54 39 18 55 0
+18 39 8 -22 0
+-22 41 54 39 55 0
+39 41 8 -22 0
+-22 2 54 39 55 0
+39 2 8 -22 0
+-22 54 39 3 55 0
+39 3 8 -22 0
+-22 54 18 31 55 0
+18 31 8 -22 0
+-22 41 54 31 55 0
+41 31 8 -22 0
+-22 2 54 31 55 0
+2 31 8 -22 0
+-22 54 3 31 55 0
+3 31 8 -22 0
+-8 -58 -55 41 -52 0
+-54 -8 -58 41 -52 0
+-32 -8 -40 -18 -44 41 -52 0
+18 55 54 -41 0
+44 55 54 -41 0
+55 40 54 -41 0
+32 55 54 -41 0
+18 58 -41 0
+44 58 -41 0
+58 40 -41 0
+32 58 -41 0
+8 -41 0
+52 -41 0
+74 -42 0
+15 12 -42 0
+19 -42 0
+62 -42 0
+80 -42 0
+-49 -8 -54 44 0
+-49 -55 -8 44 0
+-67 -79 -47 44 -65 -41 0
+-22 -3 -67 44 -73 0
+-22 -76 -35 -67 44 0
+-22 -76 -67 44 -48 0
+-44 73 54 76 55 79 0
+-44 54 76 3 55 79 0
+-44 41 73 54 76 55 0
+-44 41 54 76 3 55 0
+-44 73 54 76 55 47 0
+-44 54 76 3 55 47 0
+-44 65 73 54 76 55 0
+-44 65 54 76 3 55 0
+-44 73 76 8 79 0
+-44 76 3 8 79 0
+-44 41 73 76 8 0
+-44 41 76 3 8 0
+-44 73 76 8 47 0
+-44 76 3 8 47 0
+-44 65 73 76 8 0
+-44 65 76 3 8 0
+-44 73 49 76 79 0
+-44 49 76 3 79 0
+-44 41 73 49 76 0
+-44 41 49 76 3 0
+-44 73 49 76 47 0
+-44 49 76 3 47 0
+-44 65 73 49 76 0
+-44 65 49 76 3 0
+-44 73 54 35 48 55 79 0
+-44 54 3 35 48 55 79 0
+-44 41 73 54 35 48 55 0
+-44 41 54 3 35 48 55 0
+-44 73 54 35 48 55 47 0
+-44 54 3 35 48 55 47 0
+-44 65 73 54 35 48 55 0
+-44 65 54 3 35 48 55 0
+-44 73 35 48 8 79 0
+-44 3 35 48 8 79 0
+-44 41 73 35 48 8 0
+-44 41 3 35 48 8 0
+-44 73 35 48 8 47 0
+-44 3 35 48 8 47 0
+-44 65 73 35 48 8 0
+-44 65 3 35 48 8 0
+-44 73 49 35 48 79 0
+-44 49 3 35 48 79 0
+-44 41 73 49 35 48 0
+-44 41 49 3 35 48 0
+-44 73 49 35 48 47 0
+-44 49 3 35 48 47 0
+-44 65 73 49 35 48 0
+-44 65 49 3 35 48 0
+-44 22 54 55 79 0
+-44 41 22 54 55 0
+-44 22 54 55 47 0
+-44 65 22 54 55 0
+67 55 54 -44 0
+22 8 79 -44 0
+41 22 8 -44 0
+47 22 8 -44 0
+65 22 8 -44 0
+67 8 -44 0
+49 22 79 -44 0
+49 41 22 -44 0
+49 47 22 -44 0
+49 65 22 -44 0
+49 67 -44 0
+-27 -63 50 -34 -77 0
+57 -63 17 50 -34 -24 -77 -28 0
+27 -57 -50 0
+28 27 -50 0
+27 24 -50 0
+27 -17 -50 0
+63 -50 0
+77 -50 0
+34 -50 0
+-39 57 -31 -63 16 0
+-16 -57 0
+63 -57 0
+39 -57 0
+31 -57 0
+-64 -18 -30 -1 83 0
+-57 -64 83 0
+-28 -64 83 0
+64 -83 0
+28 30 57 -83 0
+28 57 18 -83 0
+28 57 1 -83 0
++ exit_status=0
++ set +x
+# ENCODE END
+
+# Using CaDiCaL to detect UNSAT
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2026
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 3.0.1 c60730422e758ef1cebe7aeddf2dda31c996bf04
+c g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0 -Wall -Wextra -O3 -DNDEBUG
+c Tue Oct 13 05:36:54 UTC 2026 Linux buildkitsandbox 6.6.87.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting conflict limit to 10000 conflicts (due to '10000')
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/tmp/tmp.ddCkRvcvhr.cnf'
+c opening file to read '/tmp/tmp.ddCkRvcvhr.cnf'
+c found 'p cnf 83 221' header
+c parsed 221 clauses in 0.00 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reduction conflicts       size tier2     variables
+c         MB    restarts   redundant    glue  trail      remaining
+c          level     rate       size/glu tier1 irredundant
+c 
+c *  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%  221  53 64%
+c l  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%  221  53 64%
+c 1  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%  221  53 64%
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s SATISFIABLE
+v -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 -13 -14 -15 -16 -17 -18 -19 -20 -21
+v -22 -23 -24 -25 -26 -27 -28 -29 -30 -31 -32 -33 -34 -35 -36 -37 -38 -39 -40
+v -41 -42 -43 -44 -45 -46 -47 -48 -49 -50 -51 -52 -53 -54 -55 -56 -57 -58 -59
+v -60 -61 -62 -63 -64 -65 -66 -67 -68 -69 -70 -71 -72 -73 -74 -75 -76 -77 -78
+v -79 -80 -81 -82 -83 0
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.00   67.05% parse
+c         0.00   28.79% lucky
+c         0.00   28.79% search
+c         0.00    0.00% simplify
+c   =================================
+c         0.00   42.44% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c lucky:                         1       100.00 %  of tried
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                      0         0.00 %  learned literals
+c minishrunken:                  0         0.00 %  learned literals
+c propagations:                  0         0.00 M  per second
+c ticks:                         0         0.00    propagation
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ glue usage ] ---------------------------------------------------------
+c 
+c focused glue 2 used 0 clauses 0.000% accumulated 0.000% tier1
+c focused glue 3 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 4 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 5 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 6 used 0 clauses 0.000% accumulated 0.000% tier2
+c 
+c stable glue 2 used 0 clauses 0.000% accumulated 0.000% tier1
+c stable glue 3 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 4 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 5 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 6 used 0 clauses 0.000% accumulated 0.000% tier2
+c 
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.00    seconds
+c total real time since initialization:            0.00    seconds
+c maximum resident set size of process:            4.12    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 10
+
+# SAT SOLVE START
++ cmd_pid=60
++ wait 60
++ bdd_minisat_all_release /tmp/tmp.ddCkRvcvhr.cnf
+==============================[MINISAT_ALL]==========================================
+| Time | Conflicts | Propagations | TOTAL       |            |   LEARNT  | OBDD     |
+|      |           |              | Solutions   | Clauses    |   Clauses | Nodes    |
+=====================================================================================
+==============================================================================
+input             : /tmp/tmp.ddCkRvcvhr.cnf
+variables         :           83
+cutwidth          :          176
+restarts          :            1
+conflicts         :          422           (       40 / sec      )
+decisions         :      4775146           (   447701 / sec      )
+propagations      :      5662449           (   530892 / sec      )
+inspects          :     15294404           (  1433951 / sec      )
+conflict literals :         1780           (     0.61 % deleted  )
+cpu time (solve)  :        10.67 sec	
+refreshes         :            0
+|obdd|            :      4735032
+cache hits        :      2386543
+cache lookup      :      4774326
+cache type        : cutset
+cache frequency   : lazy
+minisat_all type  : non-blocking
+backtrack method  : bj
+1UIP              : dlevel
+gmp               : disabled
+SAT (full)        : 9223372036854775807+
+# SAT SOLVE END
+
++ set +x
+	Command being timed: "/app/solve-bmsa.sh 7168m 1g h3 model_120.sbml"
+	User time (seconds): 11.33
+	System time (seconds): 3.01
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1272448
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 398535
+	Voluntary context switches: 4352
+	Involuntary context switches: 373
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+# Runner: docker exit code 0, wall time 13.0s

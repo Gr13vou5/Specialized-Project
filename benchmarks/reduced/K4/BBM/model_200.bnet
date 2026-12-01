@@ -1,0 +1,15 @@
+targets, factors
+v_ATM, ((v_DNA_Damage & !v_p53_A) | (v_DNA_Damage & v_p53_A & !v_E2F1 & !v_HDAC1) | (v_DNA_Damage & v_p53_A & v_E2F1))
+v_Cdc25A, ((!v_ATM & !v_p38MAPK) | (!v_ATM & v_p38MAPK & !v_miR_34a) | (v_ATM & !v_p38MAPK))
+v_DNA_Damage, v_DNA_Damage
+v_E2F1, ((!v_ATM & !v_miR_34a & !v_c_Myc & !(!v_cdk46_CycD & !v_cdk2_CycE)) | (!v_ATM & !v_miR_34a & v_c_Myc) | (!v_ATM & v_miR_34a & !v_c_Myc & !(!v_cdk46_CycD & !v_cdk2_CycE) & !v_Sirt_1) | (!v_ATM & v_miR_34a & v_c_Myc) | (v_ATM & !v_miR_34a & !v_c_Myc & !(!v_cdk46_CycD & !v_cdk2_CycE)) | (v_ATM & !v_miR_34a & v_c_Myc) | (v_ATM & v_miR_34a & !v_c_Myc & !v_Cdc25A & !(!v_cdk46_CycD & !v_cdk2_CycE) & !v_Sirt_1) | (v_ATM & v_miR_34a & !v_c_Myc & v_Cdc25A & !(!v_cdk46_CycD & !v_cdk2_CycE)) | (v_ATM & v_miR_34a & v_c_Myc))
+v_HDAC1, (!v_DNA_Damage | (v_DNA_Damage & !v_miR_34a & !v_Sirt_1))
+v_Sirt_1, ((!v_miR_34a & v_E2F1) | (v_miR_34a & v_E2F1 & !v_HDAC1))
+v_c_Myc, ((!v_p38MAPK & !v_miR_34a & !v_p21 & !(!v_cdk46_CycD & !v_cdk2_CycE)) | (!v_p38MAPK & v_miR_34a & !v_p21 & !(!v_cdk46_CycD & !v_cdk2_CycE) & v_E2F1) | (v_p38MAPK & !v_p21 & !(!v_cdk46_CycD & !v_cdk2_CycE)))
+v_cdk2_CycE, (!v_miR_34a & !v_p21 & v_Cdc25A & v_E2F1)
+v_cdk46_CycD, (!v_miR_34a & !v_p21 & v_Cdc25A)
+v_miR_34a, v_ATM
+v_p21, ((!v_p38MAPK & v_p53_A) | (v_p38MAPK & !v_p53_A & !v_c_Myc & !(v_p53 & !v_p53_A)) | (v_p38MAPK & !v_p53_A & v_c_Myc & !v_HDAC1 & !(v_p53 & !v_p53_A)) | (v_p38MAPK & v_p53_A))
+v_p38MAPK, (v_ATM & !v_p53_A)
+v_p53, ((!v_ATM & v_p38MAPK & !((!v_ATM & !v_p53 & !v_p53_A) | (!v_ATM & v_p53))) | v_ATM)
+v_p53_A, ((!v_p53 & !(v_p53 & !v_p53_A) & !((!v_p53_A & v_p53) | v_p53_A) & !v_Sirt_1) | (v_p53 & !(v_p53 & !v_p53_A) & !v_Sirt_1))

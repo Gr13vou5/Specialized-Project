@@ -1,0 +1,12 @@
+targets, factors
+v_ABA, v_ABA
+v_ABH1, v_ABH1
+v_CA, (((v_ROS & v_ABA) | (v_ROS & v_CA) | ((!v_ABH1 | !v_ERA1 | v_MRP5) & v_ROS & !v_DEPOLAR)) & !v_CA)
+v_DEPOLAR, (v_CA | (v_CA & !v_pH) | !(!v_PA & !v_CA & !v_pH) | v_SLAC1 | (v_ABA & v_DEPOLAR))
+v_ERA1, v_ERA1
+v_MRP5, v_MRP5
+v_PA, (v_ABA | v_PA | v_CA)
+v_PEPC, (!(v_PEPC & !v_CA) & !v_ABA)
+v_ROS, (((v_ABA | (v_ABA & v_PA & v_pH)) & !v_ROS) | (v_ABA & v_PA & v_pH))
+v_SLAC1, ((v_ABA | (v_CA & v_ABA)) & (v_ROS | (v_CA & v_ABA)) & v_ABA & (!v_ERA1 | v_MRP5 | !v_ABH1) & !(v_PEPC & !(v_ABA & v_DEPOLAR) & !v_CA))
+v_pH, (v_ABA & !(!v_PA & !v_CA & !v_pH))

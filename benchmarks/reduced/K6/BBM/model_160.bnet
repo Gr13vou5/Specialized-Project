@@ -1,0 +1,38 @@
+targets, factors
+v_CD4, v_CD4
+v_CD80, v_CD80
+v_CGC, v_CGC
+v_FOXP3, ((!v_STAT1 & !v_STAT3 & !v_NFAT1 & v_FOXP3) | (!v_STAT1 & !v_STAT3 & v_NFAT1 & !v_FOXP3 & !(v_RAS & v_ITK_b1) & v_TGFB_In) | (!v_STAT1 & !v_STAT3 & v_NFAT1 & v_FOXP3) | (!v_STAT1 & v_STAT3 & v_FOXP3) | (v_STAT1 & v_FOXP3))
+v_GP130, v_GP130
+v_IL12RB1, v_IL12RB1
+v_IL12RB2, v_IL12RB2
+v_IL12_In, v_IL12_In
+v_IL1R, (v_IL1_In & v_IL1RAP & v_IL1R1)
+v_IL1R1, v_IL1R1
+v_IL1RAP, v_IL1RAP
+v_IL1_In, v_IL1_In
+v_IL2, (v_RAS & v_ITK_b1 & v_NFAT1 & v_NFKB & !v_FOXP3 & !(v_STAT3 & !(v_IL1R & !(v_STAT3 & !(v_IL1R & v_IL2R_b1)))))
+v_IL23_In, v_IL23_In
+v_IL2RB, v_IL2RB
+v_IL2R_b1, ((!v_IL2R_b1 & v_IL2RB & v_CGC & v_IL2) | (v_IL2R_b1 & !v_IL2R_b2 & v_IL2RB & v_CGC & v_IL2) | (v_IL2R_b1 & v_IL2R_b2))
+v_IL2R_b2, (v_IL2R_b1 & v_NFKB & v_NFAT2A_b1 & !(v_STAT3 & !(v_IL1R & !(v_STAT3 & !(v_IL1R & v_IL2R_b1)))) & v_IL2RB & v_CGC & v_IL2)
+v_IL6_In, v_IL6_In
+v_ITK_b1, (v_TCR_b1 & v_TCR_b2)
+v_Lck, (v_TCR_b1 & v_TCR_b2 & v_CD4)
+v_MHCII_b1, v_MHCII_b1
+v_MHCII_b2, (v_MHCII_b1 & v_MHCII_b2)
+v_NFAT1, (v_Zap70 & v_PIP2)
+v_NFAT2A_b1, ((!v_NFAT1 & v_NFAT2A_b1 & v_NFAT2A_b2) | (v_NFAT1 & !(v_Zap70 & v_PIP2) & v_NFAT2A_b1 & v_NFAT2A_b2) | (v_NFAT1 & !(v_Zap70 & v_PIP2) & v_Zap70 & v_PIP2 & !v_NFAT2A_b1 & !v_FOXP3 & v_ITK_b1) | (v_NFAT1 & !(v_Zap70 & v_PIP2) & v_Zap70 & v_PIP2 & v_NFAT2A_b1 & !v_NFAT2A_b2 & !v_FOXP3 & v_ITK_b1) | (v_NFAT1 & !(v_Zap70 & v_PIP2) & v_Zap70 & v_PIP2 & v_NFAT2A_b1 & v_NFAT2A_b2) | (v_NFAT1 & v_Zap70 & v_PIP2 & !v_NFAT2A_b1 & !v_FOXP3 & v_ITK_b1) | (v_NFAT1 & v_Zap70 & v_PIP2 & v_NFAT2A_b1 & !v_NFAT2A_b2 & !v_FOXP3 & v_ITK_b1) | (v_NFAT1 & v_Zap70 & v_PIP2 & v_NFAT2A_b1 & v_NFAT2A_b2))
+v_NFAT2A_b2, ((!v_NFAT1 & v_NFAT2A_b1 & v_NFAT2A_b2 & v_ITK_b1) | (v_NFAT1 & v_NFAT2A_b1 & v_NFAT2A_b2 & !v_FOXP3 & v_ITK_b1))
+v_NFKB, ((!((!((v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2)) & v_Zap70 & v_PIP2) | (v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2)) & ((!((!((v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2)) & v_Zap70 & v_PIP2) | (v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2)) & v_IL1R) | (!((v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2)) & v_Zap70 & v_PIP2) | (v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2))) | (!((v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2)) & v_Zap70 & v_PIP2) | (v_PI3K_b1 & !v_PI3K_b2 & v_PIP2 & !v_FOXP3) | (v_PI3K_b1 & v_PI3K_b2 & v_PIP2))
+v_PI3K_b1, ((!v_TCR_b1 & v_PI3K_b1 & v_PI3K_b2) | (v_TCR_b1 & !v_IL1R & v_PI3K_b1 & v_PI3K_b2) | (v_TCR_b1 & v_IL1R & !(v_Lck & v_CD80) & v_PI3K_b1 & v_PI3K_b2) | (v_TCR_b1 & v_IL1R & v_Lck & v_CD80 & !v_PI3K_b1 & v_RAS) | (v_TCR_b1 & v_IL1R & v_Lck & v_CD80 & v_PI3K_b1 & !v_PI3K_b2 & v_RAS) | (v_TCR_b1 & v_IL1R & v_Lck & v_CD80 & v_PI3K_b1 & v_PI3K_b2))
+v_PI3K_b2, (v_TCR_b1 & v_TCR_b2 & v_IL1R & v_Lck & v_CD80 & v_PI3K_b1 & v_RAS)
+v_PIP2, v_PIP2
+v_RAS, ((!(v_Lck & v_CD80) & v_Zap70) | (v_Lck & v_CD80))
+v_STAT1, ((!(v_IL12_In & v_IL12RB1 & v_IL12RB2) & ((!(v_PI3K_b1 & v_PI3K_b2) & v_GP130 & v_IL6_In) | (v_PI3K_b1 & v_PI3K_b2 & v_GP130))) | (v_IL12_In & v_IL12RB1 & v_IL12RB2))
+v_STAT3, ((!v_IL1R & v_RAS & v_ITK_b1 & v_NFKB & !((!v_IL23_In & v_STAT3 & v_IL1R) | (v_IL23_In & !v_IL12RB1 & v_STAT3 & v_IL1R) | (v_IL23_In & v_IL12RB1 & v_STAT3 & !v_IL1R & v_GP130) | (v_IL23_In & v_IL12RB1 & v_STAT3 & v_IL1R)) & ((!(v_PI3K_b1 & v_PI3K_b2) & v_GP130 & v_IL6_In) | (v_PI3K_b1 & v_PI3K_b2 & v_GP130))) | (!v_IL1R & v_RAS & v_ITK_b1 & v_NFKB & ((!v_IL23_In & v_STAT3 & v_IL1R) | (v_IL23_In & !v_IL12RB1 & v_STAT3 & v_IL1R) | (v_IL23_In & v_IL12RB1 & v_STAT3 & !v_IL1R & v_GP130) | (v_IL23_In & v_IL12RB1 & v_STAT3 & v_IL1R))) | (v_IL1R & v_RAS & v_ITK_b1 & v_NFKB))
+v_TCR_b1, ((!v_TCR_b1 & v_Lck & v_MHCII_b1) | (v_TCR_b1 & !v_TCR_b2 & v_Lck & v_MHCII_b1) | (v_TCR_b1 & v_TCR_b2))
+v_TCR_b2, (v_TCR_b1 & v_Lck & v_MHCII_b1 & v_MHCII_b2)
+v_TGFB_In, v_TGFB_In
+v_Tbet, ((!v_STAT1 & v_Tbet) | (v_STAT1 & !v_Tbet & v_RAS & v_ITK_b1 & v_NFAT1 & v_NFKB & !v_STAT3) | (v_STAT1 & v_Tbet))
+v_Zap70, (v_TCR_b1 & v_TCR_b2 & v_Lck)

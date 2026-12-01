@@ -1,0 +1,5 @@
+targets, factors
+v_Eve_b1, ((!v_Eve_b1 & !v_Odd & !v_Slp) | (v_Eve_b1 & !v_Eve_b2 & !((!v_Eve_b1 & !v_Odd) | (v_Eve_b1 & !v_Eve_b2 & !v_Odd)) & !v_Slp) | (v_Eve_b1 & !v_Eve_b2 & ((!v_Eve_b1 & !v_Odd) | (v_Eve_b1 & !v_Eve_b2 & !v_Odd)) & !v_Slp & !v_Odd) | (v_Eve_b1 & v_Eve_b2))
+v_Eve_b2, (v_Eve_b1 & !v_Odd & !((!v_Eve_b1 & !v_Odd) | (v_Eve_b1 & !v_Eve_b2 & !v_Odd)) & !v_Slp)
+v_Odd, (!v_Eve_b1 & v_Odd)
+v_Slp, ((!v_Eve_b1 & !((!v_Eve_b1 & !v_Slp & !v_Odd) | (v_Eve_b1 & !v_Eve_b2 & !v_Slp & !v_Odd)) & !v_Odd) | (v_Eve_b1 & !v_Eve_b2 & !((!v_Eve_b1 & !v_Slp & !v_Odd) | (v_Eve_b1 & !v_Eve_b2 & !v_Slp & !v_Odd)) & !v_Odd))

@@ -1,0 +1,14 @@
+targets, factors
+v_AKT, (!(v_p53 & !v_AKT) & v_CDK2 & v_mTORC1_S6K1)
+v_CDK2, ((!((!v_p53 & !v_AKT & !v_MYC & v_FOXO) | (v_p53 & !v_AKT & !v_MYC)) & v_mTORC1_S6K1 & !v_MYC & v_E2F1) | (!((!v_p53 & !v_AKT & !v_MYC & v_FOXO) | (v_p53 & !v_AKT & !v_MYC)) & v_mTORC1_S6K1 & v_MYC))
+v_E2F1, ((!v_GF & v_MYC & v_CDK2 & v_E2F1) | (v_GF & v_CDK2 & v_E2F1))
+v_FOXO, ((!v_MAPK & !v_p16 & !v_AKT & !(v_p53 & !v_Metabolism) & v_Metabolism) | (!v_MAPK & !v_p16 & !v_AKT & v_p53 & !v_Metabolism) | (!v_MAPK & v_p16 & !v_AKT))
+v_GF, v_GF
+v_Insulin, v_Insulin
+v_MAPK, (v_GF & v_mTORC1_S6K1)
+v_MDM2, ((!v_p16 & !v_p53 & v_AKT & !v_mTORC1_S6K1 & !v_MYC & !v_E2F1) | (!v_p16 & v_p53 & !v_mTORC1_S6K1 & !v_MYC & !v_E2F1) | (v_p16 & !v_mTORC1_S6K1 & !v_MYC & !v_E2F1))
+v_MYC, (v_MAPK & !v_p53 & v_mTORC1_S6K1 & v_E2F1)
+v_Metabolism, ((!v_MAPK & !v_AKT & v_mTORC1_S6K1 & ((!v_MAPK & v_AKT) | v_MAPK)) | (!v_MAPK & v_AKT & v_mTORC1_S6K1) | (v_MAPK & !v_AKT & ((!v_MAPK & v_AKT) | v_MAPK)) | (v_MAPK & v_AKT))
+v_mTORC1_S6K1, !(v_p53 & !v_Metabolism)
+v_p16, (v_MAPK & !v_p53 & !v_E2F1 & !(!v_AKT & v_MYC))
+v_p53, !v_MDM2

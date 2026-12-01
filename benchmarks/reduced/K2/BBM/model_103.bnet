@@ -1,0 +1,19 @@
+targets, factors
+v_EGFRp, (v_RASp | v_HER2p)
+v_HER2p, v_HER2p
+v_IFNg, v_IFNg
+v_MDM2p, (!(!v_P21p & v_PIP3p) & (v_PIP3p | v_P53p))
+v_P21p, (!v_HER2p & (v_SMADp | v_P53p))
+v_P53p, !v_MDM2p
+v_P53s, (!(v_PIP3s | v_P53s) & (v_RASs | v_P53s))
+v_PDGFBBRs, (v_TGFb | v_SMADp)
+v_PIP3p, (!v_P53p & (v_EGFRp | v_RASp))
+v_PIP3s, (!v_P53s & (v_PDGFBBRs | v_RASs))
+v_RASp, (v_EGFRp | v_bFGF)
+v_RASs, (v_VEGF | v_RASp | v_bFGF)
+v_SMADp, v_TGFb
+v_TGFb, (v_TGFb | v_SMADp)
+v_TNFa, v_TNFa
+v_Thiazolidinedione, v_Thiazolidinedione
+v_VEGF, (v_TNFa | v_PIP3s | v_HER2p | v_PIP3p)
+v_bFGF, (v_PDGFBBRs | v_RASs | v_RASp)

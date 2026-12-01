@@ -1,0 +1,31 @@
+targets, factors
+v_AbnormalTelomer, v_AbnormalTelomer
+v_AceticAcid, v_AceticAcid
+v_Adozelesin, v_Adozelesin
+v_CPR3, v_CPR3
+v_CU2, v_CU2
+v_DRE2_TAH18, v_HK
+v_FIS1, v_HK
+v_H2O2, v_H2O2
+v_HK, v_HK
+v_HOG1, ((v_PTP3 & !v_PTP2) | v_Stress | (v_PTP2 & !v_PTP3) | !(v_PTP2 | v_Stress | v_PTP3))
+v_HOG1_Dep, v_HOG1
+v_Heat, v_Heat
+v_MDV1, v_HK
+v_MG2, v_MG2
+v_MMI1, v_HK
+v_MSN2_4, v_PKA
+v_MT_ALT, (v_PKA | v_RAS2 | v_MT_Frag | v_MMI1)
+v_MT_Frag, ((v_H2O2 & !v_DRE2_TAH18) | (v_MDV1 & !v_FIS1) | v_MT_ALT)
+v_Mating, v_Mating
+v_PKA, (v_Heat | v_RAS2)
+v_PTP2, v_RLM1
+v_PTP3, v_HOG1_Dep
+v_RAS2, (v_RedActinDyn | v_TOR1)
+v_RLM1, (v_SLT2 | v_HOG1)
+v_RedActinDyn, v_RedActinDyn
+v_SDP1, v_MSN2_4
+v_SLT2, ((v_Stress & (!v_SDP1 | !v_PTP2)) | (v_PTP2 & (!v_SDP1 | !v_Stress)) | v_RLM1 | (v_SDP1 & (!v_PTP2 | !v_Stress)) | v_Heat | !(v_SDP1 | v_PTP2 | v_RLM1 | v_Stress | v_Heat))
+v_Salt, v_Salt
+v_Stress, v_Stress
+v_TOR1, v_Stress

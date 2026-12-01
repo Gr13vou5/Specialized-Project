@@ -241,6 +241,11 @@ def parse_bbm_instances() -> dict[str, dict[Solver, Result]]:
         # Proposed BMSA
         d[Solver.HYBRID_BMSA] = parse_or_not_run(f"{LOGS_DIR}/hybrid_bmsa/bbm/*id-{id_}*/*.log", parse_proposed_bmsa_log)
 
+        # fASP-proj (its last line is the count, as with fASP -c)
+        d[Solver.FASP_PROJ] = parse_or_not_run(
+            f"{LOGS_DIR}/fasp_proj/bbm/*{id_}*.log", parse_log_default, fixed_points_patterns["fasp"]
+        )
+
         res_all[id_] = d
 
     return res_all
@@ -263,6 +268,11 @@ def parse_fasp_instances() -> dict[str, dict[Solver, Result]]:
         # Proposed BMSA
         d[Solver.HYBRID_BMSA] = parse_or_not_run(
             f"{LOGS_DIR}/hybrid_bmsa/fasp/**/{id_}.bnet.log", parse_proposed_bmsa_log
+        )
+
+        # fASP-proj
+        d[Solver.FASP_PROJ] = parse_or_not_run(
+            f"{LOGS_DIR}/fasp_proj/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
         )
 
 
@@ -314,6 +324,7 @@ def parse_num_fixed_points() -> dict[str, int]:
             Solver.HYBRID_BMSA,
             Solver.FASP_SRC,
             Solver.FASP_CONJ,
+            Solver.FASP_PROJ,
         ):
             res = results.get(solver)
             if res and res.num_fixed_points is not None:

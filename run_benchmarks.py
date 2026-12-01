@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Run fASP-c, fASP-s, H.E. and PFVS on the benchmark sets and write the logs
+"""Run fASP-c, fASP-s, H.E., PFVS and fASP-proj on the benchmark sets and write the logs
 that logs_analysis/ reads.
 
 The protocol follows the original SAC4BN runs whose logs are in logs/:
 
 * every solver runs in its Docker image (build/docker/fasp -> "fasp",
-  build/docker/proposed -> "bsaf") under GNU time (`time -v`);
+  build/docker/proposed -> "bsaf", fASP_proj -> "fasp-proj") under GNU time
+  (`time -v`);
 * CPU time is limited per process to --time-limit seconds, like `ulimit -t`
   (default 1800 = 30 minutes), and memory to --memory (no swap);
 * fASP-c / fASP-s run `fASP FILE -c -m 0 [-e source]`, H.E. runs
   `/app/solve-bmsa.sh HEAP 1g h3 FILE` (on the biodivine SBML files for BBM,
   as in the original runs, and on SBML copies of reduced BBM networks written by
-  bnet_to_sbml.py) and PFVS runs `java -jar FPCollector.jar FILE.bn -m`.
+  bnet_to_sbml.py) and PFVS runs `java -jar FPCollector.jar FILE.bn -m`;
+* fASP-proj runs `fasp_proj.py FILE` (counting, projected onto a feedback
+  vertex set).
 
 Every log starts with the machine, date and limits it was produced with.
 Finished logs are never rerun, so an interrupted run continues where it
@@ -60,12 +63,12 @@ PFVS_DIR = ROOT / "PFVS"
 
 SETS = ("bbm", "selected", "random", "adf")
 DEFAULT_SETS = ("bbm", "selected", "random")
-TOOLS = ("fasp_c", "fasp_s", "he", "pfvs")
-VARIANTS = ("A", "B", "C", "D1", "D2", "E", "M")  #variants
+TOOLS = ("fasp_c", "fasp_s", "he", "pfvs", "fasp_p")
+VARIANTS = ("C", "L", "S", "D2", "K2", "K4", "K6")
 REDUCED_SET_DIRS = {"bbm": ("BBM",), "random": ("Random",), "selected": ("Selected",), "adf": ("ADF", "bnet")}
 
 SET_DIR = {"bbm": "bbm", "random": "fasp/Random", "selected": "fasp/Selected", "adf": "adf"}
-TOOL_DIR = {"fasp_c": "fasp_conj", "fasp_s": "fasp_src", "he": "hybrid_bmsa"}
+TOOL_DIR = {"fasp_c": "fasp_conj", "fasp_s": "fasp_src", "he": "hybrid_bmsa", "fasp_p": "fasp_proj"}
 
 TIME_FIELDS = {
     "user": re.compile(r"^\s+User time \(seconds\): ([\d.]+)", re.M),
@@ -93,6 +96,7 @@ class Config:
     heap: str
     fasp_image: str
     he_image: str
+    proj_image: str
     user: str | None
     force: bool
 
@@ -173,6 +177,8 @@ def command(cfg, tool, inst, container):
     if tool in ("fasp_c", "fasp_s"):
         args = [inst.bnet.name, "-c", "-m", "0"] + (["-e", "source"] if tool == "fasp_s" else [])
         return docker_run(cfg, container, cfg.fasp_image, [(inst.bnet.parent, "/benchmark", True)], args)
+    if tool == "fasp_p":
+        return docker_run(cfg, container, cfg.proj_image, [(inst.bnet.parent, "/benchmark", True)], [inst.bnet.name])
     if tool == "he":
         f = solver_input(tool, inst)
         return docker_run(cfg, container, cfg.he_image, [(f.parent, "/benchmark", True)],
@@ -386,13 +392,13 @@ def docker_memory_kb():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Run fASP-c, fASP-s, H.E. and PFVS on the benchmark sets.")
+    ap = argparse.ArgumentParser(description="Run fASP-c, fASP-s, H.E., PFVS and fASP-proj on the benchmark sets.")
     ap.add_argument("--sets", nargs="+", choices=SETS, default=list(DEFAULT_SETS),
                     help="benchmark sets (default: bbm selected random)")
     ap.add_argument("--tools", nargs="+", choices=TOOLS, default=list(TOOLS),
                     help="solvers (default: all)")
     ap.add_argument("--reduced", nargs="+", choices=VARIANTS, metavar="VARIANT",
-                    help="run the networks reduced by bn_reduce.py with these variants (A B C D1 D2 E M) "
+                    help="run the networks reduced by bn_reduce.py with these variants (C L S D2 K2 K4 K6) "
                          "instead of the original ones")
     ap.add_argument("--reduced-dir", type=Path, default=REDUCED,
                     help="where bn_reduce.py wrote the reduced networks (default: benchmarks/reduced)")
@@ -409,15 +415,18 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="print the commands without running them")
     ap.add_argument("--fasp-image", default="fasp")
     ap.add_argument("--he-image", default="bsaf")
+    ap.add_argument("--proj-image", default="fasp-proj")
     args = ap.parse_args(argv)
 
     check_docker()
     images = {args.fasp_image} if set(args.tools) & {"fasp_c", "fasp_s"} else set()
     images |= {args.he_image} if set(args.tools) & {"he", "pfvs"} else set()
+    images |= {args.proj_image} if "fasp_p" in args.tools else set()
     missing = [i for i in sorted(images) if not docker_ok(["image", "inspect", i])]
     if missing and not args.dry_run:
         sys.exit(f"missing Docker image(s) {missing}; build them with "
-                 "sh build/docker/fasp/build.sh and sh build/docker/proposed/build.sh")
+                 "sh build/docker/fasp/build.sh and sh build/docker/proposed/build.sh, "
+                 "then (fASP-proj, on top of fasp) docker build -t fasp-proj fASP_proj")
 
     docker_kb = docker_memory_kb()
     if args.memory:
@@ -438,7 +447,7 @@ def main(argv=None):
         logs=logs.resolve(), time_limit=args.time_limit,
         wall_limit=2 * args.time_limit + 120,
         memory=f"{memory_kb // 1024}m", memory_kb=memory_kb, heap=f"{heap_kb // 1024}m",
-        fasp_image=args.fasp_image, he_image=args.he_image,
+        fasp_image=args.fasp_image, he_image=args.he_image, proj_image=args.proj_image,
         user=f"{os.getuid()}:{os.getgid()}" if hasattr(os, "getuid") else None,
         force=args.force)
 

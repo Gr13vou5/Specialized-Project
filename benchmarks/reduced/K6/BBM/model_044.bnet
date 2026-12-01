@@ -1,0 +1,8 @@
+targets, factors
+v_AD, ((v_IS & !(v_BC & v_PIC & !(v_IL4II | v_Th2II))) | (v_AD & !(v_BC & v_PIC & !(v_IL4II | v_Th2II))))
+v_BC, (v_PIC | v_BC)
+v_EL2, (v_EL2 | v_Th2II)
+v_IL4II, ((v_Th2II & !(v_PIC & !v_IL4II)) | v_EL2 | (v_PIC & !(v_PIC & !v_IL4II)))
+v_IS, v_IS
+v_PIC, ((v_AD | v_IS) & !(v_Th2II | (v_BC & v_IS)))
+v_Th2II, (v_PIC & !(v_PIC & !v_IL4II))

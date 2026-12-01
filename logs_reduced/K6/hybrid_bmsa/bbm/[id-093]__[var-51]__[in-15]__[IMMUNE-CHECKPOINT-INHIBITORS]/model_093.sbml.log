@@ -1,0 +1,568 @@
+# Host: MSI
+# Start date: Tue Dec 01 04:22:27 +07 2026
+# Machine: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz; 6 logical CPUs; 11.7 GiB RAM; Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+# Limits: cpu_time_s=1800 memory_kb=9437184 wall_s=3720
+# Input: benchmarks/reduced/K6/BBM/model_093.sbml (bn_reduce.py variant K6)
+# Command: docker run --rm --name bench-19125-232 --network none --ulimit cpu=1800:1800 --memory 9216m --memory-swap 9216m --user 1000:1000 -v /mnt/c/Users/USER/Desktop/Specialized-Project/benchmarks/reduced/K6/BBM:/benchmark:ro bsaf /app/solve-bmsa.sh 7168m 1g h3 model_093.sbml
+------------------------------------------------------------
+# ENCODE START
++ cmd_pid=11
++ wait 11
++ java -Xms7168m -Xmx7168m -Xss1g -jar /app/bsaf.jar --sbml /benchmark/model_093.sbml --cnf /tmp/tmp.w1eTNStuHG.cnf -h3
+
+Config(sbmlFileName = /benchmark/model_093.sbml, bnetFileName = , cnfFileName = /tmp/tmp.w1eTNStuHG.cnf, tseitin = false, tseitinProj = false, pi = false, hybrid1 = false, hybrid2 = false, hybrid3 = true)
+
+WARNING: sun.reflect.Reflection.getCallerClass is not supported. This will impact performance.
+2026-11-30 21:22:28,178 main ERROR Could not determine local host name java.net.UnknownHostException: 24429e29e949: 24429e29e949: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1670)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:54)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:620)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1705)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:620)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:699)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:716)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:270)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:155)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:47)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:309)
+	at org.apache.log4j.Logger$PrivateManager.getContext(Logger.java:59)
+	at org.apache.log4j.Logger.getLogger(Logger.java:41)
+	at org.sbml.jsbml.JSBML.loadClasses(JSBML.java:294)
+	at org.sbml.jsbml.xml.stax.SBMLReader.<clinit>(SBMLReader.java:110)
+	at org.sbml.jsbml.SBMLReader.readSBMLFromFile(SBMLReader.java:235)
+	at jp.kobe_u.bsaf.sbml.SbmlQualModel$.fromFile(SbmlQualModel.scala:15)
+	at jp.kobe_u.bsaf.Main$.main(Main.scala:25)
+	at jp.kobe_u.bsaf.Main.main(Main.scala)
+Caused by: java.net.UnknownHostException: 24429e29e949: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:930)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:848)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1665)
+	... 18 more
+
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_CD80_86, !v_NFIL3, v_Ca_NFAT, !v_anti_CTLA4), Set(!v_NFIL3, !v_Ca_NFAT, !v_anti_CTLA4, v_CD80_86, v_FOXP3)))
+Some(Vector(Set(v_anti_CTLA4), Set(!v_Ca_NFAT, !v_FOXP3), Set(v_NFIL3), Set(!v_CD80_86)))
+(Set(v_CD80_86, !v_NFIL3, v_Ca_NFAT, !v_anti_CTLA4),Set(-2, 16, -4, 29))
+(Set(!v_NFIL3, !v_Ca_NFAT, !v_anti_CTLA4, v_CD80_86, v_FOXP3),Set(29, -5, 16, 4, -2))
+(Set(v_anti_CTLA4),Set(-29))
+(Set(!v_Ca_NFAT, !v_FOXP3),Set(4, 5))
+(Set(v_NFIL3),Set(-16))
+(Set(!v_CD80_86),Set(2))
+
+Some(Vector(Set(!v_TCR, v_ICOS, !v_LAG3), Set(v_TCR, !v_LAG3)))
+Some(Vector(Set(v_LAG3), Set(!v_TCR, !v_ICOS)))
+(Set(!v_TCR, v_ICOS, !v_LAG3),Set(21, -6, 11))
+(Set(v_TCR, !v_LAG3),Set(-21, 11))
+(Set(v_LAG3),Set(-11))
+(Set(!v_TCR, !v_ICOS),Set(21, 6))
+
+Some(Vector(Set(!v_PI3K_AKT, !v_STAT3, !v_NFIL3)))
+Some(Vector(Set(v_NFIL3), Set(v_STAT3), Set(v_PI3K_AKT)))
+(Set(!v_PI3K_AKT, !v_STAT3, !v_NFIL3),Set(19, 20, 16))
+(Set(v_NFIL3),Set(-16))
+(Set(v_STAT3),Set(-20))
+(Set(v_PI3K_AKT),Set(-19))
+
+Some(Vector(Set(v_MAPKs, !v_NFIL3, v_ICOS_L), Set(!v_MAPKs, !v_NFIL3, v_Ca_NFAT, v_ICOS_L), Set(!v_NFIL3, !v_Ca_NFAT, v_FOXP3, v_ICOS_L, !v_MAPKs), Set(!v_NFIL3, !v_FOXP3, v_STAT3, !v_Ca_NFAT, v_ICOS_L, !v_MAPKs)))
+Some(Vector(Set(!v_MAPKs, !v_Ca_NFAT, !v_FOXP3, !v_STAT3), Set(v_NFIL3), Set(!v_ICOS_L)))
+(Set(v_MAPKs, !v_NFIL3, v_ICOS_L),Set(-13, 16, -7))
+(Set(!v_MAPKs, !v_NFIL3, v_Ca_NFAT, v_ICOS_L),Set(13, 16, -4, -7))
+(Set(!v_NFIL3, !v_Ca_NFAT, v_FOXP3, v_ICOS_L, !v_MAPKs),Set(-7, 13, -5, 16, 4))
+(Set(!v_NFIL3, !v_FOXP3, v_STAT3, !v_Ca_NFAT, v_ICOS_L, !v_MAPKs),Set(5, -7, 13, -20, 16, 4))
+(Set(!v_MAPKs, !v_Ca_NFAT, !v_FOXP3, !v_STAT3),Set(13, 4, 5, 20))
+(Set(v_NFIL3),Set(-16))
+(Set(!v_ICOS_L),Set(7))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_MAPKs, v_LAG3_L, !v_Tbet), Set(v_MHCII, v_MAPKs, !v_LAG3_L, !v_Tbet), Set(!v_MAPKs, v_LAG3_L, !v_Tbet, v_STAT3), Set(v_STAT3, v_MHCII, !v_Tbet, !v_LAG3_L, !v_MAPKs)))
+Some(Vector(Set(!v_MHCII, !v_LAG3_L), Set(!v_MAPKs, !v_STAT3), Set(v_Tbet)))
+(Set(v_MAPKs, v_LAG3_L, !v_Tbet),Set(-13, -12, 27))
+(Set(v_MHCII, v_MAPKs, !v_LAG3_L, !v_Tbet),Set(-15, -13, 12, 27))
+(Set(!v_MAPKs, v_LAG3_L, !v_Tbet, v_STAT3),Set(13, -12, 27, -20))
+(Set(v_STAT3, v_MHCII, !v_Tbet, !v_LAG3_L, !v_MAPKs),Set(13, -15, 27, 12, -20))
+(Set(!v_MHCII, !v_LAG3_L),Set(15, 12))
+(Set(!v_MAPKs, !v_STAT3),Set(13, 20))
+(Set(v_Tbet),Set(-27))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(!v_TCR, v_VAV), Set(!v_TCR, !v_VAV, v_ICOS), Set(v_TCR)))
+Some(Vector(Set(!v_TCR, !v_VAV, !v_ICOS)))
+(Set(!v_TCR, v_VAV),Set(21, -28))
+(Set(!v_TCR, !v_VAV, v_ICOS),Set(21, 28, -6))
+(Set(v_TCR),Set(-21))
+(Set(!v_TCR, !v_VAV, !v_ICOS),Set(21, 28, 6))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(!v_FOXP3, v_STAT3), Set(!v_TGFb, v_STAT3)))
+Some(Vector(Set(!v_STAT3), Set(v_TGFb, v_FOXP3)))
+(Set(!v_FOXP3, v_STAT3),Set(5, -20))
+(Set(!v_TGFb, v_STAT3),Set(22, -20))
+(Set(!v_STAT3),Set(20))
+(Set(v_TGFb, v_FOXP3),Set(-22, -5))
+
+Some(Vector(Set(v_Ca_NFAT, v_PD1_L, !v_Tbet), Set(!v_PI3K_AKT, !v_Ca_NFAT, v_PD1_L, !v_Tbet), Set(!v_Tbet, v_PD1_L, !v_Ca_NFAT, v_MAPKs, v_PI3K_AKT), Set(v_STAT3, !v_Tbet, v_PD1_L, !v_Ca_NFAT, !v_MAPKs, v_PI3K_AKT)))
+Some(Vector(Set(v_PI3K_AKT, !v_MAPKs, !v_Ca_NFAT, !v_STAT3), Set(!v_PD1_L), Set(v_Tbet)))
+(Set(v_Ca_NFAT, v_PD1_L, !v_Tbet),Set(-4, -18, 27))
+(Set(!v_PI3K_AKT, !v_Ca_NFAT, v_PD1_L, !v_Tbet),Set(19, 4, -18, 27))
+(Set(!v_Tbet, v_PD1_L, !v_Ca_NFAT, v_MAPKs, v_PI3K_AKT),Set(-18, -19, 27, -13, 4))
+(Set(v_STAT3, !v_Tbet, v_PD1_L, !v_Ca_NFAT, !v_MAPKs, v_PI3K_AKT),Set(-18, -19, 13, 27, -20, 4))
+(Set(v_PI3K_AKT, !v_MAPKs, !v_Ca_NFAT, !v_STAT3),Set(-19, 13, 4, 20))
+(Set(!v_PD1_L),Set(18))
+(Set(v_Tbet),Set(-27))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(!v_FOXP3, !v_STAT3, !v_PD1, v_CD80_86, !v_CTLA4), Set(v_CD80_86, !v_CTLA4, !v_TIGIT_L, !v_PD1), Set(!v_FOXP3, !v_STAT3, !v_PD1, !v_CD80_86, v_TCR, !v_CTLA4), Set(!v_PD1, !v_CD80_86, v_TCR, !v_CTLA4, !v_TIGIT_L), Set(!v_FOXP3, !v_STAT3, !v_PD1, !v_CD80_86, !v_TCR, !v_CTLA4, v_ICOS), Set(!v_PD1, !v_CD80_86, !v_TCR, !v_CTLA4, !v_TIGIT_L, v_ICOS), Set(!v_FOXP3, !v_STAT3, !v_PD1, !v_CD80_86, !v_ICOS, !v_TCR, v_TNFRs, !v_CTLA4), Set(!v_PD1, !v_CD80_86, !v_ICOS, !v_TCR, v_TNFRs, !v_CTLA4, !v_TIGIT_L)))
+Some(Vector(Set(v_TIGIT_L, !v_FOXP3, v_STAT3), Set(v_TIGIT_L, v_FOXP3), Set(!v_TCR, !v_TNFRs, !v_CD80_86, !v_ICOS), Set(v_PD1), Set(v_CTLA4)))
+(Set(!v_FOXP3, !v_STAT3, !v_PD1, v_CD80_86, !v_CTLA4),Set(5, 20, 17, 3, -2))
+(Set(v_CD80_86, !v_CTLA4, !v_TIGIT_L, !v_PD1),Set(-2, 3, 23, 17))
+(Set(!v_FOXP3, !v_STAT3, !v_PD1, !v_CD80_86, v_TCR, !v_CTLA4),Set(5, 20, 2, 17, 3, -21))
+(Set(!v_PD1, !v_CD80_86, v_TCR, !v_CTLA4, !v_TIGIT_L),Set(2, 17, 3, -21, 23))
+(Set(!v_FOXP3, !v_STAT3, !v_PD1, !v_CD80_86, !v_TCR, !v_CTLA4, v_ICOS),Set(5, 20, 21, 2, 17, 3, -6))
+(Set(!v_PD1, !v_CD80_86, !v_TCR, !v_CTLA4, !v_TIGIT_L, v_ICOS),Set(21, 2, 17, 3, 23, -6))
+(Set(!v_FOXP3, !v_STAT3, !v_PD1, !v_CD80_86, !v_ICOS, !v_TCR, v_TNFRs, !v_CTLA4),Set(5, 20, 6, 21, 2, 17, -25, 3))
+(Set(!v_PD1, !v_CD80_86, !v_ICOS, !v_TCR, v_TNFRs, !v_CTLA4, !v_TIGIT_L),Set(6, 21, 2, 17, -25, 3, 23))
+(Set(v_TIGIT_L, !v_FOXP3, v_STAT3),Set(-23, 5, -20))
+(Set(v_TIGIT_L, v_FOXP3),Set(-23, -5))
+(Set(!v_TCR, !v_TNFRs, !v_CD80_86, !v_ICOS),Set(21, 25, 2, 6))
+(Set(v_PD1),Set(-17))
+(Set(v_CTLA4),Set(-3))
+
+Some(Vector(Set(v_IL27)))
+Some(Vector(Set(!v_IL27)))
+(Set(v_IL27),Set(-10))
+(Set(!v_IL27),Set(10))
+
+Some(Vector(Set(!v_NFIL3, !v_STAT3, v_MHCII, !v_PD1, !v_Tbet, v_Antigen, !v_LAG3), Set(v_MHCII, !v_PD1, v_Antigen, !v_LAG3, !v_TIM3_L), Set(!v_NFIL3, !v_MHCII, !v_STAT3, !v_PD1, !v_Tbet, v_Antigen, v_MHCI), Set(!v_MHCII, !v_PD1, v_Antigen, v_MHCI, !v_TIM3_L), Set(!v_NFIL3, v_LAG3, !v_STAT3, !v_PD1, !v_Tbet, v_Antigen, v_MHCI), Set(v_LAG3, !v_PD1, v_Antigen, v_MHCI, !v_TIM3_L)))
+Some(Vector(Set(!v_Antigen), Set(v_TIM3_L, v_NFIL3, !v_Tbet), Set(v_TIM3_L, !v_NFIL3, !v_Tbet, v_STAT3), Set(v_TIM3_L, v_Tbet), Set(!v_MHCII, !v_MHCI), Set(!v_MHCI, v_LAG3), Set(v_PD1)))
+(Set(!v_NFIL3, !v_STAT3, v_MHCII, !v_PD1, !v_Tbet, v_Antigen, !v_LAG3),Set(20, -15, 17, 27, -1, 16, 11))
+(Set(v_MHCII, !v_PD1, v_Antigen, !v_LAG3, !v_TIM3_L),Set(24, -15, 17, -1, 11))
+(Set(!v_NFIL3, !v_MHCII, !v_STAT3, !v_PD1, !v_Tbet, v_Antigen, v_MHCI),Set(20, 17, 27, -1, 16, -14, 15))
+(Set(!v_MHCII, !v_PD1, v_Antigen, v_MHCI, !v_TIM3_L),Set(24, 17, -1, -14, 15))
+(Set(!v_NFIL3, v_LAG3, !v_STAT3, !v_PD1, !v_Tbet, v_Antigen, v_MHCI),Set(20, -11, 17, 27, -1, 16, -14))
+(Set(v_LAG3, !v_PD1, v_Antigen, v_MHCI, !v_TIM3_L),Set(24, -11, 17, -1, -14))
+(Set(!v_Antigen),Set(1))
+(Set(v_TIM3_L, v_NFIL3, !v_Tbet),Set(-24, -16, 27))
+(Set(v_TIM3_L, !v_NFIL3, !v_Tbet, v_STAT3),Set(-24, 16, 27, -20))
+(Set(v_TIM3_L, v_Tbet),Set(-24, -27))
+(Set(!v_MHCII, !v_MHCI),Set(15, 14))
+(Set(!v_MHCI, v_LAG3),Set(14, -11))
+(Set(v_PD1),Set(-17))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(!v_NFIL3, v_TNFRs_L, !v_TCR, !v_Ca_NFAT, v_VAV), Set(!v_NFIL3, v_TNFRs_L, !v_Ca_NFAT, v_TCR), Set(!v_VAV, !v_NFIL3, v_TNFRs_L, !v_TCR, !v_Ca_NFAT, v_MAPKs), Set(!v_VAV, !v_NFIL3, v_TNFRs_L, !v_TCR, !v_Ca_NFAT, v_FOXP3, !v_MAPKs)))
+Some(Vector(Set(v_Ca_NFAT), Set(!v_TNFRs_L), Set(v_NFIL3)))
+(Set(!v_NFIL3, v_TNFRs_L, !v_TCR, !v_Ca_NFAT, v_VAV),Set(-26, 21, 16, 4, -28))
+(Set(!v_NFIL3, v_TNFRs_L, !v_Ca_NFAT, v_TCR),Set(-26, 16, -21, 4))
+(Set(!v_VAV, !v_NFIL3, v_TNFRs_L, !v_TCR, !v_Ca_NFAT, v_MAPKs),Set(28, -26, 21, 16, -13, 4))
+(Set(!v_VAV, !v_NFIL3, v_TNFRs_L, !v_TCR, !v_Ca_NFAT, v_FOXP3, !v_MAPKs),Set(28, -26, 21, 13, -5, 16, 4))
+(Set(v_Ca_NFAT),Set(-4))
+(Set(!v_TNFRs_L),Set(26))
+(Set(v_NFIL3),Set(-16))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(!v_IFNG, v_IL27), Set(!v_IFNG, !v_IL27, !v_PI3K_AKT, v_IL12), Set(!v_IFNG, !v_IL27, v_PI3K_AKT), Set(v_IFNG)))
+Some(Vector(Set(!v_IFNG, !v_IL27, !v_PI3K_AKT, !v_IL12)))
+(Set(!v_IFNG, v_IL27),Set(8, -10))
+(Set(!v_IFNG, !v_IL27, !v_PI3K_AKT, v_IL12),Set(8, 10, 19, -9))
+(Set(!v_IFNG, !v_IL27, v_PI3K_AKT),Set(8, 10, -19))
+(Set(v_IFNG),Set(-8))
+(Set(!v_IFNG, !v_IL27, !v_PI3K_AKT, !v_IL12),Set(8, 10, 19, 9))
+
+Some(Vector(Set(v_CD80_86, !v_CTLA4, !v_PD1), Set(!v_CD80_86, v_TIGIT_L, !v_FOXP3, !v_STAT3), Set(v_TIGIT_L, v_PD1, !v_FOXP3, !v_STAT3), Set(v_CTLA4, v_TIGIT_L, !v_FOXP3, !v_STAT3)))
+Some(Vector(Set(!v_CD80_86, v_TIGIT_L, v_FOXP3), Set(v_TIGIT_L, v_PD1, v_FOXP3), Set(!v_CD80_86, v_TIGIT_L, !v_FOXP3, v_STAT3), Set(v_TIGIT_L, v_PD1, !v_FOXP3, v_STAT3), Set(!v_CD80_86, !v_TIGIT_L), Set(!v_TIGIT_L, v_PD1), Set(v_CTLA4, v_TIGIT_L, !v_FOXP3, v_STAT3), Set(v_CTLA4, v_TIGIT_L, v_FOXP3), Set(v_CTLA4, !v_TIGIT_L)))
+(Set(v_CD80_86, !v_CTLA4, !v_PD1),Set(-2, 3, 17))
+(Set(!v_CD80_86, v_TIGIT_L, !v_FOXP3, !v_STAT3),Set(2, -23, 5, 20))
+(Set(v_TIGIT_L, v_PD1, !v_FOXP3, !v_STAT3),Set(-23, -17, 5, 20))
+(Set(v_CTLA4, v_TIGIT_L, !v_FOXP3, !v_STAT3),Set(-3, -23, 5, 20))
+(Set(!v_CD80_86, v_TIGIT_L, v_FOXP3),Set(2, -23, -5))
+(Set(v_TIGIT_L, v_PD1, v_FOXP3),Set(-23, -17, -5))
+(Set(!v_CD80_86, v_TIGIT_L, !v_FOXP3, v_STAT3),Set(2, -23, 5, -20))
+(Set(v_TIGIT_L, v_PD1, !v_FOXP3, v_STAT3),Set(-23, -17, 5, -20))
+(Set(!v_CD80_86, !v_TIGIT_L),Set(2, 23))
+(Set(!v_TIGIT_L, v_PD1),Set(23, -17))
+(Set(v_CTLA4, v_TIGIT_L, !v_FOXP3, v_STAT3),Set(-3, -23, 5, -20))
+(Set(v_CTLA4, v_TIGIT_L, v_FOXP3),Set(-3, -23, -5))
+(Set(v_CTLA4, !v_TIGIT_L),Set(-3, 23))
+
+Some(Vector())
+Some(Vector())
+Map(v_TIM3_L -> 24, v_Antigen -> 1, v_MHCII -> 15, v_TCR -> 21, v_PI3K_AKT -> 19, v_MAPKs -> 13, v_MHCI -> 14, v_TNFRs -> 25, v_CD80_86 -> 2, v_ICOS -> 6, v_TGFb -> 22, v_NFIL3 -> 16, v_Ca_NFAT -> 4, v_CTLA4 -> 3, v_IL27 -> 10, v_TIGIT_L -> 23, v_IL12 -> 9, v_IFNG -> 8, v_PD1_L -> 18, v_TNFRs_L -> 26, v_anti_CTLA4 -> 29, v_LAG3_L -> 12, v_ICOS_L -> 7, v_PD1 -> 17, v_LAG3 -> 11, v_FOXP3 -> 5, v_VAV -> 28, v_Tbet -> 27, v_STAT3 -> 20)
+p cnf 29 96
+29 -4 3 16 -2 0
+29 -5 3 16 4 -2 0
+-29 -3 0
+4 5 -3 0
+-16 -3 0
+2 -3 0
+21 -6 11 4 0
+-21 11 4 0
+-11 -4 0
+21 6 -4 0
+19 20 16 5 0
+-16 -5 0
+-20 -5 0
+-19 -5 0
+-13 16 -7 6 0
+-7 6 -4 13 16 0
+-7 6 13 -5 16 4 0
+5 -7 6 13 -20 16 4 0
+5 20 13 -6 4 0
+-16 -6 0
+7 -6 0
+-13 -12 27 11 0
+-15 27 12 11 -13 0
+-12 13 27 -20 11 0
+13 -15 27 12 -20 11 0
+15 12 -11 0
+13 20 -11 0
+-27 -11 0
+21 -28 13 0
+21 28 -6 13 0
+-21 13 0
+21 28 6 -13 0
+5 -20 16 0
+22 -20 16 0
+20 -16 0
+-22 -5 -16 0
+-4 -18 27 17 0
+-18 17 27 19 4 0
+-18 -19 17 27 -13 4 0
+-18 -19 13 17 27 -20 4 0
+20 -19 13 4 -17 0
+18 -17 0
+-27 -17 0
+5 20 17 3 19 -2 0
+17 3 23 19 -2 0
+5 20 2 17 3 -21 19 0
+2 17 3 -21 23 19 0
+5 20 21 2 17 3 -6 19 0
+21 2 17 3 23 -6 19 0
+5 20 6 21 2 17 -25 3 19 0
+6 21 2 17 -25 3 23 19 0
+-23 5 -20 -19 0
+-23 -5 -19 0
+25 6 21 -19 2 0
+-17 -19 0
+-3 -19 0
+-10 20 0
+10 -20 0
+20 21 -15 17 27 -1 16 11 0
+24 21 -15 17 -1 11 0
+20 21 17 27 -1 16 -14 15 0
+24 21 17 -1 -14 15 0
+20 -11 21 17 27 -1 16 -14 0
+24 -11 21 17 -1 -14 0
+1 -21 0
+-24 -16 27 -21 0
+27 -20 16 -21 -24 0
+-24 -27 -21 0
+15 14 -21 0
+14 -11 -21 0
+-17 -21 0
+25 -26 21 16 4 -28 0
+25 -26 16 -21 4 0
+25 28 -26 21 16 -13 4 0
+25 28 -26 21 13 -5 16 4 0
+-4 -25 0
+26 -25 0
+-16 -25 0
+8 -10 27 0
+10 27 -9 8 19 0
+8 10 -19 27 0
+-8 27 0
+-27 10 9 8 19 0
+-2 3 17 28 0
+5 20 28 -23 2 0
+5 20 28 -23 -17 0
+5 20 -3 28 -23 0
+2 -23 -5 -28 0
+-23 -17 -5 -28 0
+5 -23 2 -20 -28 0
+5 -23 -20 -17 -28 0
+2 23 -28 0
+23 -17 -28 0
+5 -3 -23 -20 -28 0
+-3 -23 -5 -28 0
+-3 23 -28 0
++ exit_status=0
++ set +x
+# ENCODE END
+
+# Using CaDiCaL to detect UNSAT
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2026
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 3.0.1 c60730422e758ef1cebe7aeddf2dda31c996bf04
+c g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0 -Wall -Wextra -O3 -DNDEBUG
+c Tue Oct 13 05:36:54 UTC 2026 Linux buildkitsandbox 6.6.87.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting conflict limit to 10000 conflicts (due to '10000')
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/tmp/tmp.w1eTNStuHG.cnf'
+c opening file to read '/tmp/tmp.w1eTNStuHG.cnf'
+c found 'p cnf 29 96' header
+c parsed 96 clauses in 0.00 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reduction conflicts       size tier2     variables
+c         MB    restarts   redundant    glue  trail      remaining
+c          level     rate       size/glu tier1 irredundant
+c 
+c *  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%   96  29 100%
+c l  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%   96  29 100%
+c 1  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%   96  29 100%
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s SATISFIABLE
+v -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 -13 -14 -15 -16 -17 -18 19 -20 -21
+v -22 -23 -24 25 26 27 -28 -29 0
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.00   79.56% parse
+c         0.00   24.09% search
+c         0.00   22.63% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.00   35.96% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c lucky:                         1       100.00 %  of tried
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                      0         0.00 %  learned literals
+c minishrunken:                  0         0.00 %  learned literals
+c propagations:                  0         0.00 M  per second
+c ticks:                         0         0.00    propagation
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ glue usage ] ---------------------------------------------------------
+c 
+c focused glue 2 used 0 clauses 0.000% accumulated 0.000% tier1
+c focused glue 3 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 4 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 5 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 6 used 0 clauses 0.000% accumulated 0.000% tier2
+c 
+c stable glue 2 used 0 clauses 0.000% accumulated 0.000% tier1
+c stable glue 3 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 4 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 5 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 6 used 0 clauses 0.000% accumulated 0.000% tier2
+c 
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.00    seconds
+c total real time since initialization:            0.00    seconds
+c maximum resident set size of process:            4.00    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 10
+
+# SAT SOLVE START
++ cmd_pid=67
++ wait 67
++ bdd_minisat_all_release /tmp/tmp.w1eTNStuHG.cnf
+==============================[MINISAT_ALL]==========================================
+| Time | Conflicts | Propagations | TOTAL       |            |   LEARNT  | OBDD     |
+|      |           |              | Solutions   | Clauses    |   Clauses | Nodes    |
+=====================================================================================
+==============================================================================
+input             : /tmp/tmp.w1eTNStuHG.cnf
+variables         :           29
+cutwidth          :           83
+restarts          :            1
+conflicts         :           18           (     4405 / sec      )
+decisions         :         5674           (  1388644 / sec      )
+propagations      :         7721           (  1889623 / sec      )
+inspects          :        18798           (  4600587 / sec      )
+conflict literals :           63           (     1.56 % deleted  )
+cpu time (solve)  :         0.00 sec	
+refreshes         :            0
+|obdd|            :        12597
+cache hits        :         2458
+cache lookup      :         5305
+cache type        : cutset
+cache frequency   : lazy
+minisat_all type  : non-blocking
+backtrack method  : bj
+1UIP              : dlevel
+gmp               : disabled
+SAT (full)        :        41152
+# SAT SOLVE END
+
++ set +x
+	Command being timed: "/app/solve-bmsa.sh 7168m 1g h3 model_093.sbml"
+	User time (seconds): 2.79
+	System time (seconds): 0.43
+	Percent of CPU this job got: 215%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 321872
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 80960
+	Voluntary context switches: 4168
+	Involuntary context switches: 98
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+# Runner: docker exit code 0, wall time 1.8s

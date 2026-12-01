@@ -1,0 +1,27 @@
+targets, factors
+v_akt, (v_pdk1 & !v_x5p & !(v_ppara & v_pgc1a))
+v_basal_act, v_basal_act
+v_basal_exp, v_basal_exp
+v_cpkca, (v_ir & v_pdk1)
+v_creb, (v_ir | v_pka)
+v_f26p2, v_f26p2
+v_g6p, v_g6p
+v_gcg, v_gcg
+v_gluc_in, v_gluc_in
+v_gsk3, (!v_akt & !v_pka & v_basal_act)
+v_ins, v_ins
+v_insig2a, (!v_ir & (v_lxra | v_basal_exp))
+v_ir, v_ins
+v_irs1_py, (v_ir & !(v_cpkca | v_irs1_py))
+v_lxra, ((v_basal_exp | v_ppara) & (v_gluc_in | v_g6p))
+v_nsrebp1c, (!v_gsk3 & !v_insig2a & v_psrebp1c)
+v_pdk1, (v_ir & v_irs1_py)
+v_pgc1a, (!v_akt & v_pgc1a_g)
+v_pgc1a_g, (v_creb & (!v_pdk1 | v_torc2))
+v_pka, (v_gcg & !v_akt)
+v_ppara, (v_irs1_py & v_ppara_g)
+v_ppara_g, (((!v_pka & v_basal_act) | v_ppara) & v_pgc1a)
+v_psrebp1c, ((v_lxra & v_cpkca & !v_ppara) | v_nsrebp1c)
+v_pyruvate, v_pyruvate
+v_torc2, (v_gcg & !(v_creb & v_torc2))
+v_x5p, v_x5p

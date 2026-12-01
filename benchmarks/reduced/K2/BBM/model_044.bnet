@@ -1,0 +1,16 @@
+targets, factors
+v_AD, ((v_IS & !(v_BC & v_NE)) | (v_AD & !(v_BC & v_NE)))
+v_BC, (v_T0 | v_BC)
+v_DCII, v_PIC
+v_EL2, ((v_IgE & (v_EL2 | v_Th2I)) | (v_IL13 & (v_EL2 | v_Th2I)))
+v_IL12II, (v_DCII & v_T0 & !v_IL4II)
+v_IL13, ((v_IS & !v_EL2) | v_EL2 | v_Th2I)
+v_IL4II, ((v_Th2II & !v_IL12II) | v_EL2 | (v_DCII & v_T0 & !v_IL12II))
+v_IS, v_IS
+v_IgE, ((v_IL13 & v_BC) | (v_IL4II & v_BC))
+v_NE, ((v_PIC | v_Th1II) & !(v_IL4II | v_Th2I))
+v_PIC, ((v_AD | v_IS) & !(v_Th2I | (v_BC & v_IS)))
+v_T0, v_DCII
+v_Th1II, (v_DCII & v_T0 & v_IL12II)
+v_Th2I, v_Th2II
+v_Th2II, (v_DCII & v_T0 & !v_IL12II)

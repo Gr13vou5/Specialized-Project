@@ -5,36 +5,26 @@ Saadatpour, Albert & Reluga (2013), "A reduction method for Boolean network
 models proven to conserve attractors", with SOURCE NODES LEFT FREE (as in
 fixed-point enumeration with fASP / H.E.).
 
-Variants (each includes the previous constant propagation step):
-  A   Algorithm 1 only: eliminate nodes whose function is constant and
-      propagate the constant downstream (sources are NOT fixed).
-  B   A + Algorithm 2 as described in Sec. 2 and applied in Sec. 3 of the
-      paper: merge a mediator v with in-degree 1 (from u != v) and
-      out-degree 1 (to w), u != w, and no edge between u and w in either
-      direction. (The pseudo-code of Algorithm 2 also asks that w depend only
-      on v, but the paper's own ABA example removes cGMP, whose target CIS
-      has three regulators, so that condition is not applied here.)
-  C   A + relaxed Algorithm 2 (what the paper itself applies to the ABA
-      network): same mediator, but u and w may share an edge (u == w is
-      allowed too, which the paper does not discuss).
-  D1  A + eliminate every non-source node whose function depends on a single
-      other node (any out-degree). Still formula-size-safe: the node's
-      function is a literal, so substitution never grows formulas.
-  D2  D1 + iteratively remove non-source "leaf" nodes (out-degree 0, no
-      self-loop); their fixed-point value is determined by the rest.
-  E   D2 + general elimination (Algorithm R of Veliz-Cuba 2011): substitute
-      the whole function of a non-source node without a self-loop into the
-      nodes that read it, whenever that does not grow the total formula size.
-  M   A + leaves + general elimination of mediators only: no input of the
-      node reads one of its targets (Tonello & Pauleve 2024). Every step of M
-      is such an elimination (constants have no inputs, leaves no targets),
-      so M also preserves the minimal trap spaces (their Theorem 3.3), which
-      C, D1, D2 and E do not guarantee.
+Variants. Each applies only its own rules, repeated until nothing changes;
+D2 is the union of C, L and S, and the K variants use none of them:
+  C   constants: eliminate nodes whose function is constant and propagate the
+      constant downstream (Algorithm 1 of the paper; sources are NOT fixed).
+  L   leaves: remove non-source nodes without a self-loop that no other node
+      reads; their fixed-point value is determined by the rest.
+  S   single input: eliminate every non-source node whose function depends on
+      a single other node (any out-degree), substituting that literal.
+  D2  C + L + S.
+  K2, K4, K6 (Kk for k in THRESHOLDS): general elimination limited by a degree threshold: eliminate any non-source
+      node without a self-loop whose in-degree * out-degree <= k, by
+      substituting its function into the nodes that read it. Constants
+      (in-degree 0) and leaves (out-degree 0) always pass, and so does a
+      single-input node with at most k readers.
 
 All variants preserve fixed points one-to-one (Veliz-Cuba 2011: eliminating a
 node without a self-loop by substitution keeps the fixed points), so any of
-them is a valid pre-processing step for fixed-point enumeration. No step makes
-the total formula size grow.
+them is a valid pre-processing step for fixed-point enumeration. C, L, S and D2
+never make the total formula size grow; a K step copies the node's function
+into each of its readers, so formulas can grow.
 
 Dependencies are computed semantically: read-once formulas exactly from
 syntax, other formulas with <= MAX_TT variables by truth table, the rest
@@ -45,7 +35,7 @@ Usage (from the repository root):
 
 writes one statistics row per model to reduction.csv (rows of the same set
 and model are replaced when rerun) and the reduced networks of the variants
-in --variants (default B and D2) to benchmarks/reduced/<variant>/<set>/.
+in --variants (default: all) to benchmarks/reduced/<variant>/<set>/.
 
 time_<variant> is the CPU time in seconds to obtain that variant's network:
 reading the .bnet, reducing, and writing the reduced file when it is written
@@ -312,56 +302,30 @@ class Network:
         self.approx.discard(v)
         self.removed[v] = how
 
-    def substitutable(self, v, general):
-        """v can be eliminated by substituting its whole function into the nodes that read it
-        (Veliz-Cuba's Algorithm R): no self-loop, read by another node, and the total formula
-        size does not grow. general='mediator': also no input of v reads a target of v."""
-        d = self.dep[v]
-        outs = self.succ[v] - {v}
-        if v in d or not outs:
-            return False
-        if general == 'mediator' and any(u in self.dep[w] for u in d for w in outs):
-            return False
-        occ = sum(var_occurrences(self.f[w], {}).get(v, 0) for w in outs)
-        size = sum(var_occurrences(self.f[v], {}).values())
-        return (occ - 1) * size <= occ 
-
-    def reduce(self, mode=None, leaves=False, general=None):
+    def reduce(self, const=False, single=False, leaves=False, k=None):
+        """Apply the chosen rules to every node, in name order, until nothing changes."""
         changed = True
         while changed:
             changed = False
             for v in sorted(self.f):
                 if v not in self.f:
                     continue
-                c = self.const(v)
-                if c is not None:
-                    self.eliminate(v, ('c', c), 'const')
+                d = self.dep[v]
+                if const and self.const(v) is not None:
+                    self.eliminate(v, self.f[v], 'const')
                     changed = True
                     continue
-                d = self.dep[v]
-                if mode and len(d) == 1 and v not in d:
+                if single and len(d) == 1 and v not in d:
                     (u,) = tuple(d)
-                    outs = self.succ[v] - {v}
-                    ok = False
-                    if mode == 'indeg1':
-                        ok = True
-                    elif len(outs) == 1:
-                        (w,) = tuple(outs)
-                        if mode == 'relaxed':
-                            ok = True
-                        elif mode == 'strict':
-                            ok = (w != u and u not in self.dep[w]
-                                  and w not in self.dep[u])
-                    if ok:
-                        self.eliminate(v, literal_of(self.f[v], u), 'mediator')
-                        changed = True
-                        continue
+                    self.eliminate(v, literal_of(self.f[v], u), 'single')
+                    changed = True
+                    continue
                 if (leaves and not self.is_source(v) and v not in d
                         and not (self.succ[v] - {v})):
                     self.eliminate(v, None, 'leaf')
                     changed = True
                     continue
-                if general and self.substitutable(v, general):
+                if k is not None and v not in d and len(d) * len(self.succ[v] - {v}) <= k:
                     self.eliminate(v, self.f[v], 'general')
                     changed = True
         return self
@@ -376,17 +340,21 @@ class Network:
 
 
 # ------------------------------------------------------------------ main
-VARIANTS = [('A', None, False, None), ('B', 'strict', False, None), ('C', 'relaxed', False, None),
-            ('D1', 'indeg1', False, None), ('D2', 'indeg1', True, None),
-            ('E', 'indeg1', True, 'any'), ('M', None, True, 'mediator')]
+# k of the K variants: eliminate a node when in-degree * out-degree <= k. Eliminating a node
+# removes in + out edges and adds at most in * out, so k <= 5 never adds edges; 6 is the first
+# k that can (2 inputs, 3 readers). From k = 9 formulas blow up on BBM (model_079: x70).
+THRESHOLDS = (2, 4, 6)
+VARIANTS = [('C', dict(const=True)), ('L', dict(leaves=True)), ('S', dict(single=True)),
+            ('D2', dict(const=True, single=True, leaves=True))] + [
+            (f'K{k}', dict(k=k)) for k in THRESHOLDS]
 
 
 FIELDS = ['set', 'model', 'n', 'sources', 'nonsource', 'const0', 'approx_funcs'] + [
-    f'{k}_{name}' for name, *_ in VARIANTS for k in ('rm', 'src')] + [
-    f'time_{name}' for name, *_ in VARIANTS]
+    f'{k}_{name}' for name, _ in VARIANTS for k in ('rm', 'src')] + [
+    f'time_{name}' for name, _ in VARIANTS]
 
 
-def run(path, outdir=None, set_name='', write_variants=('B', 'D2')):
+def run(path, outdir=None, set_name='', write_variants=tuple(name for name, _ in VARIANTS)):
     start = time.process_time()
     funcs = read_bnet(path)
     read_time = time.process_time() - start
@@ -396,9 +364,9 @@ def run(path, outdir=None, set_name='', write_variants=('B', 'D2')):
     row = dict(n=n, sources=sources, nonsource=n - sources,
                const0=sum(base.const(v) is not None for v in base.f),
                approx_funcs=len(base.approx))
-    for name, mode, leaves, general in VARIANTS:
+    for name, opts in VARIANTS:
         start = time.process_time()
-        net = Network(funcs).reduce(mode, leaves, general)
+        net = Network(funcs).reduce(**opts)
         if outdir and name in write_variants:
             target = Path(outdir) / name / set_name
             target.mkdir(parents=True, exist_ok=True)
@@ -439,9 +407,9 @@ if __name__ == '__main__':
     ap.add_argument('--write', default=str(DEFAULT_OUT),
                     help='root folder for reduced .bnet files (default: benchmarks/reduced)')
     ap.add_argument('--no-write', action='store_true', help='only write the statistics CSV')
-    ap.add_argument('--variants', nargs='+', default=['B', 'D2'],
-                    choices=[name for name, *_ in VARIANTS],
-                    help='variants whose reduced networks are written (default: B D2)')
+    ap.add_argument('--variants', nargs='+', default=[name for name, _ in VARIANTS],
+                    choices=[name for name, _ in VARIANTS],
+                    help='variants whose reduced networks are written (default: all)')
     a = ap.parse_args()
     import threading
     threading.stack_size(1 << 29)

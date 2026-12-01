@@ -1,0 +1,11 @@
+targets, factors
+v_CD45, v_CD45
+v_CD8, v_CD8
+v_Fyn, ((v_CD45 & v_Lck) | (v_TCRbind & v_CD45))
+v_Lck, (v_CD45 & v_CD8 & !v_PAGCsk)
+v_PAGCsk, v_Fyn
+v_TCRbind, (v_TCRlig & !v_cCbl)
+v_TCRlig, v_TCRlig
+v_TCRphos, v_Fyn
+v_ZAP70, (v_TCRphos & v_Lck & !v_cCbl)
+v_cCbl, v_ZAP70

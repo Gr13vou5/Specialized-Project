@@ -1,0 +1,18 @@
+targets, factors
+v_AP, (((v_IgA & v_Bb) | (v_IgG & v_Bb)) & v_MPI & v_Th1II & v_Bb)
+v_BC, (v_T0 | v_BC)
+v_Bb, (v_Bb & !(v_AP & v_Bb))
+v_DCI, ((v_IFNgI & v_Bb) | (v_PIC & v_Bb))
+v_DCII, v_DCI
+v_IFNgI, ((v_DCI & !v_IL4II) | (v_MPI & !v_IL4II) | (v_Th1II & !(v_IL10I | v_IL4II)))
+v_IL10I, ((v_Th2II & v_TTSSI) | (v_DCII & v_T0) | v_MPI)
+v_IL12II, (v_DCII & v_T0 & !v_IL4II)
+v_IL4II, ((v_Th2II & !(v_IL12II | v_IFNgI)) | (v_DCII & v_T0 & !(v_IL12II | v_IFNgI)))
+v_IgA, ((v_IgA & v_Bb) | (v_BC & v_Bb))
+v_IgG, (v_IgG | v_BC)
+v_MPI, ((v_IFNgI & v_Bb) | (v_PIC & v_Bb))
+v_PIC, ((v_PIC & v_TTSSI & !v_IL10I) | (v_Bb & !v_IL10I) | (v_AP & !v_IL10I))
+v_T0, v_DCII
+v_TTSSI, (v_Bb & !(v_IgA | v_IgG))
+v_Th1II, (v_DCII & v_IL12II & v_T0)
+v_Th2II, (v_DCII & v_T0 & !v_IL12II)

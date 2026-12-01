@@ -1,0 +1,36 @@
+targets, factors
+v_AKT, ((v_pNFkB & !v_Cas3) | v_IRS)
+v_ATM, (v_DNAdam | v_Cas3)
+v_BAD, (v_JNK | !(v_AKT | v_MEK1 | v_mTORC1))
+v_BAX, ((v_p53 | v_BID) & !(v_BclxL | v_Bcl6))
+v_BID, ((v_FasR | !v_pNFkB | v_STRESS | v_Fas) & !(((v_pNFkB | v_pSTAT3) & !(v_BAD | v_p53)) | v_BclxL))
+v_Bcl6, v_pSTAT3
+v_BclxL, ((v_pNFkB | v_pSTAT3) & !(v_BAX | v_BAD | v_p53))
+v_Bort, v_Bort
+v_CAS3, v_CAS3
+v_CDK4, (!v_GSK3b & !v_ATM & !(v_p21 | v_p27))
+v_Cas3, ((v_FasR | !v_pNFkB | ((v_BAX | v_ROS) & !((v_pNFkB | v_pSTAT3) & !(v_BAX | v_ROS | v_p53)))) & !((v_pNFkB | v_pSTAT3) & !(v_BAX | v_ROS | v_p53)))
+v_DNAdam, (v_Cas3 | v_STRESS | v_ROS)
+v_Fas, v_Fas
+v_FasR, (v_FasR | v_JNK | v_p53)
+v_GSK3b, !(v_mTORC1 | v_AKT | v_MEK1)
+v_IGF1, v_IGF1
+v_IGF1R, v_IGF1R
+v_IKK, ((((v_TNFa & v_TNFaR) | v_Bort) & v_TNFaR) | v_AKT | (v_ROS & v_ATM & v_DNAdam))
+v_IRF4, (v_IRF4 | v_MYC | v_pNFkB)
+v_IRS, ((v_IGF1R & v_IGF1) | (v_IGF1R & v_pNFkB & !v_Cas3) | !(v_mTORC1 | v_JNK))
+v_JNK, (v_STRESS & v_Bort)
+v_MDM, ((v_p53 | v_AKT) & !(v_ATM | v_DNAdam))
+v_MEK1, ((v_pNFkB & !v_Cas3) | v_SHP1 | v_IRS)
+v_MYC, ((v_pSTAT3 | v_MEK1 | v_IRF4) & !(v_IRF4 & !v_Bcl6))
+v_ROS, (!(v_pNFkB & v_ROS) & (v_BAX | v_ROS | v_STRESS))
+v_SHP1, v_SHP1
+v_STRESS, (v_DNAdam | v_Bort | v_ROS)
+v_TNFa, v_TNFa
+v_TNFaR, v_TNFaR
+v_mTORC1, !(!(v_AKT | v_MEK1) & (v_GSK3b | v_STRESS))
+v_p21, (v_p53 & (!v_MYC | !v_MDM | !v_AKT | !v_CDK4 | !v_Bcl6))
+v_p27, (v_p53 & (!v_MYC | !v_CDK4 | !v_AKT | !v_Bcl6))
+v_p53, ((v_ATM | v_DNAdam | v_JNK) & (!(v_MDM & !v_Bort & v_Bcl6) | !(v_MDM & !v_Bort)))
+v_pNFkB, (v_IKK | v_pSTAT3 | !v_GSK3b)
+v_pSTAT3, (v_pNFkB & !v_Cas3 & !v_SHP1 & !v_CAS3 & !v_JNK)

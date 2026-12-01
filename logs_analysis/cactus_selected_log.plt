@@ -23,4 +23,5 @@ plot [0:20] [:1800] \
     cactus("fASP_conj") title "fASP-c" lc rgb "green",\
     cactus("fASP_src")  title "fASP-s" lc rgb "skyblue",\
     cactus("Hybrid_BMSA") title "H.E." lc rgb "dark-green",\
-    cactus("PFVS") title "PFVS" lc rgb "black"
+    cactus("PFVS") title "PFVS" lc rgb "black",\
+    cactus("fASP_proj") title "fASP-proj" lc rgb "red"

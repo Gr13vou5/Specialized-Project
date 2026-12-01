@@ -1,0 +1,6 @@
+targets, factors
+v_PTC_protein, ((v_PTC_protein & !v_hh_external) | (((v_hh_external & !(v_WG_external & !v_SLP)) | (!(v_WG_external & !v_SLP) & !v_PTC_protein)) & !((!(v_WG_external & !v_SLP) & v_PTC_protein & !v_hh_external) | (v_WG_external & !v_SLP))))
+v_SLP, v_SLP
+v_WG_external, v_WG_external
+v_hh_external, v_hh_external
+v_wg, ((v_wg & (v_SLP | (v_hh_external & !(v_WG_external & !v_SLP)) | (!(v_WG_external & !v_SLP) & !v_PTC_protein)) & !(!(v_WG_external & !v_SLP) & v_PTC_protein & !v_hh_external)) | (((v_hh_external & !(v_WG_external & !v_SLP)) | (!(v_WG_external & !v_SLP) & !v_PTC_protein)) & v_SLP & !(!(v_WG_external & !v_SLP) & v_PTC_protein & !v_hh_external)))

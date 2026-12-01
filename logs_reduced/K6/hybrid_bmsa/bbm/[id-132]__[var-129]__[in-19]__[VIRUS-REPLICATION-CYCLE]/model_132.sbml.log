@@ -1,0 +1,376 @@
+# Host: MSI
+# Start date: Tue Dec 01 04:22:32 +07 2026
+# Machine: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz; 6 logical CPUs; 11.7 GiB RAM; Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+# Limits: cpu_time_s=1800 memory_kb=9437184 wall_s=3720
+# Input: benchmarks/reduced/K6/BBM/model_132.sbml (bn_reduce.py variant K6)
+# Command: docker run --rm --name bench-19125-235 --network none --ulimit cpu=1800:1800 --memory 9216m --memory-swap 9216m --user 1000:1000 -v /mnt/c/Users/USER/Desktop/Specialized-Project/benchmarks/reduced/K6/BBM:/benchmark:ro bsaf /app/solve-bmsa.sh 7168m 1g h3 model_132.sbml
+------------------------------------------------------------
+# ENCODE START
++ cmd_pid=11
++ wait 11
++ java -Xms7168m -Xmx7168m -Xss1g -jar /app/bsaf.jar --sbml /benchmark/model_132.sbml --cnf /tmp/tmp.uOMY35frma.cnf -h3
+
+Config(sbmlFileName = /benchmark/model_132.sbml, bnetFileName = , cnfFileName = /tmp/tmp.uOMY35frma.cnf, tseitin = false, tseitinProj = false, pi = false, hybrid1 = false, hybrid2 = false, hybrid3 = true)
+
+WARNING: sun.reflect.Reflection.getCallerClass is not supported. This will impact performance.
+2026-11-30 21:22:33,384 main ERROR Could not determine local host name java.net.UnknownHostException: 3672460666fb: 3672460666fb: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1670)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:54)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$0(LoggerContext.java:620)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1705)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:620)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:699)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:716)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:270)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:155)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:47)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:309)
+	at org.apache.log4j.Logger$PrivateManager.getContext(Logger.java:59)
+	at org.apache.log4j.Logger.getLogger(Logger.java:41)
+	at org.sbml.jsbml.JSBML.loadClasses(JSBML.java:294)
+	at org.sbml.jsbml.xml.stax.SBMLReader.<clinit>(SBMLReader.java:110)
+	at org.sbml.jsbml.SBMLReader.readSBMLFromFile(SBMLReader.java:235)
+	at jp.kobe_u.bsaf.sbml.SbmlQualModel$.fromFile(SbmlQualModel.scala:15)
+	at jp.kobe_u.bsaf.Main$.main(Main.scala:25)
+	at jp.kobe_u.bsaf.Main.main(Main.scala)
+Caused by: java.net.UnknownHostException: 3672460666fb: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:930)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:848)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getLocalHost(InetAddress.java:1665)
+	... 18 more
+
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+ WARN (AbstractReaderWriter.java:111) - processAttribute: The attribute 'essential' on the element input is not part of the SBML specifications (Input) or has an invalid value.
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v____ss_gRNA_rna_epithelial_cell, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, v_cholesterol_simple_molecule, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_sa2025_Orf7a_SARS_CoV_2_virion, v_sa2023_E_SARS_CoV_2_virion), Set(v____ss_gRNA_rna_epithelial_cell, v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_CTSL), Set(v____ss_gRNA_rna_epithelial_cell, v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_CTSB), Set(v____ss_gRNA_rna_epithelial_cell, v_sa1545_ACE2_epithelial_cell, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_Heparan_sulfate_simple_molecule, v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_Camostat_mesylate_drug, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_TMPRSS2, v_sa2025_Orf7a_SARS_CoV_2_virion, v_sa2023_E_SARS_CoV_2_virion), Set(v____ss_gRNA_rna_epithelial_cell, v_sa1545_ACE2_epithelial_cell, v_FURIN, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_Heparan_sulfate_simple_molecule, v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_Camostat_mesylate_drug, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_sa2025_Orf7a_SARS_CoV_2_virion, v_sa2023_E_SARS_CoV_2_virion)))
+Some(Vector(Set(!v_CTSB, !v_CTSL, !v_sa2025_Orf7a_SARS_CoV_2_virion), Set(!v_CTSB, !v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_CTSL), Set(!v_CTSB, !v_Heparan_sulfate_simple_molecule, !v_CTSL, !v_cholesterol_simple_molecule), Set(!v_FURIN, !v_CTSB, !v_TMPRSS2, !v_CTSL, !v_cholesterol_simple_molecule), Set(!v_CTSB, !v_CTSL, !v_cholesterol_simple_molecule, !v_sa1545_ACE2_epithelial_cell), Set(!v_CTSB, !v_CTSL, !v_cholesterol_simple_molecule, v_Camostat_mesylate_drug), Set(!v_CTSB, !v_CTSL, !v_sa2023_E_SARS_CoV_2_virion), Set(!v_Heparan_sulfate_simple_molecule, !v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion), Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_sa2025_Orf7a_SARS_CoV_2_virion), Set(!v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion), Set(!v_Heparan_sulfate_simple_molecule, !v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule), Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule, !v_FURIN, !v_TMPRSS2), Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule, v_Camostat_mesylate_drug), Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule, !v_sa1545_ACE2_epithelial_cell), Set(!v_sa2023_E_SARS_CoV_2_virion, !v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion), Set(!v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, !v_FURIN, !v_TMPRSS2), Set(!v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, !v_sa2025_Orf7a_SARS_CoV_2_virion), Set(!v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion), Set(!v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, v_Camostat_mesylate_drug), Set(!v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, !v_sa1545_ACE2_epithelial_cell), Set(!v_sa2023_E_SARS_CoV_2_virion, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion), Set(!v____ss_gRNA_rna_epithelial_cell), Set(!v_Host_translation_complex_complex_rough_endoplasmic_reticulum), Set(!v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory)))
+(Set(v____ss_gRNA_rna_epithelial_cell, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, v_cholesterol_simple_molecule, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_sa2025_Orf7a_SARS_CoV_2_virion, v_sa2023_E_SARS_CoV_2_virion),Set(-22, -8, -12, -15, -21, -16, -13))
+(Set(v____ss_gRNA_rna_epithelial_cell, v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_CTSL),Set(-8, -3, -12, -1, -14, -16))
+(Set(v____ss_gRNA_rna_epithelial_cell, v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_CTSB),Set(-8, -12, -1, -14, -16, -2))
+(Set(v____ss_gRNA_rna_epithelial_cell, v_sa1545_ACE2_epithelial_cell, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_Heparan_sulfate_simple_molecule, v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_Camostat_mesylate_drug, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_TMPRSS2, v_sa2025_Orf7a_SARS_CoV_2_virion, v_sa2023_E_SARS_CoV_2_virion),Set(-7, -22, -8, -12, -11, -15, -20, -21, -16, 4))
+(Set(v____ss_gRNA_rna_epithelial_cell, v_sa1545_ACE2_epithelial_cell, v_FURIN, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory, v_Heparan_sulfate_simple_molecule, v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_Camostat_mesylate_drug, v_Host_translation_complex_complex_rough_endoplasmic_reticulum, v_sa2025_Orf7a_SARS_CoV_2_virion, v_sa2023_E_SARS_CoV_2_virion),Set(-7, -22, -8, -12, -15, -20, -21, -16, -6, 4))
+(Set(!v_CTSB, !v_CTSL, !v_sa2025_Orf7a_SARS_CoV_2_virion),Set(2, 3, 22))
+(Set(!v_CTSB, !v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_CTSL),Set(2, 15, 3))
+(Set(!v_CTSB, !v_Heparan_sulfate_simple_molecule, !v_CTSL, !v_cholesterol_simple_molecule),Set(2, 7, 3, 13))
+(Set(!v_FURIN, !v_CTSB, !v_TMPRSS2, !v_CTSL, !v_cholesterol_simple_molecule),Set(6, 13, 2, 3, 11))
+(Set(!v_CTSB, !v_CTSL, !v_cholesterol_simple_molecule, !v_sa1545_ACE2_epithelial_cell),Set(2, 3, 13, 20))
+(Set(!v_CTSB, !v_CTSL, !v_cholesterol_simple_molecule, v_Camostat_mesylate_drug),Set(2, 3, 13, -4))
+(Set(!v_CTSB, !v_CTSL, !v_sa2023_E_SARS_CoV_2_virion),Set(2, 3, 21))
+(Set(!v_Heparan_sulfate_simple_molecule, !v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion),Set(7, 13, 14))
+(Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_sa2025_Orf7a_SARS_CoV_2_virion),Set(1, 22))
+(Set(!v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion),Set(15, 1))
+(Set(!v_Heparan_sulfate_simple_molecule, !v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule),Set(7, 1, 13))
+(Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule, !v_FURIN, !v_TMPRSS2),Set(1, 13, 6, 11))
+(Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule, v_Camostat_mesylate_drug),Set(1, 13, -4))
+(Set(!v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion, !v_cholesterol_simple_molecule, !v_sa1545_ACE2_epithelial_cell),Set(1, 13, 20))
+(Set(!v_sa2023_E_SARS_CoV_2_virion, !v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion),Set(21, 1))
+(Set(!v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, !v_FURIN, !v_TMPRSS2),Set(13, 14, 6, 11))
+(Set(!v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, !v_sa2025_Orf7a_SARS_CoV_2_virion),Set(14, 22))
+(Set(!v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion),Set(15, 14))
+(Set(!v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, v_Camostat_mesylate_drug),Set(13, 14, -4))
+(Set(!v_cholesterol_simple_molecule, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion, !v_sa1545_ACE2_epithelial_cell),Set(13, 14, 20))
+(Set(!v_sa2023_E_SARS_CoV_2_virion, !v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion),Set(21, 14))
+(Set(!v____ss_gRNA_rna_epithelial_cell),Set(12))
+(Set(!v_Host_translation_complex_complex_rough_endoplasmic_reticulum),Set(8))
+(Set(!v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory),Set(16))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_Nucleocapsid_complex_epithelial_cell, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory)))
+Some(Vector(Set(!v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory)))
+(Set(v_Nucleocapsid_complex_epithelial_cell, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory),Set(-10, -16))
+(Set(!v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory),Set(16))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector(Set(v_Nucleocapsid_complex_epithelial_cell)))
+Some(Vector(Set(!v_Nucleocapsid_complex_epithelial_cell, !v____ss_gRNA_rna_epithelial_cell)))
+(Set(v_Nucleocapsid_complex_epithelial_cell),Set(-10))
+(Set(!v_Nucleocapsid_complex_epithelial_cell, !v____ss_gRNA_rna_epithelial_cell),Set(10, 12))
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+
+Some(Vector())
+Some(Vector())
+Map(v_Host_translation_complex_complex_rough_endoplasmic_reticulum -> 8, v_sa1462_ACE2_epithelial_cell -> 19, v_CTSB -> 2, v____ss_gRNA_rna_epithelial_cell -> 12, v_csa374_Nucleocapsid_complex_SARS_CoV_2_virion -> 15, v_Heparan_sulfate_simple_molecule -> 7, v_CTSL -> 3, v_csa410_Replication_transcription_complex_complex_double_membrane_vesicle_viral_factory -> 16, v_NRP1 -> 9, v_Nucleocapsid_complex_epithelial_cell -> 10, v_sa2023_E_SARS_CoV_2_virion -> 21, v_ACE2_SPIKE_complex_complex_SARS_CoV_2_virion -> 1, v_cholesterol_simple_molecule -> 13, v_csa365_Nucleocapsid_complex_SARS_CoV_2_virion -> 14, v_sa1545_ACE2_epithelial_cell -> 20, v_Endoplasmic_reticulum_complex -> 5, v_csa427_Host_translation_complex_complex_epithelial_cell -> 17, v_FURIN -> 6, v_csa429_Host_translation_complex_complex_epithelial_cell -> 18, v_Camostat_mesylate_drug -> 4, v_TMPRSS2 -> 11, v_sa2025_Orf7a_SARS_CoV_2_virion -> 22)
+p cnf 22 33
+10 -22 -8 -12 -15 -21 -16 -13 0
+10 -8 -3 -12 -1 -14 -16 0
+10 -8 -12 -1 -14 -16 -2 0
+10 -7 -22 -8 -12 -11 -15 -20 -21 -16 4 0
+10 -7 -22 -8 -12 -15 -20 -21 -16 -6 4 0
+2 3 22 -10 0
+2 15 3 -10 0
+13 2 -10 7 3 0
+6 13 2 -10 3 11 0
+20 13 2 -10 3 0
+-4 13 2 -10 3 0
+2 3 21 -10 0
+7 13 14 -10 0
+1 22 -10 0
+15 1 -10 0
+7 1 13 -10 0
+1 6 13 -10 11 0
+1 13 -4 -10 0
+1 13 20 -10 0
+21 1 -10 0
+14 6 13 -10 11 0
+14 22 -10 0
+15 14 -10 0
+13 14 -4 -10 0
+13 14 20 -10 0
+21 14 -10 0
+12 -10 0
+8 -10 0
+16 -10 0
+-10 -16 12 0
+16 -12 0
+-10 16 0
+10 12 -16 0
++ exit_status=0
++ set +x
+# ENCODE END
+
+# Using CaDiCaL to detect UNSAT
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2026
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 3.0.1 c60730422e758ef1cebe7aeddf2dda31c996bf04
+c g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0 -Wall -Wextra -O3 -DNDEBUG
+c Tue Oct 13 05:36:54 UTC 2026 Linux buildkitsandbox 6.6.87.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting conflict limit to 10000 conflicts (due to '10000')
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/tmp/tmp.uOMY35frma.cnf'
+c opening file to read '/tmp/tmp.uOMY35frma.cnf'
+c found 'p cnf 22 33' header
+c parsed 33 clauses in 0.00 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reduction conflicts       size tier2     variables
+c         MB    restarts   redundant    glue  trail      remaining
+c          level     rate       size/glu tier1 irredundant
+c 
+c *  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%   33  17 77%
+c l  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%   33  17 77%
+c 1  0.00  4  0 0   0  0    0    0 0.0 0 0 2 6  0%   33  17 77%
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s SATISFIABLE
+v -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 -13 -14 -15 -16 -17 -18 -19 -20 -21
+v -22 0
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.00   53.68% parse
+c         0.00   35.29% search
+c         0.00   34.56% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.00   42.63% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c lucky:                         1       100.00 %  of tried
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                      0         0.00 %  learned literals
+c minishrunken:                  0         0.00 %  learned literals
+c propagations:                  0         0.00 M  per second
+c ticks:                         0         0.00    propagation
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ glue usage ] ---------------------------------------------------------
+c 
+c focused glue 2 used 0 clauses 0.000% accumulated 0.000% tier1
+c focused glue 3 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 4 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 5 used 0 clauses 0.000% accumulated 0.000%
+c focused glue 6 used 0 clauses 0.000% accumulated 0.000% tier2
+c 
+c stable glue 2 used 0 clauses 0.000% accumulated 0.000% tier1
+c stable glue 3 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 4 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 5 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 6 used 0 clauses 0.000% accumulated 0.000% tier2
+c 
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.00    seconds
+c total real time since initialization:            0.00    seconds
+c maximum resident set size of process:            3.88    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 10
+
+# SAT SOLVE START
++ cmd_pid=45
++ bdd_minisat_all_release /tmp/tmp.uOMY35frma.cnf
++ wait 45
+==============================[MINISAT_ALL]==========================================
+| Time | Conflicts | Propagations | TOTAL       |            |   LEARNT  | OBDD     |
+|      |           |              | Solutions   | Clauses    |   Clauses | Nodes    |
+=====================================================================================
+==============================================================================
+input             : /tmp/tmp.uOMY35frma.cnf
+variables         :           22
+cutwidth          :           31
+restarts          :            1
+conflicts         :            0           (     -nan / sec      )
+decisions         :          891           (      inf / sec      )
+propagations      :         1197           (      inf / sec      )
+inspects          :         1251           (      inf / sec      )
+conflict literals :            0           (     -nan % deleted  )
+cpu time (solve)  :         0.00 sec	
+refreshes         :            0
+|obdd|            :          768
+cache hits        :          409
+cache lookup      :          853
+cache type        : cutset
+cache frequency   : lazy
+minisat_all type  : non-blocking
+backtrack method  : bj
+1UIP              : dlevel
+gmp               : disabled
+SAT (full)        :      1048576
+# SAT SOLVE END
+
++ set +x
+	Command being timed: "/app/solve-bmsa.sh 7168m 1g h3 model_132.sbml"
+	User time (seconds): 2.47
+	System time (seconds): 0.41
+	Percent of CPU this job got: 209%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 318524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 79261
+	Voluntary context switches: 3307
+	Involuntary context switches: 157
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+# Runner: docker exit code 0, wall time 1.7s

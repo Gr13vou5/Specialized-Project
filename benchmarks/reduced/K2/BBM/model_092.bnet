@@ -1,0 +1,38 @@
+targets, factors
+v_AKT, (v_SMAD | v_RAS)
+v_AXIN2, (v_AXIN2 | v_TCF_LEF)
+v_CHD1L, v_CHD1L
+v_Dest_Compl, ((v_GSK3 & v_AXIN2 & v_catenin_nuc) | (v_GSK3 & v_Dest_Compl))
+v_EGF, v_EGF
+v_EMT, (!v_E_cadherin | v_EMT)
+v_ERK, (v_RAS | !(!v_ERK | !v_SNAI1))
+v_E_cadherin, (v_catenin_memb & (!v_SNAI1 | !(v_NOTCH | v_SMAD) | !v_ZEB1 | !v_ZEB2 | !v_FOXC2 | !v_TWIST1 | !v_SNAI2))
+v_FGF, v_FGF
+v_FOXC2, (v_Goosecoid | v_SNAI1 | v_TWIST1)
+v_GLI, (v_TCF_LEF | !v_SUFU)
+v_GSK3, (!v_GLI & !v_AKT & (!v_NFB | !v_ERK | !v_Dest_Compl))
+v_Goosecoid, v_Goosecoid
+v_HGF, v_HGF
+v_HIF1, v_Hypoxia
+v_Hypoxia, v_Hypoxia
+v_IGF1, v_IGF1
+v_NFB, v_AKT
+v_NOTCH, (v_RAS | v_TCF_LEF | v_SMAD)
+v_PDGF, v_PDGF
+v_RAS, (v_SOS_GRB2 | v_SRC | !v_GSK3 | v_TCF_LEF)
+v_SMAD, ((v_ERK | v_TGFR) & (v_ZEB1 | !v_ZEB2))
+v_SNAI1, (v_GLI | v_HIF1 | v_SMAD | v_SRC | v_TGFR | v_CHD1L | v_NOTCH | v_ERK | v_Goosecoid | v_NFB | !v_GSK3)
+v_SNAI2, (v_ERK | v_catenin_nuc | v_SNAI2 | v_TWIST1)
+v_SOS_GRB2, ((v_PDGF | v_cMet | v_TGFR | v_FGF | v_IGF1 | v_EGF) & !v_ERK)
+v_SRC, (v_PDGF | v_EGF | v_FGF | v_cMet | v_IGF1)
+v_SUFU, !(v_SMAD | v_GLI)
+v_TCF_LEF, v_catenin_nuc
+v_TGF, (v_Goosecoid | v_SNAI1 | v_TWIST1 | v_GLI)
+v_TGFR, v_TGF
+v_TWIST1, (v_NFB | v_HIF1 | v_TCF_LEF | v_Goosecoid | v_SNAI1)
+v_ZEB1, ((v_HIF1 | v_SNAI1 | v_Goosecoid) & !v_miR200)
+v_ZEB2, ((v_HIF1 | v_SNAI1 | v_Goosecoid) & !v_miR200)
+v_cMet, (v_HGF | v_TCF_LEF)
+v_catenin_memb, (v_E_cadherin & !v_catenin_nuc)
+v_catenin_nuc, (!v_Dest_Compl & !v_catenin_memb & (!v_SUFU | !v_E_cadherin))
+v_miR200, (!v_SNAI1 & !v_ZEB1 & !v_ZEB2)

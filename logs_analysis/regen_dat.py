@@ -18,6 +18,7 @@ SOLVERS = {
     "fASP_src",       # fASP-s
     "Hybrid_BMSA",    # H.E.
     "PFVS",           # PFVS
+    "fASP_proj",      # fASP-proj
 }
 
 INVALID = {"", "TIMEOUT", "OUT_OF_MEMORY", "ERROR", "NOT_RUN", "REFUSED", "OVERFLOW", "-"}

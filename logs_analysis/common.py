@@ -37,6 +37,7 @@ class Solver(Enum):
     FASP_CONJ = "fASP_conj"   
     FASP_SRC = "fASP_src"      
     HYBRID_BMSA = "Hybrid_BMSA"  
+    FASP_PROJ = "fASP_proj"
 
 
 def format_time(t: float) -> str:

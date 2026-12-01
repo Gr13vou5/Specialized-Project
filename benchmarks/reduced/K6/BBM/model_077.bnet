@@ -1,0 +1,17 @@
+targets, factors
+v_NADH, v_NADH
+v_NAD_P_H, v_NAD_P_H
+v_PTS, v_PTS
+v_Rnf, v_Rnf
+v_butyrate, ((!(v_spo0A_p | v_sporulation) & !v_butyrate) | (!(v_sporulation | v_spo0A_p) & !v_butyrate) | (((v_PTS & ((v_butyrate & v_sporulation) | (v_glucose & v_sporulation)) & v_glucose) | (v_glucose & ((v_butyrate & v_sporulation) | (v_glucose & v_sporulation)) & v_PTS)) & !v_butyrate))
+v_fba, v_fba
+v_gap_pgk_tpi_pgm__X276_23705_eno, v_gap_pgk_tpi_pgm__X276_23705_eno
+v_glucose, v_glucose
+v_pfk, v_pfk
+v_pfo, v_pfo
+v_pgi, v_pgi
+v_phosphorylation, v_phosphorylation
+v_sigA, v_sigA
+v_spo0A_p, ((((v_spoIIE & !(v_spo0A_p & v_sigA & !((v_spoIIE | (v_spo0A_p & v_sigA)) & v_spoIIE) & !v_spoIIE)) | (v_sigA & !(v_spo0A_p & v_sigA & !((v_spoIIE | (v_spo0A_p & v_sigA)) & v_spoIIE) & !v_spoIIE)) | v_spo0A_p) & v_phosphorylation & !v_sporulation) | (v_phosphorylation & ((v_spoIIE & !(v_spo0A_p & v_sigA & !((v_spoIIE | (v_spo0A_p & v_sigA)) & v_spoIIE) & !v_spoIIE)) | (v_sigA & !(v_spo0A_p & v_sigA & !((v_spoIIE | (v_spo0A_p & v_sigA)) & v_spoIIE) & !v_spoIIE)) | v_spo0A_p) & !v_sporulation))
+v_spoIIE, v_spoIIE
+v_sporulation, ((v_spo0A_p & !((v_butyrate & v_sporulation) | (v_glucose & v_sporulation))) | ((v_sigA | v_spo0A_p) & v_sigA & !((v_butyrate & v_sporulation) | (v_glucose & v_sporulation))) | (v_sigA & !((v_butyrate & v_sporulation) | (v_glucose & v_sporulation))))

@@ -342,7 +342,7 @@ def introduce_aux(fs, roots):
             return n
         a = aux_of.get(n)
         if a is None:
-            name = f"aux_{len(aux_defs) + 1}"
+            name = f"h_{len(aux_defs) + 1}"
             # keyed apart from argument names, so an argument called "aux_1" cannot clash
             a = aux_of[n] = fs.var(("aux", name))
             aux_defs.append((name, n))

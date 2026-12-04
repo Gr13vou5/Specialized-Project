@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run fASP-c, fASP-s, H.E., PFVS and fASP-proj on the benchmark sets and write the logs
+"""Run fASP-c, fASP-s, H.E. and fASP-proj on the benchmark sets and write the logs
 that logs_analysis/ reads.
 
 The protocol follows the original SAC4BN runs whose logs are in logs/:
@@ -12,7 +12,7 @@ The protocol follows the original SAC4BN runs whose logs are in logs/:
 * fASP-c / fASP-s run `fASP FILE -c -m 0 [-e source]`, H.E. runs
   `/app/solve-bmsa.sh HEAP 1g h3 FILE` (on the biodivine SBML files for BBM,
   as in the original runs, and on SBML copies of reduced BBM networks written by
-  bnet_to_sbml.py) and PFVS runs `java -jar FPCollector.jar FILE.bn -m`;
+  bnet_to_sbml.py);
 * fASP-proj runs `fasp_proj.py FILE` (counting, projected onto a feedback
   vertex set).
 
@@ -28,9 +28,9 @@ Usage, from the repository root in Linux or WSL with Docker running:
     python3 run_benchmarks.py --reduced B D2      # networks reduced by bn_reduce.py
                                                   # (for H.E. on BBM: bnet_to_sbml.py first)
 
-The ADF set is run on the original networks only, by fASP-c, fASP-s, H.E. and
-fASP-proj; the instances listed in benchmarks/ADF/ICCMA2019/exclude.txt
-(written by ADF/adf_to_bnet.py) are left out.
+The ADF set is run on the original networks only; the instances listed in
+benchmarks/ADF/ICCMA2019/exclude.txt (written by ADF/adf_to_bnet.py) are left out.
+PFVS is not run by this script (see readme.md for running it by hand).
 
 Logs are written to logs_rerun/ (the original logs/ stay untouched), or to
 logs_reduced/<variant>/ for reduced networks, in the same layout. See
@@ -40,8 +40,6 @@ readme.md for analysing them.
 from __future__ import annotations
 
 import argparse
-import csv
-import importlib.util
 import itertools
 import os
 import platform
@@ -64,23 +62,15 @@ BBM_MODELS = ROOT / "benchmarks" / "biodivine-boolean-models" / "models"
 ADF_BNET = ROOT / "benchmarks" / "ADF" / "ICCMA2019" / "bnet"
 ADF_EXCLUDE = ROOT / "benchmarks" / "ADF" / "ICCMA2019" / "exclude.txt"
 REDUCED = ROOT / "benchmarks" / "reduced"
-PFVS_DIR = ROOT / "PFVS"
 
 SETS = ("bbm", "selected", "random", "adf")
 DEFAULT_SETS = ("bbm", "selected", "random")
-TOOLS = ("fasp_c", "fasp_s", "he", "pfvs", "fasp_p")
-ADF_TOOLS = ("fasp_c", "fasp_s", "he", "fasp_p")  # the ADF set: no PFVS, no reduced networks
+TOOLS = ("fasp_c", "fasp_s", "he", "fasp_p")
 VARIANTS = ("C", "L", "S", "D2", "K2", "K4", "K6")
 REDUCED_SET_DIRS = {"bbm": ("BBM",), "random": ("Random",), "selected": ("Selected",)}
 
 SET_DIR = {"bbm": "bbm", "random": "fasp/Random", "selected": "fasp/Selected", "adf": "adf"}
 TOOL_DIR = {"fasp_c": "fasp_conj", "fasp_s": "fasp_src", "he": "hybrid_bmsa", "fasp_p": "fasp_proj"}
-
-TIME_FIELDS = {
-    "user": re.compile(r"^\s+User time \(seconds\): ([\d.]+)", re.M),
-    "sys": re.compile(r"^\s+System time \(seconds\): ([\d.]+)", re.M),
-    "rss": re.compile(r"^\s+Maximum resident set size \(kbytes\): (\d+)", re.M),
-}
 
 
 @dataclass(frozen=True)
@@ -166,17 +156,10 @@ def solver_input(tool, inst):
 
 
 def log_path(cfg, tool, inst):
-    root = logs_root(cfg, inst)
-    if tool == "pfvs":
-        return root / "pfvs" / inst.set / f"{inst.name}.log"
-    base = root / TOOL_DIR[tool] / SET_DIR[inst.set]
+    base = logs_root(cfg, inst) / TOOL_DIR[tool] / SET_DIR[inst.set]
     if tool == "he" and inst.set == "bbm":
         return base / inst.sbml_dir.name / f"{solver_input(tool, inst).name}.log"
     return base / f"{inst.name}.bnet.log"
-
-
-def pfvs_work(cfg, inst):
-    return logs_root(cfg, inst) / "pfvs" / "work" / inst.set
 
 
 def docker_run(cfg, container, image, mounts, args):
@@ -196,35 +179,9 @@ def command(cfg, tool, inst, container):
         return docker_run(cfg, container, cfg.fasp_image, [(inst.bnet.parent, "/benchmark", True)], args)
     if tool == "fasp_p":
         return docker_run(cfg, container, cfg.proj_image, [(inst.bnet.parent, "/benchmark", True)], [inst.bnet.name])
-    if tool == "he":
-        f = solver_input(tool, inst)
-        return docker_run(cfg, container, cfg.he_image, [(f.parent, "/benchmark", True)],
-                          ["/app/solve-bmsa.sh", cfg.heap, "1g", "h3", f.name])
-    return docker_run(cfg, container, cfg.he_image,
-                      [(pfvs_work(cfg, inst), "/benchmark", False), (PFVS_DIR, "/pfvs", True)],
-                      ["java", f"-Xmx{cfg.heap}", "-jar", "/pfvs/FPCollector.jar", f"{inst.name}.bn", "-m"])
-
-
-_converter = None
-_converter_lock = threading.Lock()
-
-
-def prepare_pfvs(cfg, inst):
-    """Convert the .bnet into PFVS's .bn format (once) and remove stale output."""
-    global _converter
-    with _converter_lock:
-        if _converter is None:
-            spec = importlib.util.spec_from_file_location("converter_pfvs", PFVS_DIR / "converter_pfvs.py")
-            _converter = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(_converter)
-    work = pfvs_work(cfg, inst)
-    work.mkdir(parents=True, exist_ok=True)
-    bn = work / f"{inst.name}.bn"
-    if not bn.exists():
-        tmp = work / f"{inst.name}.bn.tmp"
-        _converter.convert_bnet_to_bn_pfvs(inst.bnet, tmp)
-        tmp.replace(bn)
-    (work / f"{inst.name}.fp").unlink(missing_ok=True)
+    f = solver_input(tool, inst)  # he
+    return docker_run(cfg, container, cfg.he_image, [(f.parent, "/benchmark", True)],
+                      ["/app/solve-bmsa.sh", cfg.heap, "1g", "h3", f.name])
 
 
 def machine_description():
@@ -277,8 +234,6 @@ class Runner:
             old = log.with_name(f"{inst.bnet.name}.log")
             if old.exists():
                 superseded = old.rename(old.with_name(old.name + ".superseded"))
-        if tool == "pfvs":
-            prepare_pfvs(cfg, inst)
         container = f"bench-{os.getpid()}-{next(self.counter)}"
         cmd = command(cfg, tool, inst, container)
         tmp = log.with_name(log.name + ".tmp")
@@ -315,15 +270,6 @@ class Runner:
         if wall_hit:
             notes.append(f"# Runner: wall-clock limit of {cfg.wall_limit}s reached; solver processes killed")
         status = f"wall {wall:.1f}s"
-        if tool == "pfvs":
-            fp = pfvs_work(cfg, inst) / f"{inst.name}.fp"
-            text = tmp.read_text(errors="replace")
-            if fp.exists() and re.search(r"^Ready ", text, re.M) and proc.returncode == 0:
-                with open(fp) as f:
-                    n = sum(1 for line in f if line.strip())
-                notes.append(f"# Runner: fixed points = {n}")
-                status += f", {n} fixed points"
-            fp.unlink(missing_ok=True)
         notes.append(f"# Runner: docker exit code {proc.returncode}, wall time {wall:.1f}s")
         with open(tmp, "a") as fh:
             fh.write("\n".join(notes) + "\n")
@@ -338,47 +284,6 @@ class Runner:
             containers = list(self.active)
         for c in containers:
             subprocess.run(["docker", "kill", c], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-
-def time_block(text):
-    vals = {k: p.search(text) for k, p in TIME_FIELDS.items()}
-    if not all(vals.values()):
-        return None, None
-    return float(vals["user"].group(1)) + float(vals["sys"].group(1)), int(vals["rss"].group(1))
-
-
-def pfvs_result(text, cfg):
-    cpu, rss = time_block(text)
-    m = re.search(r"^# Runner: fixed points = (\d+)$", text, re.M)
-    if m and cpu is not None and cpu <= cfg.time_limit:
-        return "solved", cpu, m.group(1)
-    if "No fixed points will be calculated" in text:
-        return "refused", cpu, "NA"
-    if "# Runner: wall-clock limit" in text or (cpu is not None and cpu > cfg.time_limit - 3):
-        return "timeout", cpu, "NA"
-    if ("OutOfMemoryError" in text or (rss is not None and rss > 0.75 * cfg.memory_kb)
-            or "Command terminated by signal 9" in text):
-        return "out_of_memory", cpu, "NA"
-    return "error", cpu, "NA"
-
-
-def write_pfvs_csv(cfg, set_name, insts):
-    """Results table in the format of logs_analysis/merge_pfvs_into_results.py."""
-    if not insts:
-        return None, 0
-    out = logs_root(cfg, insts[0]) / "pfvs" / f"pfvs_{set_name}_results.csv"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for inst in insts:
-        log = log_path(cfg, "pfvs", inst)
-        if log.exists():
-            status, cpu, n = pfvs_result(log.read_text(errors="replace"), cfg)
-            rows.append([inst.name, "PFVS", status, "" if cpu is None else f"{cpu:.2f}", n])
-    with open(out, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["instance", "solver", "status", "time_sec", "num_fp"])
-        w.writerows(rows)
-    return out, len(rows)
 
 
 def check_docker():
@@ -409,7 +314,7 @@ def docker_memory_kb():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Run fASP-c, fASP-s, H.E., PFVS and fASP-proj on the benchmark sets.")
+    ap = argparse.ArgumentParser(description="Run fASP-c, fASP-s, H.E. and fASP-proj on the benchmark sets.")
     ap.add_argument("--sets", nargs="+", choices=SETS, default=list(DEFAULT_SETS),
                     help="benchmark sets (default: bbm selected random)")
     ap.add_argument("--tools", nargs="+", choices=TOOLS, default=list(TOOLS),
@@ -423,7 +328,7 @@ def main(argv=None):
                     help="log directory (default: logs_rerun, or logs_reduced/<variant> with --reduced)")
     ap.add_argument("--time-limit", type=int, default=1800, help="CPU seconds per process (default: 1800)")
     ap.add_argument("--memory", help="memory per run, e.g. 12g (default: 80%% of Docker's memory)")
-    ap.add_argument("--heap", help="Java heap for H.E. and PFVS (default: memory minus 2g)")
+    ap.add_argument("--heap", help="Java heap for H.E. (default: memory minus 2g)")
     ap.add_argument("-j", "--jobs", type=int, default=1,
                     help="runs in parallel (default: 1; more jobs make the timings less comparable)")
     ap.add_argument("--only", help="run only instances whose name matches this pattern, e.g. 'model_00*'")
@@ -437,12 +342,10 @@ def main(argv=None):
     if args.reduced and "adf" in args.sets:
         ap.error("the ADF set is run on the original networks only; drop adf from --sets "
                  "or drop --reduced")
-    if "adf" in args.sets and not set(args.tools) & set(ADF_TOOLS):
-        ap.error(f"the ADF set is run by {', '.join(ADF_TOOLS)} only")
 
     check_docker()
     images = {args.fasp_image} if set(args.tools) & {"fasp_c", "fasp_s"} else set()
-    images |= {args.he_image} if set(args.tools) & {"he", "pfvs"} else set()
+    images |= {args.he_image} if "he" in args.tools else set()
     images |= {args.proj_image} if "fasp_p" in args.tools else set()
     missing = [i for i in sorted(images) if not docker_ok(["image", "inspect", i])]
     if missing and not args.dry_run:
@@ -480,13 +383,10 @@ def main(argv=None):
             found = [i for i in find_instances(s, v, args.reduced_dir.resolve())
                      if not args.only or fnmatch(i.name, args.only)]
             insts[v, s] = found[: args.limit] if args.limit else found
-    jobs = [(t, i) for v in variants for s in args.sets for t in args.tools for i in insts[v, s]
-            if s != "adf" or t in ADF_TOOLS]
+    jobs = [(t, i) for v in variants for s in args.sets for t in args.tools for i in insts[v, s]]
     if "adf" in args.sets:
-        skipped = [t for t in args.tools if t not in ADF_TOOLS]
         print(f"ADF: {len(insts[None, 'adf'])} networks, {len(adf_excluded())} left out "
-              f"(see {ADF_EXCLUDE.relative_to(ROOT)})"
-              + (f"; not run on ADF: {', '.join(skipped)}" if skipped else ""))
+              f"(see {ADF_EXCLUDE.relative_to(ROOT)})")
     no_sbml = sorted({solver_input(t, i).parent for t, i in jobs if not solver_input(t, i).exists()})
     if no_sbml and not args.dry_run:
         sys.exit("H.E. reads BBM networks as SBML, like the original runs; write the reduced ones first:\n"
@@ -528,11 +428,6 @@ def main(argv=None):
         return 130
     pool.shutdown()
 
-    if "pfvs" in args.tools:
-        for v in variants:
-            for s in (s for s in args.sets if s != "adf"):
-                out, n = write_pfvs_csv(cfg, s, find_instances(s, v, args.reduced_dir.resolve()))
-                print(f"PFVS results for {n} {s} instances{f' (reduced {v})' if v else ''}: {out}")
     for v in args.reduced or []:
         print(f"analyse variant {v} with: cd logs_analysis && LOGS_DIR={cfg.logs / v} python3 fps_and_cpu.py")
     return 0

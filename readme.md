@@ -26,7 +26,7 @@ It integrates an additional **PFVS-based method** and provides a
   the 72 that cannot be converted
   ([ADF Benchmark](#adf-benchmark-iccma-2019)).
 - **Local rerun of all solvers.** `run_benchmarks.py` reruns fASP-c, fASP-s,
-  H.E. and PFVS on every benchmark set on your own machine, with the protocol
+  H.E. and fASP-proj on every benchmark set on your own machine, with the protocol
   of the original runs, and writes logs that the analysis scripts read
   ([Rerunning the Solvers](#rerunning-the-solvers)).
 - **PFVS converter fix.** `PFVS/converter_pfvs.py` renamed variables one at a
@@ -90,8 +90,10 @@ The logs in `logs/` are those of the original SAC4BN runs (their `# Host:` and
 │   ├── fps_and_cpu.py
 │   ├── num_solved.py
 │   ├── merge_pfvs_into_results.py
+│   ├── merge_reduced_into_results.py
 │   ├── regen_dat.py
 │   ├── regen_solved_csv.py
+│   ├── cactus_plots.py       cactus plots of the Phase 2 report, from results/cpu*.csv
 │   ├── cactus_log.plt
 │   ├── cactus_random_log.plt
 │   ├── cactus_selected_log.plt
@@ -138,7 +140,10 @@ of the original runs:
   memory with no swap;
 - fASP-c / fASP-s run `fASP FILE -c -m 0 [-e source]`, H.E. runs
   `/app/solve-bmsa.sh HEAP 1g h3 FILE` (on the biodivine SBML files for BBM,
-  as originally), and PFVS runs `java -jar FPCollector.jar FILE.bn -m`.
+  as originally), and fASP-proj runs `fasp_proj.py FILE`.
+
+PFVS is not run by `run_benchmarks.py`; see
+[Running the PFVS Tool](#running-the-pfvs-tool) to run it by hand.
 
 Every log records the machine (CPU, RAM, OS), the date and the limits.
 
@@ -153,18 +158,18 @@ fASP-c, fASP-s and H.E. on BBM, Selected and Random:
 ```sh
 python3 run_benchmarks.py --tools fasp_c fasp_s he
 ```
-All four solvers, including PFVS:
+All four solvers (fASP-c, fASP-s, H.E. and fASP-proj):
 ```sh
 python3 run_benchmarks.py
 ```
 
 | Option | Meaning |
 | --- | --- |
-| `--sets bbm selected random adf` | benchmark sets (default: `bbm selected random`; `adf` is run without PFVS and without `--reduced`) |
-| `--tools fasp_c fasp_s he pfvs` | solvers (default: all) |
+| `--sets bbm selected random adf` | benchmark sets (default: `bbm selected random`; `adf` is run without `--reduced`) |
+| `--tools fasp_c fasp_s he fasp_p` | solvers (default: all) |
 | `--time-limit 1800` | CPU seconds per process |
 | `--memory 12g` | memory per run (default: 80% of Docker's memory) |
-| `--heap 10g` | Java heap of H.E. and PFVS (default: memory minus 2 GB) |
+| `--heap 10g` | Java heap of H.E. (default: memory minus 2 GB) |
 | `-j 2` | runs in parallel (default 1; timings are less comparable with more) |
 | `--only 'model_00*'`, `--limit 5` | run a subset |
 | `--logs DIR` | log directory (default `logs_rerun/`) |
@@ -184,8 +189,7 @@ Notes:
 - **WSL.** Run from the Linux file system (e.g. `~/Specialized-Project`)
   rather than `/mnt/c/...`: it is much faster, and a folder that is changed
   from Windows cannot break a long run.
-- **Outputs.** Logs go to `logs_rerun/` in the same layout as `logs/`. PFVS
-  result tables are written to `logs_rerun/pfvs/pfvs_<set>_results.csv`.
+- **Outputs.** Logs go to `logs_rerun/` in the same layout as `logs/`.
 
 ## Running the Tools Manually
 fASP-c (conjunctive encoding)
@@ -208,9 +212,8 @@ docker run -t --rm \
 ```
 
 ## Running the PFVS Tool
-`python3 run_benchmarks.py --tools pfvs` does the steps below for every set,
-measures CPU time like the other solvers, and records whether PFVS solved,
-timed out, ran out of memory, or refused the instance.
+`run_benchmarks.py` does not run PFVS. To run it by hand, follow the steps
+below.
 
 Step 1: Convert .bnet to .bn
 PFVS requires .bn input files.
@@ -263,7 +266,6 @@ Choose the logs to analyse:
 
 ```sh
 export LOGS_DIR=../logs_rerun     # logs written by run_benchmarks.py
-cp ../logs_rerun/pfvs/pfvs_*_results.csv results/
 ```
 
 or, for the original logs, which are stored as `.log.7z` archives, extract
@@ -278,19 +280,41 @@ Step 1: Generate Base Result CSVs
 python3 fps_and_cpu.py
 python3 num_solved.py
 ```
+`fps_and_cpu.py` reads the logs of the original networks and writes one table of
+fixed points and one of CPU times per set, with one row per instance and one
+column per solver (fASP_conj, fASP_src, Hybrid_BMSA, fASP_proj):
+
+| Set | Fixed points | CPU time |
+| --- | --- | --- |
+| BBM | `results/fixed_points.csv` | `results/cpu.csv` |
+| Pseudo-random + Selected | `results/fixed_points_fasp.csv` | `results/cpu_fasp.csv` (Selected only: `results/cpu_selected.csv`) |
+| ADF | `results/fixed_points_adf.csv` | `results/cpu_adf.csv` |
+
 Step 2: Merge PFVS Results
 ```sh
 python3 merge_pfvs_into_results.py
 ```
-Step 3: Regenerate .dat Files
+This merges the PFVS tables already in `results/` (`pfvs_<set>_results.csv`,
+from the PFVS runs of Phase 1).
+Step 3: Merge the Results on the Reduced Networks
+```sh
+python3 merge_reduced_into_results.py D2 K2 K4 K6
+```
+This adds the columns `<solver>_<variant>` (e.g. `fASP_src_K4`) to the BBM and
+pseudo-random + Selected tables, from `../logs_reduced/<variant>/`. Their CPU
+times include the reduction time from `../reduction.csv`; a run whose total
+passes 1800 s is a `TIMEOUT`. Step 1 rewrites the tables without these columns,
+so run Steps 2 and 3 again after it.
+
+Step 4: Regenerate .dat Files
 ```sh
 python3 regen_dat.py
 ```
-Step 4: Regenerate Solved-Instance Tables
+Step 5: Regenerate Solved-Instance Tables
 ```sh
 python3 regen_solved_csv.py
 ```
-Step 5: Merge .dat Files for Cactus Plots
+Step 6: Merge .dat Files for Cactus Plots
 ```sh
 cat results/time_for_cactus.dat results/time_fasp_for_cactus.dat \
   > results/time_all_for_cactus.dat
@@ -304,9 +328,37 @@ In the CPU-time tables a solved run shows its CPU time in seconds; otherwise:
 | `OUT_OF_MEMORY` | killed above 75% of the run's memory limit (60 GB for the original logs), or Java `OutOfMemoryError` |
 | `ERROR` | any other failure |
 | `REFUSED` | PFVS only: positive feedback vertex set larger than 30 |
-| `NOT_RUN` | no log for this run yet |
+| `NOT_RUN` | no log for this run yet; on a pseudo-random network, a run without a log is recorded as `OUT_OF_MEMORY` instead (`MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY` in `log_parser.py`) |
 
 ## Generating Cactus Plots
+
+The cactus plots of the Phase 2 report are drawn by `cactus_plots.py` from the
+CPU-time tables of Steps 1 and 3 (`results/cpu.csv`, `results/cpu_fasp.csv` and
+`results/cpu_adf.csv`); it does not read the logs. It needs matplotlib
+(`sudo apt install python3-matplotlib`). From `logs_analysis/`:
+
+```sh
+python3 cactus_plots.py
+```
+
+It writes to `results/`:
+
+| File | Content |
+| --- | --- |
+| `cactus_bbm.pdf` | BBM (230), original networks |
+| `cactus_selected.pdf` | Selected models (13), original networks |
+| `cactus_random.pdf` | pseudo-random networks (400), original networks; x-axis cut at 20, as at most 15 are solved |
+| `cactus_all.pdf` | BBM + pseudo-random + Selected (643), original networks |
+| `cactus_reduced.pdf` | fASP-c, fASP-s and H.E. on the original and the D2/K2/K4/K6 networks (BBM + Selected), from the columns of Step 3 |
+| `cactus_adf.pdf` | ADF (204), original networks |
+
+A run counts as solved when its CPU-time cell is a number. `--png` also writes
+PNG files, and a plot whose table or columns are missing is skipped with a
+message. At the end, the script prints the number of solved instances per
+solver in each plot.
+
+The gnuplot scripts draw the Phase 1 plots from the `.dat` files of Step 6:
+
 ```sh
 gnuplot cactus_log.plt
 gnuplot cactus_random_log.plt
@@ -342,7 +394,9 @@ fASP-c, fASP-s, H.E. and fASP-proj:
 python3 run_benchmarks.py --sets adf --tools fasp_c fasp_s he fasp_p
 ```
 
-`run_benchmarks.py` skips the instances in `exclude.txt`, does not run PFVS on
-this set, and refuses `--reduced` with `--sets adf`. The logs go to
-`logs_rerun/<solver>/adf/`. The analysis scripts in `logs_analysis/` do not
-include the ADF set yet.
+`run_benchmarks.py` skips the instances in `exclude.txt` and refuses
+`--reduced` with `--sets adf`. The logs go to
+`logs_rerun/<solver>/adf/`. `logs_analysis/fps_and_cpu.py` writes their
+results to `results/fixed_points_adf.csv` and `results/cpu_adf.csv`, from which
+`cactus_plots.py` draws `cactus_adf.pdf`; the other analysis scripts do not
+include the ADF set.

@@ -4,8 +4,9 @@ extra columns <solver>_<variant>, e.g. fASP_src_D2 next to fASP_src.
 * A column is added for each solver that has logs under ../logs_reduced/<variant>/.
 * A CPU time includes the reduction time of the network (reduction.csv, column
   time_<variant>); a run whose total passes the 1800 s limit counts as a timeout.
-* A run without a log yet is NOT_RUN: run the script again when more logs come in, it
-  replaces its earlier columns and leaves the others (PFVS included) as they are.
+* A run without a log yet is NOT_RUN (on a pseudo-random network: OUT_OF_MEMORY, see
+  log_parser.py): run the script again when more logs come in, it replaces its earlier
+  columns and leaves the others (PFVS included) as they are.
 
 fps_and_cpu.py rewrites the tables without these columns: after it (and
 merge_pfvs_into_results.py), run this script again.

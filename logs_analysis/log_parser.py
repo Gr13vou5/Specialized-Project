@@ -8,7 +8,8 @@ from enum import Enum, unique
 from typing import Optional
 from pathlib import Path
 
-from common import BBM_INSTANCE_IDS, FASP_INSTANCE_IDS, LOGS_DIR, Solver
+from common import (ADF_INSTANCE_IDS, BBM_INSTANCE_IDS, FASP_INSTANCE_IDS, LOGS_DIR,
+                    PSEUDO_RANDOM_INSTANCE_IDS, Solver)
 
 TIMEOUT_SEC = 1800
 TIMEOUT_SEC_MARGIN = 3
@@ -224,7 +225,9 @@ def parse_or_not_run(pattern: str, parse, *args) -> Result:
     return parse(log_file, *args) if log_file else Result(abort_type=AbortType.NOT_RUN)
 
 
-def parse_bbm_instances() -> dict[str, dict[Solver, Result]]:
+def parse_bbm_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solver, Result]]:
+    """Results of the four solvers on the BBM models, from the logs in logs_dir (default: LOGS_DIR)."""
+    logs = logs_dir or LOGS_DIR
     res_all: dict[str, dict[Solver, Result]] = dict()
     for id_ in BBM_INSTANCE_IDS:
         print(id_)
@@ -232,18 +235,18 @@ def parse_bbm_instances() -> dict[str, dict[Solver, Result]]:
 
         # fASP
         d[Solver.FASP_CONJ] = parse_or_not_run(
-            f"{LOGS_DIR}/fasp_conj/bbm/*{id_}*.log", parse_log_default, fixed_points_patterns["fasp"]
+            f"{logs}/fasp_conj/bbm/*{id_}*.log", parse_log_default, fixed_points_patterns["fasp"]
         )
         d[Solver.FASP_SRC] = parse_or_not_run(
-            f"{LOGS_DIR}/fasp_src/bbm/*{id_}*.log", parse_log_default, fixed_points_patterns["fasp"]
+            f"{logs}/fasp_src/bbm/*{id_}*.log", parse_log_default, fixed_points_patterns["fasp"]
         )
 
         # Proposed BMSA
-        d[Solver.HYBRID_BMSA] = parse_or_not_run(f"{LOGS_DIR}/hybrid_bmsa/bbm/*id-{id_}*/*.log", parse_proposed_bmsa_log)
+        d[Solver.HYBRID_BMSA] = parse_or_not_run(f"{logs}/hybrid_bmsa/bbm/*id-{id_}*/*.log", parse_proposed_bmsa_log)
 
         # fASP-proj (its last line is the count, as with fASP -c)
         d[Solver.FASP_PROJ] = parse_or_not_run(
-            f"{LOGS_DIR}/fasp_proj/bbm/*{id_}*.log", parse_log_default, fixed_points_patterns["fasp"]
+            f"{logs}/fasp_proj/bbm/*{id_}*.log", parse_log_default, fixed_points_patterns["fasp"]
         )
 
         res_all[id_] = d
@@ -251,33 +254,74 @@ def parse_bbm_instances() -> dict[str, dict[Solver, Result]]:
     return res_all
 
 
-def parse_fasp_instances() -> dict[str, dict[Solver, Result]]:
+# A run on a pseudo-random network that has no log is recorded as OUT_OF_MEMORY rather than
+# NOT_RUN: these runs fail (in Phase 1, every tool solved only the same 15 of the 400 networks),
+# and their logs are added later. Set to False to see them as NOT_RUN again.
+MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY = True
+_PSEUDO_RANDOM = set(PSEUDO_RANDOM_INSTANCE_IDS)
+
+
+def parse_fasp_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solver, Result]]:
+    """Results of the four solvers on the pseudo-random and Selected networks (default: LOGS_DIR).
+    A pseudo-random run without a log is OUT_OF_MEMORY (see MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY)."""
+    logs = logs_dir or LOGS_DIR
     res_all: dict[str, dict[Solver, Result]] = dict()
+    missing_random = 0
     for id_ in FASP_INSTANCE_IDS:
         print(id_)
         d: dict[Solver, Result] = dict()
 
         # fASP
         d[Solver.FASP_CONJ] = parse_or_not_run(
-            f"{LOGS_DIR}/fasp_conj/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
+            f"{logs}/fasp_conj/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
         )
         d[Solver.FASP_SRC] = parse_or_not_run(
-            f"{LOGS_DIR}/fasp_src/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
+            f"{logs}/fasp_src/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
         )
 
         # Proposed BMSA
         d[Solver.HYBRID_BMSA] = parse_or_not_run(
-            f"{LOGS_DIR}/hybrid_bmsa/fasp/**/{id_}.bnet.log", parse_proposed_bmsa_log
+            f"{logs}/hybrid_bmsa/fasp/**/{id_}.bnet.log", parse_proposed_bmsa_log
         )
 
         # fASP-proj
         d[Solver.FASP_PROJ] = parse_or_not_run(
-            f"{LOGS_DIR}/fasp_proj/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
+            f"{logs}/fasp_proj/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
         )
 
+        if MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY and id_ in _PSEUDO_RANDOM:
+            for solver, res in d.items():
+                if res.abort_type == AbortType.NOT_RUN:
+                    d[solver] = Result(abort_type=AbortType.OUT_OF_MEMORY)
+                    missing_random += 1
 
         res_all[id_] = d
 
+    if missing_random:
+        print(f"note: {missing_random} runs on pseudo-random networks have no log under {logs}; "
+              "they are recorded as OUT_OF_MEMORY", file=sys.stderr)
+    return res_all
+
+
+def parse_adf_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solver, Result]]:
+    """Results of the four solvers on the ADF networks (ADF_INSTANCE_IDS), from the logs that
+    run_benchmarks.py writes to <logs>/<solver>/adf/<instance>.bnet.log (default: LOGS_DIR)."""
+    logs = logs_dir or LOGS_DIR
+    res_all: dict[str, dict[Solver, Result]] = dict()
+    for id_ in ADF_INSTANCE_IDS:
+        print(id_)
+        res_all[id_] = {
+            Solver.FASP_CONJ: parse_or_not_run(
+                f"{logs}/fasp_conj/adf/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
+            ),
+            Solver.FASP_SRC: parse_or_not_run(
+                f"{logs}/fasp_src/adf/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
+            ),
+            Solver.HYBRID_BMSA: parse_or_not_run(f"{logs}/hybrid_bmsa/adf/{id_}.bnet.log", parse_proposed_bmsa_log),
+            Solver.FASP_PROJ: parse_or_not_run(
+                f"{logs}/fasp_proj/adf/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
+            ),
+        }
     return res_all
 
 

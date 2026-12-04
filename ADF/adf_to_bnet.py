@@ -23,21 +23,28 @@ parse (fASP, H.E./bsaf, PFVS):
 * double negations are removed.
 
 Rewriting xor/iff duplicates both operands, so deeply nested XOR formulas grow
-exponentially. In "auto" mode an instance is expanded directly when its
-expanded size stays below --max-expanded-nodes; otherwise every non-literal
-operand of an xor/iff is replaced by an auxiliary variable aux_k whose update
-function is that operand. Auxiliary variables are fully determined by the
-arguments at a fixed point, so fixed points of the resulting network are in
-one-to-one correspondence with the 2-valued models of the ADF (projection
-onto the v_* variables). This does NOT hold for trap spaces, i.e. complete or
-preferred interpretations.
+exponentially. The --mode option decides what happens to an instance whose
+expanded size exceeds --max-expanded-nodes:
+
+* "skip" (default): the instance is not translated (a .bnet left over from an
+  earlier run is removed). For the ICCMA 2019 instances this leaves out 72 of
+  the 276, the same 72 that BAss (Pastva & Trinh, 2026) leaves out, and the
+  list is written to benchmarks/ADF/ICCMA2019/exclude.txt, which
+  run_benchmarks.py reads;
+* "auto": every non-literal operand of an xor/iff is replaced by an auxiliary
+  variable h_k whose update function is that operand. Auxiliary variables are
+  fully determined by the arguments at a fixed point, so fixed points of the
+  resulting network are in one-to-one correspondence with the 2-valued models
+  of the ADF (projection onto the v_* variables). This does NOT hold for trap
+  spaces, i.e. complete or preferred interpretations;
+* "expand" / "aux" force one translation for every instance.
 
 Usage:
     python3 adf_to_bnet.py
         Translate the ICCMA 2019 instances in benchmarks/ADF/ICCMA2019/adf
-        into benchmarks/ADF/ICCMA2019/bnet.
+        into benchmarks/ADF/ICCMA2019/bnet (204 networks).
     python3 adf_to_bnet.py INPUT [INPUT ...] -o OUT_DIR [-j JOBS]
-        [--mode auto|expand|aux] [--max-expanded-nodes N]
+        [--mode skip|auto|expand|aux] [--max-expanded-nodes N]
         Translate other instances. INPUT is an .adf file or a directory
 """
 
@@ -66,6 +73,7 @@ DEFAULT_MAX_EXPANDED_NODES = 15 * 10**6
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ICCMA19_ADF_DIR = REPO_ROOT / "benchmarks" / "ADF" / "ICCMA2019" / "adf"
 ICCMA19_BNET_DIR = REPO_ROOT / "benchmarks" / "ADF" / "ICCMA2019" / "bnet"
+ICCMA19_EXCLUDE = REPO_ROOT / "benchmarks" / "ADF" / "ICCMA2019" / "exclude.txt"
 
 
 class AdfError(ValueError):
@@ -435,12 +443,18 @@ def bnet_names(arguments):
     return names
 
 
-def convert(text, mode="auto", max_expanded_nodes=DEFAULT_MAX_EXPANDED_NODES):
-    """Return (bnet lines generator factory, stats dict)."""
+def convert(text, mode="skip", max_expanded_nodes=DEFAULT_MAX_EXPANDED_NODES):
+    """Return (bnet lines generator factory, stats dict); the factory is None
+    when mode is "skip" and the instance is too large to expand."""
     arguments, acs, fs = parse_adf(text)
     roots = [acs[a] for a in arguments]
     expanded = sum(fs.expanded_sizes(roots))
 
+    if mode == "skip" and expanded > max_expanded_nodes:
+        return None, {"arguments": len(arguments), "aux_variables": 0,
+                      "constant_functions": 0, "mode": "skipped", "expanded_nodes": expanded}
+    if mode == "skip":
+        mode = "expand"
     if mode == "auto":
         mode = "expand" if expanded <= max_expanded_nodes else "aux"
     aux_defs = []
@@ -499,6 +513,9 @@ def convert_file(task):
     src, out, mode, max_expanded_nodes = task
     try:
         lines, stats = convert(src.read_text(encoding="utf-8"), mode, max_expanded_nodes)
+        if lines is None:
+            out.unlink(missing_ok=True)  # a network from an earlier run must not be benchmarked
+            return src.name, stats, None
         tmp = out.with_suffix(".bnet.tmp")
         with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
             for line in lines():
@@ -519,15 +536,16 @@ def main(argv=None):
                     help=f"output directory (default: {ICCMA19_BNET_DIR.relative_to(REPO_ROOT)})")
     ap.add_argument("-j", "--jobs", type=int, default=min(4, os.cpu_count() or 1),
                     help="instances translated in parallel (default: min(4, CPUs))")
-    ap.add_argument("--mode", choices=["auto", "expand", "aux"], default="auto",
-                    help="xor/iff handling: expand directly, use auxiliary variables, "
-                         "or choose per instance (default)")
+    ap.add_argument("--mode", choices=["skip", "auto", "expand", "aux"], default="skip",
+                    help="xor/iff handling: leave out instances too large to expand (default), "
+                         "use auxiliary variables for them (auto), or force expand/aux for all")
     ap.add_argument("--max-expanded-nodes", type=int, default=DEFAULT_MAX_EXPANDED_NODES,
-                    help="auto mode: largest expanded size converted without auxiliary variables "
+                    help="skip/auto mode: largest expanded size converted without auxiliary variables "
                          f"(default {DEFAULT_MAX_EXPANDED_NODES})")
     args = ap.parse_args(argv)
 
-    if not args.inputs:
+    iccma19 = not args.inputs
+    if iccma19:
         args.inputs = [ICCMA19_ADF_DIR]
         args.out_dir = args.out_dir or ICCMA19_BNET_DIR
     elif args.out_dir is None:
@@ -545,7 +563,8 @@ def main(argv=None):
     tasks = [(f, args.out_dir / output_name(f), args.mode, args.max_expanded_nodes) for f in files]
 
     start = time.perf_counter()
-    modes = {"expand": 0, "aux": 0}
+    modes = {"expand": 0, "aux": 0, "skipped": 0}
+    skipped = []
     failed = 0
     if args.jobs > 1 and len(tasks) > 1:
         pool = multiprocessing.Pool(args.jobs)
@@ -559,6 +578,11 @@ def main(argv=None):
             print(f"[{i}/{len(tasks)}] FAIL {name}: {err}", file=sys.stderr)
             continue
         modes[stats["mode"]] += 1
+        if stats["mode"] == "skipped":
+            skipped.append(name)
+            print(f"[{i}/{len(tasks)}] {name} (skipped: {stats['expanded_nodes']:.3g} nodes "
+                  f"when expanded, limit {args.max_expanded_nodes})", flush=True)
+            continue
         aux = f", {stats['aux_variables']} aux" if stats["aux_variables"] else ""
         print(f"[{i}/{len(tasks)}] {name} ({stats['mode']}, {stats['arguments']} args{aux})",
               flush=True)
@@ -566,9 +590,18 @@ def main(argv=None):
         pool.close()
         pool.join()
 
-    print(f"translated {len(tasks) - failed}/{len(tasks)} instances into {args.out_dir} "
-          f"({modes['expand']} expanded, {modes['aux']} with auxiliary variables) "
-          f"in {time.perf_counter() - start:.0f}s", file=sys.stderr)
+    translated = len(tasks) - failed - modes["skipped"]
+    print(f"translated {translated}/{len(tasks)} instances into {args.out_dir} "
+          f"({modes['expand']} expanded, {modes['aux']} with auxiliary variables, "
+          f"{modes['skipped']} left out) in {time.perf_counter() - start:.0f}s", file=sys.stderr)
+    if iccma19 and args.mode == "skip" and not failed:
+        with open(ICCMA19_EXCLUDE, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("# ICCMA 2019 instances left out of the benchmark: expanding xor/iff with & | !\n"
+                     f"# would exceed {args.max_expanded_nodes} formula nodes. Written by "
+                     "ADF/adf_to_bnet.py; run_benchmarks.py skips them.\n")
+            fh.writelines(f"{n}\n" for n in sorted(skipped))
+        print(f"{len(skipped)} left-out instances listed in "
+              f"{ICCMA19_EXCLUDE.relative_to(REPO_ROOT)}", file=sys.stderr)
     return 1 if failed else 0
 
 

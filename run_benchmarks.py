@@ -24,9 +24,13 @@ Usage, from the repository root in Linux or WSL with Docker running:
 
     python3 run_benchmarks.py                     # all tools on BBM, Selected, Random
     python3 run_benchmarks.py --sets selected --limit 2      # quick smoke test
-    python3 run_benchmarks.py --sets adf          # the ICCMA 2019 ADF networks
+    python3 run_benchmarks.py --sets adf          # the 204 ICCMA 2019 ADF networks
     python3 run_benchmarks.py --reduced B D2      # networks reduced by bn_reduce.py
                                                   # (for H.E. on BBM: bnet_to_sbml.py first)
+
+The ADF set is run on the original networks only, by fASP-c, fASP-s, H.E. and
+fASP-proj; the instances listed in benchmarks/ADF/ICCMA2019/exclude.txt
+(written by ADF/adf_to_bnet.py) are left out.
 
 Logs are written to logs_rerun/ (the original logs/ stay untouched), or to
 logs_reduced/<variant>/ for reduced networks, in the same layout. See
@@ -58,14 +62,16 @@ ROOT = Path(__file__).resolve().parent
 DATASET = ROOT / "benchmarks" / "fASP" / "dataset"
 BBM_MODELS = ROOT / "benchmarks" / "biodivine-boolean-models" / "models"
 ADF_BNET = ROOT / "benchmarks" / "ADF" / "ICCMA2019" / "bnet"
+ADF_EXCLUDE = ROOT / "benchmarks" / "ADF" / "ICCMA2019" / "exclude.txt"
 REDUCED = ROOT / "benchmarks" / "reduced"
 PFVS_DIR = ROOT / "PFVS"
 
 SETS = ("bbm", "selected", "random", "adf")
 DEFAULT_SETS = ("bbm", "selected", "random")
 TOOLS = ("fasp_c", "fasp_s", "he", "pfvs", "fasp_p")
+ADF_TOOLS = ("fasp_c", "fasp_s", "he", "fasp_p")  # the ADF set: no PFVS, no reduced networks
 VARIANTS = ("C", "L", "S", "D2", "K2", "K4", "K6")
-REDUCED_SET_DIRS = {"bbm": ("BBM",), "random": ("Random",), "selected": ("Selected",), "adf": ("ADF", "bnet")}
+REDUCED_SET_DIRS = {"bbm": ("BBM",), "random": ("Random",), "selected": ("Selected",)}
 
 SET_DIR = {"bbm": "bbm", "random": "fasp/Random", "selected": "fasp/Selected", "adf": "adf"}
 TOOL_DIR = {"fasp_c": "fasp_conj", "fasp_s": "fasp_src", "he": "hybrid_bmsa", "fasp_p": "fasp_proj"}
@@ -108,6 +114,14 @@ def parse_size_kb(text):
     return int(m.group(1)) * {"k": 1, "m": 1024, "g": 1024**2}[m.group(2).lower()]
 
 
+def adf_excluded():
+    """Stems of the ADF networks left out of the benchmark (exclude.txt lists .adf file names)."""
+    if not ADF_EXCLUDE.exists():
+        return set()
+    names = (line.strip() for line in ADF_EXCLUDE.read_text().splitlines())
+    return {n.removesuffix(".adf") for n in names if n and not n.startswith("#")}
+
+
 def find_instances(set_name, variant=None, reduced_dir=REDUCED):
     if variant:
         candidates = [reduced_dir / variant / d for d in REDUCED_SET_DIRS[set_name]]
@@ -116,6 +130,9 @@ def find_instances(set_name, variant=None, reduced_dir=REDUCED):
         folder = ADF_BNET if set_name == "adf" else DATASET / {
             "bbm": "BBM", "random": "Random", "selected": "Selected"}[set_name]
     files = sorted(folder.glob("*.bnet"), key=lambda p: (p.stat().st_size, p.name))
+    if set_name == "adf":
+        excluded = adf_excluded()
+        files = [f for f in files if f.stem not in excluded]
     if not files:
         if variant:
             hint = (f" (reduce the set first, e.g. python3 bn_reduce.py reduction.csv "
@@ -417,6 +434,11 @@ def main(argv=None):
     ap.add_argument("--he-image", default="bsaf")
     ap.add_argument("--proj-image", default="fasp-proj")
     args = ap.parse_args(argv)
+    if args.reduced and "adf" in args.sets:
+        ap.error("the ADF set is run on the original networks only; drop adf from --sets "
+                 "or drop --reduced")
+    if "adf" in args.sets and not set(args.tools) & set(ADF_TOOLS):
+        ap.error(f"the ADF set is run by {', '.join(ADF_TOOLS)} only")
 
     check_docker()
     images = {args.fasp_image} if set(args.tools) & {"fasp_c", "fasp_s"} else set()
@@ -458,7 +480,13 @@ def main(argv=None):
             found = [i for i in find_instances(s, v, args.reduced_dir.resolve())
                      if not args.only or fnmatch(i.name, args.only)]
             insts[v, s] = found[: args.limit] if args.limit else found
-    jobs = [(t, i) for v in variants for s in args.sets for t in args.tools for i in insts[v, s]]
+    jobs = [(t, i) for v in variants for s in args.sets for t in args.tools for i in insts[v, s]
+            if s != "adf" or t in ADF_TOOLS]
+    if "adf" in args.sets:
+        skipped = [t for t in args.tools if t not in ADF_TOOLS]
+        print(f"ADF: {len(insts[None, 'adf'])} networks, {len(adf_excluded())} left out "
+              f"(see {ADF_EXCLUDE.relative_to(ROOT)})"
+              + (f"; not run on ADF: {', '.join(skipped)}" if skipped else ""))
     no_sbml = sorted({solver_input(t, i).parent for t, i in jobs if not solver_input(t, i).exists()})
     if no_sbml and not args.dry_run:
         sys.exit("H.E. reads BBM networks as SBML, like the original runs; write the reduced ones first:\n"
@@ -502,7 +530,7 @@ def main(argv=None):
 
     if "pfvs" in args.tools:
         for v in variants:
-            for s in args.sets:
+            for s in (s for s in args.sets if s != "adf"):
                 out, n = write_pfvs_csv(cfg, s, find_instances(s, v, args.reduced_dir.resolve()))
                 print(f"PFVS results for {n} {s} instances{f' (reduced {v})' if v else ''}: {out}")
     for v in args.reduced or []:

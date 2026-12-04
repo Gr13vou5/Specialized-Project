@@ -1,10 +1,14 @@
 # ADF benchmark: ICCMA 2019 instances as Boolean networks
 
 Phase 2 extends the benchmark with abstract dialectical frameworks (ADFs).
-Following BAss (Pastva & Trinh, arXiv:2604.27576), we use the **276 ICCMA 2019
-ADF instances** distributed with k++ADF and translate each one into a `.bnet`
-Boolean network, so that the fixed-point solvers of this repository (fASP-c,
-fASP-s, H.E., PFVS) can compute its **2-valued models**.
+Following BAss (Pastva & Trinh, arXiv:2604.27576), we start from the **276
+ICCMA 2019 ADF instances** distributed with k++ADF and translate each one into
+a `.bnet` Boolean network, so that the fixed-point solvers of this repository
+can compute its **2-valued models**. Like BAss, we leave out the 72 instances
+that cannot be converted into Boolean networks of a reasonable size
+([below](#xor-blow-up-and-the-72-left-out-instances)), which leaves **204
+instances**. They are run on the original networks only (no reduction), by
+fASP-c, fASP-s, H.E. and fASP-proj.
 
 ## Quick start
 
@@ -15,16 +19,26 @@ and run
 python3 ADF/adf_to_bnet.py
 ```
 
-The networks are written to `benchmarks/ADF/ICCMA2019/bnet/` (one
-`<instance>.bnet` per `<instance>.adf`). The script needs only Python 3 (no
-packages), runs on Linux, macOS and Windows, and takes about 1.5 minutes with
-4 parallel jobs (`-j` to change). The translation is deterministic, so
-`benchmarks/ADF/ICCMA2019/SHA256SUMS` lets you check that you obtained exactly
-the files used in the experiments:
+The 204 networks are written to `benchmarks/ADF/ICCMA2019/bnet/` (one
+`<instance>.bnet` per `<instance>.adf`), and the 72 left-out instances are
+listed in `benchmarks/ADF/ICCMA2019/exclude.txt`. The script needs only
+Python 3 (no packages), runs on Linux, macOS and Windows, and takes about 1.5
+minutes with 4 parallel jobs (`-j` to change). The translation is
+deterministic, so `benchmarks/ADF/ICCMA2019/SHA256SUMS` lets you check that you
+obtained exactly the files used in the experiments:
 
 ```sh
 (cd benchmarks/ADF/ICCMA2019/bnet && sha256sum -c ../SHA256SUMS)
 ```
+
+The solvers then run on them like on the other sets:
+
+```sh
+python3 run_benchmarks.py --sets adf --tools fasp_c fasp_s he fasp_p
+```
+
+`run_benchmarks.py` skips the instances listed in `exclude.txt`, does not run
+PFVS on this set, and refuses `--reduced` together with `--sets adf`.
 
 Other ADF files or folders can be translated too:
 
@@ -68,34 +82,37 @@ operator. Argument names are prefixed with `v_` because many ICCMA names are
 bare numbers, which are not valid identifiers; the prefix also keeps names
 clear of the `x<N>` renaming done by `PFVS/converter_pfvs.py`.
 
-### XOR blow-up and auxiliary variables
+### XOR blow-up and the 72 left-out instances
 
 Rewriting `xor` duplicates both operands, so nested XOR grows exponentially.
 The ICCMA 2019 instances split cleanly: 204 expand to at most 1.23·10^7
-formula nodes (at most 50 MB of `.bnet`), while the other 72 need at least
-1.95·10^7 and up to about 10^71. BAss excluded 72 instances for this reason;
-we could not obtain their list, so we only know the counts agree. We keep the
-72 by naming every non-literal operand of an `xor`/`iff` with an auxiliary
-variable `aux_k` whose update function is that operand:
+formula nodes (at most 50 MB of `.bnet`), while the other 72 would need at
+least 1.95·10^7 and up to about 10^71. By default (`--mode skip`) the script
+translates an instance only when its expanded size is at most
+`--max-expanded-nodes` (1.5·10^7, inside the gap) and leaves out the others.
+
+BAss leaves out the same 72 instances: its repository
+([sybila/biodivine-bass](https://github.com/sybila/biodivine-bass)) lists them
+in `benchmarks/results/exclude.txt` as instances that "could not be converted
+into Boolean networks", and that list matches our `exclude.txt` instance by
+instance.
+
+The 72 instances can still be translated with auxiliary variables
+(`--mode auto`, which uses them only for instances above the limit, or
+`--mode aux` for every instance). Every non-literal operand of an `xor`/`iff`
+is then named by an auxiliary variable `h_k` whose update function is that
+operand:
 
 ```text
-v_20, ((aux_2 & !aux_3) | (!aux_2 & aux_3))
-aux_2, ((v_a & !v_b) | (!v_a & v_b))
-aux_3, ((v_c & !v_d) | (!v_c & v_d))
+v_20, ((h_2 & !h_3) | (!h_2 & h_3))
+h_2, ((v_a & !v_b) | (!v_a & v_b))
+h_3, ((v_c & !v_d) | (!v_c & v_d))
 ```
 
-Auxiliary definitions are acyclic and only refer to arguments and earlier
-auxiliary variables, so at a fixed point every `aux_k` is determined by the
-`v_*` values. Hence the fixed points of these networks are in one-to-one
-correspondence with the 2-valued models of the ADF, and their number is the
-same. This holds for fixed points only: trap spaces (complete/preferred
-interpretations) are not preserved by the auxiliary variables.
-
-`--mode auto` (default) expands an instance directly when its expanded size is
-at most `--max-expanded-nodes` (default 1.5·10^7, inside the gap above) and
-uses auxiliary variables otherwise; `--mode expand` and `--mode aux` force one
-of the two.
-The progress output names the mode of each instance. The 72 networks with
-auxiliary variables are the files containing `aux_` lines
-(`grep -l '^aux_' benchmarks/ADF/ICCMA2019/bnet/*.bnet`); to reproduce BAss's
-setting, leave them out.
+At a fixed point every `h_k` is determined by the `v_*` values, so fixed
+points and 2-valued models are still in one-to-one correspondence (trap
+spaces, i.e. complete/preferred interpretations, are not preserved). The
+auxiliary variables are named `h_k` rather than `aux_k` because fASP treats
+every variable whose name starts with `aux` as one of its own helper atoms.
+These networks are not part of the benchmark: `--mode skip` does not write
+them and removes any left over from an earlier run.

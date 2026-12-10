@@ -1,6 +1,6 @@
-# Specialized Project
+# Capstone Project
 
-Code, benchmarks and logs of the CO4029 Specialized Project *Efficient
+Code, benchmarks and logs of the CO4337 Capstone Project *Efficient
 enumeration of fixed points in Boolean networks*: fASP-c, fASP-s, H.E. and
 fASP-proj on the BBM, Selected, pseudo-random and ADF benchmark sets, on the
 original networks and on networks reduced by `bn_reduce.py`.

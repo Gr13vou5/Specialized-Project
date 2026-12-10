@@ -107,7 +107,7 @@ def answers_vs_fps(results: Path, out: Path, png: bool) -> dict:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description="Figures of the Phase 2 report besides the cactus plots, drawn from CSV tables.")
     ap.add_argument("--results", type=Path, default=Path(RESULTS_DIRNAME),
                     help="directory with the tables, also the output directory (default: results)")
     ap.add_argument("--reduction-csv", type=Path, default=Path("../reduction.csv"),

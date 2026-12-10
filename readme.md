@@ -1,6 +1,6 @@
-# Capstone Project
+# Specialized Project
 
-Code, benchmarks and logs of the CO4337 Capstone Project *Efficient
+Code, benchmarks and logs of the CO4029 Specialized Project *Efficient
 enumeration of fixed points in Boolean networks*: fASP-c, fASP-s, H.E. and
 fASP-proj on the BBM, Selected, pseudo-random and ADF benchmark sets, on the
 original networks and on networks reduced by `bn_reduce.py`.
@@ -46,12 +46,10 @@ original networks and on networks reduced by `bn_reduce.py`.
 │   ├── fps_and_cpu.py            logs -> fixed-point, CPU-time and answer tables
 │   ├── merge_pfvs_into_results.py      adds the PFVS columns
 │   ├── merge_reduced_into_results.py   adds the columns of the reduced networks
-│   ├── regen_dat.py              tables -> .dat files for gnuplot
 │   ├── regen_solved_csv.py       tables -> solved-instance tables
 │   ├── num_solved.py             solved-instance tables from the logs (without PFVS and reduced columns)
 │   ├── cactus_plots.py           tables -> cactus plots of the report
 │   ├── figures.py                tables -> reduction_size.pdf, answers_vs_fps.pdf
-│   ├── cactus_*_log.plt          gnuplot cactus plots (Phase 1)
 │   ├── fasp_instance_ids.txt
 │   ├── selected_instance_ids.txt
 │   └── results                   all tables and plots
@@ -181,7 +179,6 @@ export LOGS_DIR=../logs_rerun
 python3 fps_and_cpu.py
 python3 merge_pfvs_into_results.py
 python3 merge_reduced_into_results.py D2 K2 K4 K6
-python3 regen_dat.py
 python3 regen_solved_csv.py
 ```
 
@@ -190,7 +187,6 @@ python3 regen_solved_csv.py
 | `fps_and_cpu.py` | `fixed_points.csv` and `cpu.csv` (BBM), `fixed_points_fasp.csv` and `cpu_fasp.csv` (pseudo-random and Selected), `cpu_selected.csv`, `fixed_points_adf.csv` and `cpu_adf.csv` (ADF), `answers.csv` (answer sets of fASP-proj and fASP-s, and the projection set size and set-up time of fASP-proj) |
 | `merge_pfvs_into_results.py` | adds the PFVS column, from the Phase 1 tables `pfvs_<set>_results.csv` |
 | `merge_reduced_into_results.py` | adds the columns `<solver>_<variant>` of the reduced networks; their CPU times include the reduction time from `../reduction.csv` |
-| `regen_dat.py`, `cat` | `time_*_for_cactus.dat` |
 | `regen_solved_csv.py` | `solved_per_set.csv`, `solved_per_fps_range.csv`, `solved_per_vars_range.csv` |
 
 `fps_and_cpu.py` rewrites the tables without the PFVS and reduced columns, so
@@ -226,24 +222,3 @@ python3 figures.py
 | `cactus_adf.pdf` | ADF (204), original networks |
 | `reduction_size.pdf` | share of the non-source nodes that each reduction variant leaves, per set |
 | `answers_vs_fps.pdf` | answer sets enumerated by clingo against the number of fixed points, for fASP-proj and fASP-s |
-
-`--png` also writes PNG copies. Both scripts print the numbers behind their
-figures. `cactus_plots.py` ends with the number of solved instances, which
-should read:
-
-| Set | fASP-c | fASP-s | H.E. | fASP-proj |
-| --- | ---: | ---: | ---: | ---: |
-| BBM (230) | 186 | 213 | 214 | 227 |
-| Selected (13) | 6 | 7 | 6 | 11 |
-| Pseudo-random (400) | 15 | 15 | 15 | 0 |
-| ADF (204) | 196 | 196 | 185 | 169 |
-
-The gnuplot scripts draw the Phase 1 cactus plots (`.eps`) from the `.dat`
-files of Step 4:
-
-```sh
-gnuplot cactus_log.plt
-gnuplot cactus_random_log.plt
-gnuplot cactus_selected_log.plt
-gnuplot cactus_all_log.plt
-```

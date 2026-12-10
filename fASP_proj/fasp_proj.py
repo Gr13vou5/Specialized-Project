@@ -1,25 +1,3 @@
-"""Count fixed points with fASP's conj encoding and projective enumeration.
-
-The ASP program is exactly fASP-conj's (one stable model per fixed point,
-CP 2023 Prop. 5); only the enumeration changes.  clingo projects the stable
-models onto a feedback vertex set P of the network (greedy; the sources'
-self-loops do not count) and reports each distinct P-assignment once.
-
-Removing P and the sources leaves no cycle, so at a fixed point the value of
-any other node is a function of P and the sources: its function, with its
-inputs outside P and the sources replaced by theirs (BDDs, composed once).
-A P-assignment c then extends to one fixed point per source assignment s with
-f*_v(c, s) = c_v for every v in P.  The constraints are split into groups that
-share no source; each group is one BDD with P ordered above the sources (unless
-that BDD grows too big), so an answer costs one restriction and one count per
-group, cached by the P-values the group reads.
-
-With --list the fixed points themselves are printed, in fASP's format: for each
-answer, P as reported, every source assignment that satisfies the groups (the
-sources in no group take both values) and the other nodes from their own
-functions, inputs first.  Every fixed point is printed exactly once.
-"""
-
 import argparse
 import io
 import itertools
@@ -132,19 +110,18 @@ class Counter:
         self.bdd = bdd = BDD()
         bdd.declare(*sorted(P), *nw.sources, *rest)
         self.P, composed = P, {}
-        # listing: the other nodes from their own functions, inputs first
         self.evaluate = compile("".join(f"x[{v!r}] = {to_python(nw.fn[v])}\n" for v in rest), "<rest>", "exec")
-        for v in rest:  # inputs first: P, sources, or composed already
+        for v in rest:
             f = to_bdd(bdd, nw.fn[v])
             subst = {u: composed[u] for u in bdd.support(f) if u in composed}
             composed[v] = substitute(bdd, f, subst)
-        groups = []  # [sources, [(v, f*_v)]], constraints that share a source are in one group
+        groups = []
         for v in sorted(P):
             f = to_bdd(bdd, nw.fn[v])
             subst = {u: composed[u] for u in bdd.support(f) if u in composed}
             f = substitute(bdd, f, subst)
             s_in = bdd.support(f) & src
-            if not s_in:  # only P-values: holds in every reported answer
+            if not s_in:
                 continue
             merged = [g for g in groups if g[0] & s_in]
             for g in merged:
@@ -153,7 +130,7 @@ class Counter:
         self.free = sorted(src.difference(*(g[0] for g in groups)))  # sources no constraint reads
         self.groups = []
         for s_in, cons in groups:
-            g = bdd.true  # one BDD per group, P ordered above the sources, unless it grows too big
+            g = bdd.true
             for v, f in cons:
                 g &= bdd.apply("<=>", bdd.var(v), f)
                 if len(g) > GROUP_BDD_LIMIT:
@@ -237,7 +214,7 @@ def main():
     nw = Network(args.infile)
     P = nw.fvs()
     counter = Counter(nw, P)
-    shown = sorted(pnml_to_asp(v) for v in P) if args.list else counter.shown()  # listing needs all of P
+    shown = sorted(pnml_to_asp(v) for v in P) if args.list else counter.shown()
     prog = asp_program(nw, P, shown)
     print(f"# nodes = {len(nw.nodes)}, sources = {len(nw.sources)}, projected = {len(P)}, "
           f"setup = {time.perf_counter() - start:.2f}s")

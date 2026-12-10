@@ -1,31 +1,4 @@
 #!/usr/bin/env python3
-"""Cactus plots of the Phase 2 report, drawn from the CPU-time tables in results/.
-
-Run from logs_analysis/ after the tables have been written from the logs:
-
-    cd logs_analysis
-    export LOGS_DIR=../logs_rerun
-    python3 fps_and_cpu.py                              # logs -> results/cpu*.csv, fixed_points*.csv
-    python3 merge_reduced_into_results.py D2 K2 K4 K6   # reduced runs -> extra columns
-    python3 cactus_plots.py                             # tables -> cactus plots
-
-It reads results/cpu.csv (BBM), results/cpu_fasp.csv (pseudo-random + Selected) and
-results/cpu_adf.csv (ADF), and writes to results/:
-
-    cactus_bbm.pdf       BBM, original networks
-    cactus_selected.pdf  Selected models, original networks
-    cactus_random.pdf    pseudo-random networks, original networks (x-axis cut at 20 of 400)
-    cactus_all.pdf       BBM + pseudo-random + Selected, original networks
-    cactus_reduced.pdf   fASP-c, fASP-s, H.E. on the original and the D2/K2/K4/K6 networks
-                         (BBM + Selected; columns <solver>_<variant>, whose CPU times include
-                         the reduction time)
-    cactus_adf.pdf       ADF, original networks
-
-A run counts as solved when its CPU cell is a number. A plot whose table or columns are
-missing is skipped with a message. Needs matplotlib (on Ubuntu: sudo apt install
-python3-matplotlib).
-"""
-
 from __future__ import annotations
 
 import argparse

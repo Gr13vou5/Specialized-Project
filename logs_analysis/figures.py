@@ -1,29 +1,4 @@
 #!/usr/bin/env python3
-"""Figures of the Phase 2 report besides the cactus plots, drawn from CSV tables.
-
-Run from logs_analysis/ after the tables have been written from the logs:
-
-    cd logs_analysis
-    export LOGS_DIR=../logs_rerun
-    python3 fps_and_cpu.py                              # logs -> results/*.csv
-    python3 merge_reduced_into_results.py D2 K2 K4 K6   # reduced runs -> extra columns
-    python3 figures.py                                  # tables -> figures
-
-It writes to results/:
-
-    reduction_size.pdf   share of the non-source nodes that each reduction variant leaves, per
-                         set (BBM, Selected, pseudo-random), from ../reduction.csv (bn_reduce.py)
-    answers_vs_fps.pdf   answer sets enumerated by clingo against the number of fixed points,
-                         for fASP-proj (projected answers) and fASP-s (stable models), on the
-                         BBM and Selected models that each solves on the original network and
-                         that have at least one fixed point; from results/answers.csv,
-                         results/cpu.csv, results/cpu_fasp.csv and the fixed_points tables
-
-The number of fixed points of a network is the count that most finished runs report, over
-fASP-c, fASP-s, H.E. and fASP-proj on the original and the reduced networks (the counts agree
-except for H.E. on two BBM models, see the report). Needs matplotlib.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -132,7 +107,7 @@ def answers_vs_fps(results: Path, out: Path, png: bool) -> dict:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Figures of the Phase 2 report besides the cactus plots, drawn from CSV tables.")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--results", type=Path, default=Path(RESULTS_DIRNAME),
                     help="directory with the tables, also the output directory (default: results)")
     ap.add_argument("--reduction-csv", type=Path, default=Path("../reduction.csv"),

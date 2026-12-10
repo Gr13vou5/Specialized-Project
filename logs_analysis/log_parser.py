@@ -67,9 +67,13 @@ def memory_threshold(content: str) -> float:
 
 def killed_by_memory_limit(content: str) -> bool:
     """SIGKILL in a run_benchmarks.py run that the wall-clock watchdog did not cause: Docker's
-    memory limit. time -v reports only the largest process, so a solver made of several
-    processes (fASP's Python and its clingo child) can be killed below memory_threshold."""
-    return ("Command terminated by signal 9" in content
+    memory limit. It kills the whole run ("Command terminated by signal 9") or only the clingo
+    child of fASP ("died with <Signals.SIGKILL: 9>") or of fASP-proj ("clingo stopped with exit
+    code -9"). time -v reports only the largest process, so a solver made of several processes
+    can be killed below memory_threshold. (A kill at the CPU limit is recognised as a timeout
+    before this check.)"""
+    killed = ("Command terminated by signal 9", "died with <Signals.SIGKILL: 9>", "clingo stopped with exit code -9")
+    return (any(k in content for k in killed)
             and re.search(r"^# Limits: .*memory_kb=", content, flags=re.MULTILINE) is not None)
 
 
@@ -297,9 +301,6 @@ def parse_fasp_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solve
 
         res_all[id_] = d
 
-    if missing_random:
-        print(f"note: {missing_random} runs on pseudo-random networks have no log under {logs}; "
-              "they are recorded as OUT_OF_MEMORY", file=sys.stderr)
     return res_all
 
 
@@ -323,6 +324,47 @@ def parse_adf_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solver
             ),
         }
     return res_all
+
+
+answer_patterns = {
+    # printed by fASP -e source and by fasp_proj.py when they finish with at least one fixed point
+    "answers": re.compile(r"^# answer sets = (\d+)", flags=re.MULTILINE),
+    # printed by fasp_proj.py after its set-up, also when clingo fails afterwards
+    "projection": re.compile(
+        r"^# nodes = (\d+), sources = (\d+), projected = (\d+), setup = ([\d.]+)s", flags=re.MULTILINE
+    ),
+}
+
+ANSWER_COLUMNS = ("fASP_proj_nodes", "fASP_proj_sources", "fASP_proj_P", "fASP_proj_setup",
+                  "fASP_proj_answers", "fASP_src_answers")
+
+
+def parse_answer_counts(logs_dir: Optional[str] = None) -> dict[str, dict[str, str]]:
+    """Answer sets enumerated by clingo, from the original runs on BBM (keys 001 ...) and on the
+    pseudo-random and Selected networks: fASP-proj's network size, projection set |P|, set-up
+    time and number of projected answers, and fASP-s's number of stable models. A value is
+    empty when its line is not in the log (no log, a failed run, or no fixed point)."""
+    logs = logs_dir or LOGS_DIR
+
+    def read(pattern: str) -> str:
+        log_file = find_log(pattern)
+        if not log_file:
+            return ""
+        with open(log_file, "r", errors="replace") as f:
+            return f.read()
+
+    def grab(content: str, key: str) -> tuple[str, ...]:
+        m = answer_patterns[key].search(content)
+        return m.groups() if m else ("",) * answer_patterns[key].groups
+
+    out: dict[str, dict[str, str]] = {}
+    patterns = [(id_, f"{logs}/{{}}/bbm/*{id_}*.log") for id_ in BBM_INSTANCE_IDS]
+    patterns += [(id_, f"{logs}/{{}}/fasp/**/{id_}.bnet.log") for id_ in FASP_INSTANCE_IDS]
+    for id_, pattern in patterns:
+        proj = read(pattern.format("fasp_proj"))
+        values = grab(proj, "projection") + grab(proj, "answers") + grab(read(pattern.format("fasp_src")), "answers")
+        out[id_] = dict(zip(ANSWER_COLUMNS, values))
+    return out
 
 
 def count_vars_bnet(path: Path) -> int:

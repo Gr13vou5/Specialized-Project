@@ -94,6 +94,7 @@ The logs in `logs/` are those of the original SAC4BN runs (their `# Host:` and
 │   ├── regen_dat.py
 │   ├── regen_solved_csv.py
 │   ├── cactus_plots.py       cactus plots of the Phase 2 report, from results/cpu*.csv
+│   ├── figures.py            reduction_size.pdf and answers_vs_fps.pdf, from CSV tables
 │   ├── cactus_log.plt
 │   ├── cactus_random_log.plt
 │   ├── cactus_selected_log.plt
@@ -290,6 +291,12 @@ column per solver (fASP_conj, fASP_src, Hybrid_BMSA, fASP_proj):
 | Pseudo-random + Selected | `results/fixed_points_fasp.csv` | `results/cpu_fasp.csv` (Selected only: `results/cpu_selected.csv`) |
 | ADF | `results/fixed_points_adf.csv` | `results/cpu_adf.csv` |
 
+It also writes `results/answers.csv`, with one row per BBM, pseudo-random and
+Selected network: the number of answer sets that clingo enumerates for
+fASP-proj and fASP-s, and fASP-proj's network size, projection set size |P|
+and set-up time, as printed in their logs. A cell is empty when the log has no
+such line (no fixed point, or the run did not finish).
+
 Step 2: Merge PFVS Results
 ```sh
 python3 merge_pfvs_into_results.py
@@ -356,6 +363,24 @@ A run counts as solved when its CPU-time cell is a number. `--png` also writes
 PNG files, and a plot whose table or columns are missing is skipped with a
 message. At the end, the script prints the number of solved instances per
 solver in each plot.
+
+The other two figures of the report are drawn by `figures.py`, also from CSV
+tables only:
+
+```sh
+python3 figures.py
+```
+
+| File | Content |
+| --- | --- |
+| `reduction_size.pdf` | share of the non-source nodes that each reduction variant (C, L, S, D2, K2, K4, K6) leaves, per set, from `../reduction.csv` (written by `bn_reduce.py`) |
+| `answers_vs_fps.pdf` | answer sets enumerated by clingo against the number of fixed points, for fASP-proj and fASP-s, on the BBM and Selected models that each solves and that have at least one fixed point, from `results/answers.csv`, `results/cpu*.csv` and `results/fixed_points*.csv` |
+
+The number of fixed points of a network is the count that most finished runs
+report, on the original and the reduced networks. The script also prints the
+numbers behind both figures (non-source nodes left per set and variant; for
+each solver, the models on which the answers equal or are fewer than the
+fixed points).
 
 The gnuplot scripts draw the Phase 1 plots from the `.dat` files of Step 6:
 

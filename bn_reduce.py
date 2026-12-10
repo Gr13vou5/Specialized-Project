@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
 """
-Fixed-point-preserving reductions of Boolean networks (.bnet), following
-Saadatpour, Albert & Reluga (2013), "A reduction method for Boolean network
-models proven to conserve attractors", with SOURCE NODES LEFT FREE (as in
-fixed-point enumeration with fASP / H.E.).
-
 Variants. Each applies only its own rules, repeated until nothing changes;
 D2 is the union of C, L and S, and the K variants use none of them:
   C   constants: eliminate nodes whose function is constant and propagate the
@@ -20,12 +15,6 @@ D2 is the union of C, L and S, and the K variants use none of them:
       (in-degree 0) and leaves (out-degree 0) always pass, and so does a
       single-input node with at most k readers.
 
-All variants preserve fixed points one-to-one (Veliz-Cuba 2011: eliminating a
-node without a self-loop by substitution keeps the fixed points), so any of
-them is a valid pre-processing step for fixed-point enumeration. C, L, S and D2
-never make the total formula size grow; a K step copies the node's function
-into each of its readers, so formulas can grow.
-
 Dependencies are computed semantically: read-once formulas exactly from
 syntax, other formulas with <= MAX_TT variables by truth table, the rest
 (flagged) syntactically.
@@ -37,9 +26,6 @@ writes one statistics row per model to reduction.csv (rows of the same set
 and model are replaced when rerun) and the reduced networks of the variants
 in --variants (default: all) to benchmarks/reduced/<variant>/<set>/.
 
-time_<variant> is the CPU time in seconds to obtain that variant's network:
-reading the .bnet, reducing, and writing the reduced file when it is written
-(interpreter start-up excluded), to be added to the solving time of the tools.
 """
 import sys, re, os, csv, argparse, time
 from pathlib import Path

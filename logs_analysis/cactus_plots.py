@@ -131,7 +131,7 @@ def original_plot(table, instances, name, out_dir, png, xmax=None, ymin=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description="Cactus plots of the Phase 2 report, drawn from the CPU-time tables in results/.")
     ap.add_argument("--results", type=Path, default=Path(RESULTS_DIRNAME),
                     help="directory with the tables, also the output directory (default: results)")
     ap.add_argument("--png", action="store_true", help="also write .png files")

@@ -1,26 +1,11 @@
-"""Tables of fixed points and CPU times of all solvers, read from the logs in LOGS_DIR
-(default ../logs) and written to results/:
-
-    fixed_points.csv, cpu.csv            BBM (230)
-    fixed_points_fasp.csv, cpu_fasp.csv  pseudo-random + Selected (413)
-    cpu_selected.csv                     Selected (13)
-    fixed_points_adf.csv, cpu_adf.csv    ADF (benchmarks/ADF/ICCMA2019/bnet minus exclude.txt)
-
-One row per instance, one column per solver. A fixed-point cell is the count, with * when
-the run finished, and empty when no count was found. A CPU cell is the CPU time in seconds
-of a finished run, or why the run did not finish (TIMEOUT, OUT_OF_MEMORY, OVERFLOW, ERROR,
-NOT_RUN = no log yet). A pseudo-random run without a log is recorded as OUT_OF_MEMORY (see
-MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY in log_parser.py). merge_pfvs_into_results.py and
-merge_reduced_into_results.py add columns to these tables, and cactus_plots.py draws the
-cactus plots from them.
-"""
 from __future__ import annotations
 
 import csv
 
 from common import (ADF_DIR, ADF_INSTANCE_IDS, BBM_INSTANCE_IDS, FASP_INSTANCE_IDS,
                     RESULTS_DIRNAME, SELECTED_INSTANCE_IDS, Solver, format_time)
-from log_parser import Result, parse_adf_instances, parse_bbm_instances, parse_fasp_instances
+from log_parser import (ANSWER_COLUMNS, Result, parse_adf_instances, parse_answer_counts,
+                        parse_bbm_instances, parse_fasp_instances)
 
 
 def write_fixed_points(name: str, ids, res_all: dict[str, dict[Solver, Result]]) -> None:
@@ -79,6 +64,17 @@ res_all = parse_fasp_instances()
 write_fixed_points("fixed_points_fasp.csv", sorted(FASP_INSTANCE_IDS), res_all)
 write_cpu("cpu_fasp.csv", sorted(FASP_INSTANCE_IDS), res_all)
 write_cpu("cpu_selected.csv", sorted(SELECTED_INSTANCE_IDS), res_all)
+
+# answer sets of fASP-proj and fASP-s
+answers = parse_answer_counts()
+with open(f"{RESULTS_DIRNAME}/answers.csv", "w") as f:
+    writer = csv.DictWriter(f, ["Instance", "Set"] + list(ANSWER_COLUMNS))
+    writer.writeheader()
+    for id_ in BBM_INSTANCE_IDS:
+        writer.writerow({"Instance": id_, "Set": "BBM", **answers[id_]})
+    for id_ in sorted(FASP_INSTANCE_IDS):
+        writer.writerow({"Instance": id_, "Set": "Selected" if id_ in SELECTED_INSTANCE_IDS else "Random",
+                         **answers[id_]})
 
 # ADF
 if ADF_INSTANCE_IDS:

@@ -2,39 +2,13 @@
 """Run fASP-c, fASP-s, H.E. and fASP-proj on the benchmark sets and write the logs
 that logs_analysis/ reads.
 
-The protocol follows the original SAC4BN runs whose logs are in logs/:
-
-* every solver runs in its Docker image (build/docker/fasp -> "fasp",
-  build/docker/proposed -> "bsaf", fASP_proj -> "fasp-proj") under GNU time
-  (`time -v`);
-* CPU time is limited per process to --time-limit seconds, like `ulimit -t`
-  (default 1800 = 30 minutes), and memory to --memory (no swap);
-* fASP-c / fASP-s run `fASP FILE -c -m 0 [-e source]`, H.E. runs
-  `/app/solve-bmsa.sh HEAP 1g h3 FILE` (on the biodivine SBML files for BBM,
-  as in the original runs, and on SBML copies of reduced BBM networks written by
-  bnet_to_sbml.py);
-* fASP-proj runs `fasp_proj.py FILE` (counting, projected onto a feedback
-  vertex set).
-
-Every log starts with the machine, date and limits it was produced with.
-Finished logs are never rerun, so an interrupted run continues where it
-stopped (use --force to redo).
-
-Usage, from the repository root in Linux or WSL with Docker running:
+Usage:
 
     python3 run_benchmarks.py                     # all tools on BBM, Selected, Random
     python3 run_benchmarks.py --sets selected --limit 2      # quick smoke test
     python3 run_benchmarks.py --sets adf          # the 204 ICCMA 2019 ADF networks
     python3 run_benchmarks.py --reduced B D2      # networks reduced by bn_reduce.py
                                                   # (for H.E. on BBM: bnet_to_sbml.py first)
-
-The ADF set is run on the original networks only; the instances listed in
-benchmarks/ADF/ICCMA2019/exclude.txt (written by ADF/adf_to_bnet.py) are left out.
-PFVS is not run by this script (see readme.md for running it by hand).
-
-Logs are written to logs_rerun/ (the original logs/ stay untouched), or to
-logs_reduced/<variant>/ for reduced networks, in the same layout. See
-readme.md for analysing them.
 """
 
 from __future__ import annotations

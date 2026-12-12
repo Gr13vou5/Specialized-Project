@@ -15,7 +15,7 @@ from fASP import pnml_to_asp
 from fASP.bnet import read_bnet
 from fASP.naive import write_naive_asp
 
-GROUP_BDD_LIMIT = 200_000  # nodes; above this a group's constraints are restricted one by one
+GROUP_BDD_LIMIT = 200_000
 
 
 def to_bdd(bdd, e):

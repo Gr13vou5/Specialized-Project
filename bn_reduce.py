@@ -15,17 +15,6 @@ D2 is the union of C, L and S, and the K variants use none of them:
       (in-degree 0) and leaves (out-degree 0) always pass, and so does a
       single-input node with at most k readers.
 
-Dependencies are computed semantically: read-once formulas exactly from
-syntax, other formulas with <= MAX_TT variables by truth table, the rest
-(flagged) syntactically.
-
-Usage (from the repository root):
-    python3 bn_reduce.py reduction.csv benchmarks/fASP/dataset/BBM/*.bnet --set BBM
-
-writes one statistics row per model to reduction.csv (rows of the same set
-and model are replaced when rerun) and the reduced networks of the variants
-in --variants (default: all) to benchmarks/reduced/<variant>/<set>/.
-
 """
 import sys, re, os, csv, argparse, time
 from pathlib import Path

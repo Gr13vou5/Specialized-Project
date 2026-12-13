@@ -19,7 +19,6 @@ GROUP_BDD_LIMIT = 200_000
 
 
 def to_bdd(bdd, e):
-    """BDD of a pyeda expression in NNF."""
     if isinstance(e, Constant):
         return bdd.true if e.is_one() else bdd.false
     if isinstance(e, Complement):
@@ -35,7 +34,6 @@ def to_bdd(bdd, e):
 
 
 def to_python(e):
-    """Python expression of a pyeda expression in NNF, reading the node values from x."""
     if isinstance(e, Constant):
         return "True" if e.is_one() else "False"
     if isinstance(e, Complement):
@@ -48,10 +46,6 @@ def to_python(e):
 
 
 def substitute(bdd, f, subst):
-    """f with each variable x of subst replaced by subst[x] (whose own support has none of them).
-
-    Shannon expansion instead of dd's vector compose, which fails an assertion in dd 0.5.7.
-    """
     for x, g in subst.items():
         f = bdd.ite(g, bdd.let({x: True}, f), bdd.let({x: False}, f))
     return f
@@ -102,8 +96,6 @@ class Network:
 
 
 class Counter:
-    """Fixed points of the network per P-assignment."""
-
     def __init__(self, nw, P):
         src = set(nw.sources)
         rest = list(nx.topological_sort(nw.graph.subgraph(set(nw.nodes) - P - src)))

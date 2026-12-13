@@ -1,3 +1,12 @@
+"""Count fixed points with fASP's conj encoding and projective enumeration.
+
+The ASP program is exactly fASP-conj's (one stable model per fixed point,
+CP 2023 Prop. 5); only the enumeration changes.  clingo projects the stable
+models onto a feedback vertex set P of the network (greedy; the sources'
+self-loops do not count) and reports each distinct P-assignment once.
+
+"""
+
 import argparse
 import io
 import itertools
@@ -19,6 +28,7 @@ GROUP_BDD_LIMIT = 200_000
 
 
 def to_bdd(bdd, e):
+    """BDD of a pyeda expression in NNF."""
     if isinstance(e, Constant):
         return bdd.true if e.is_one() else bdd.false
     if isinstance(e, Complement):
@@ -34,6 +44,7 @@ def to_bdd(bdd, e):
 
 
 def to_python(e):
+    """Python expression of a pyeda expression in NNF, reading the node values from x."""
     if isinstance(e, Constant):
         return "True" if e.is_one() else "False"
     if isinstance(e, Complement):
@@ -173,7 +184,6 @@ class Counter:
         yield from self._combine(parts, 0, point)
 
     def _combine(self, parts, i, x):
-        """Every way to extend x with one assignment of each of parts[i:], then the other nodes."""
         if i < len(parts):
             for a in parts[i]():
                 yield from self._combine(parts, i + 1, {**x, **a})
@@ -243,7 +253,7 @@ def main():
             elif line.startswith("Answer:"):
                 expect_model = True
         rc = proc.wait()
-    if not stopped and rc not in (10, 20, 30):  # SAT / UNSAT / all models enumerated
+    if not stopped and rc not in (20, 30):
         sys.exit(f"clingo stopped with exit code {rc} after {answers} answers (time limit?)")
     print(f"# answer sets = {answers}")
     print(f"# time = {time.perf_counter() - start:.2f}s")

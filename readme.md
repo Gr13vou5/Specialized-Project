@@ -197,11 +197,11 @@ only when the run finished. Otherwise the CPU-time cell holds:
 | Label | Meaning |
 | --- | --- |
 | `TIMEOUT` | CPU time limit reached |
-| `OUT_OF_MEMORY` | killed by the memory limit, or Java `OutOfMemoryError`; also every pseudo-random run that has no log |
+| `OUT_OF_MEMORY` | suspected memory-related failure: a process of the run was killed by SIGKILL before the CPU limit (attributed to Docker's memory limit), or Java `OutOfMemoryError` |
 | `OVERFLOW` | H.E. only: the count overflowed and is only a lower bound |
 | `ERROR` | any other failure |
 | `REFUSED` | PFVS only: positive feedback vertex set larger than 30 |
-| `NOT_RUN` | no log for this run |
+| `NOT_RUN` | no complete log for this run: it was never started, or it was stopped before it ended |
 
 ### 5. Draw the figures
 

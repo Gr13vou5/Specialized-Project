@@ -8,8 +8,7 @@ from enum import Enum, unique
 from typing import Optional
 from pathlib import Path
 
-from common import (ADF_INSTANCE_IDS, BBM_INSTANCE_IDS, FASP_INSTANCE_IDS, LOGS_DIR,
-                    PSEUDO_RANDOM_INSTANCE_IDS, Solver)
+from common import ADF_INSTANCE_IDS, BBM_INSTANCE_IDS, FASP_INSTANCE_IDS, LOGS_DIR, Solver
 
 TIMEOUT_SEC = 1800
 TIMEOUT_SEC_MARGIN = 3
@@ -60,21 +59,25 @@ def time_limit(content: str) -> int:
     return int(m.group(1)) if m else TIMEOUT_SEC
 
 
-def memory_threshold(content: str) -> float:
-    m = re.search(r"^# Limits: .*memory_kb=(\d+)", content, flags=re.MULTILINE)
-    return 0.75 * int(m.group(1)) if m else MEMORY_THRESHOLD
+KILLED_BY_SIGKILL = (
+    "Command terminated by signal 9",      # the whole run (time -v)
+    "died with <Signals.SIGKILL: 9>",      # the clingo child of fASP
+    "clingo stopped with exit code -9",    # the clingo child of fASP-proj
+)
+# a job of H.E.'s solve.sh (the encoder or the solver), reported by bash
+KILLED_JOB = re.compile(r": line \d+: +\d+ Killed\b")
 
 
 def killed_by_memory_limit(content: str) -> bool:
-    """SIGKILL in a run_benchmarks.py run that the wall-clock watchdog did not cause: Docker's
-    memory limit. It kills the whole run ("Command terminated by signal 9") or only the clingo
-    child of fASP ("died with <Signals.SIGKILL: 9>") or of fASP-proj ("clingo stopped with exit
-    code -9"). time -v reports only the largest process, so a solver made of several processes
-    can be killed below memory_threshold. (A kill at the CPU limit is recognised as a timeout
-    before this check.)"""
-    killed = ("Command terminated by signal 9", "died with <Signals.SIGKILL: 9>", "clingo stopped with exit code -9")
-    return (any(k in content for k in killed)
-            and re.search(r"^# Limits: .*memory_kb=", content, flags=re.MULTILINE) is not None)
+    """A process of a run_benchmarks.py run was killed by SIGKILL. Inside the container, SIGKILL
+    comes from the CPU limit (--ulimit cpu with soft = hard limit), from the wall-clock watchdog
+    or from Docker's memory limit. The first two are recognised before this check (the CPU time
+    reaches the limit, or the log has the watchdog's marker), so a kill seen here is attributed
+    to the memory limit. This is an inference: Docker's OOMKilled flag is not recorded. The peak
+    memory of time -v is not used, as it covers only the largest process (fASP and clingo are
+    two), and a high peak alone does not show that a run was killed."""
+    killed = any(k in content for k in KILLED_BY_SIGKILL) or KILLED_JOB.search(content) is not None
+    return killed and re.search(r"^# Limits: .*memory_kb=", content, flags=re.MULTILINE) is not None
 
 
 def parse_log_default(log_file: str, p: re.Pattern[str]) -> Result:
@@ -89,15 +92,14 @@ def parse_log_default(log_file: str, p: re.Pattern[str]) -> Result:
         return Result(abort_type=AbortType.UNKNOWN_ERROR)  # no time -v report
 
     fixed_points_m = p.search(content_raw)
-    cpu, mem = parse_time_command_output(content_raw)
+    cpu, _ = parse_time_command_output(content_raw)
     limit = time_limit(content_raw)
     if fixed_points_m and cpu <= limit:
         res.num_fixed_points = int(fixed_points_m.group(1))
         res.cpu = cpu
     elif cpu > limit - TIMEOUT_SEC_MARGIN:
         res.abort_type = AbortType.TIMEOUT
-    elif (mem > memory_threshold(content_raw) or "OutOfMemoryError" in content_raw
-          or killed_by_memory_limit(content_raw)):
+    elif "OutOfMemoryError" in content_raw or killed_by_memory_limit(content_raw):
         res.abort_type = AbortType.OUT_OF_MEMORY
     else:
         res.abort_type = AbortType.UNKNOWN_ERROR
@@ -258,19 +260,13 @@ def parse_bbm_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solver
     return res_all
 
 
-# A run on a pseudo-random network that has no log is recorded as OUT_OF_MEMORY rather than
-# NOT_RUN: these runs fail (in Phase 1, every tool solved only the same 15 of the 400 networks),
-# and their logs are added later. Set to False to see them as NOT_RUN again.
-MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY = True
-_PSEUDO_RANDOM = set(PSEUDO_RANDOM_INSTANCE_IDS)
-
-
 def parse_fasp_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solver, Result]]:
     """Results of the four solvers on the pseudo-random and Selected networks (default: LOGS_DIR).
-    A pseudo-random run without a log is OUT_OF_MEMORY (see MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY)."""
+    A run without a log is NOT_RUN. In Phase 2, only part of the pseudo-random runs were repeated:
+    the other networks were left unsolved by every tool in Phase 1, mostly by timeouts, and a
+    missing log says nothing about how a run would fail."""
     logs = logs_dir or LOGS_DIR
     res_all: dict[str, dict[Solver, Result]] = dict()
-    missing_random = 0
     for id_ in FASP_INSTANCE_IDS:
         print(id_)
         d: dict[Solver, Result] = dict()
@@ -292,12 +288,6 @@ def parse_fasp_instances(logs_dir: Optional[str] = None) -> dict[str, dict[Solve
         d[Solver.FASP_PROJ] = parse_or_not_run(
             f"{logs}/fasp_proj/fasp/**/{id_}.bnet.log", parse_log_default, fixed_points_patterns["fasp"]
         )
-
-        if MISSING_RANDOM_LOG_IS_OUT_OF_MEMORY and id_ in _PSEUDO_RANDOM:
-            for solver, res in d.items():
-                if res.abort_type == AbortType.NOT_RUN:
-                    d[solver] = Result(abort_type=AbortType.OUT_OF_MEMORY)
-                    missing_random += 1
 
         res_all[id_] = d
 

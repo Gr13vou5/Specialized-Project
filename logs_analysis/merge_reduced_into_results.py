@@ -1,17 +1,6 @@
-"""Add the results of reduced networks (run_benchmarks.py --reduced) to the tables in results/ as
+"""Add the results of reduced networks to the tables in results/ as
 extra columns <solver>_<variant>, e.g. fASP_src_D2 next to fASP_src.
 
-* A column is added for each solver that has logs under ../logs_reduced/<variant>/.
-* A CPU time includes the reduction time of the network (reduction.csv, column
-  time_<variant>); a run whose total passes the 1800 s limit counts as a timeout.
-* A run without a log yet is NOT_RUN (on a pseudo-random network: OUT_OF_MEMORY, see
-  log_parser.py): run the script again when more logs come in, it replaces its earlier
-  columns and leaves the others (PFVS included) as they are.
-
-fps_and_cpu.py rewrites the tables without these columns: after it (and
-merge_pfvs_into_results.py), run this script again.
-
-usage: python3 merge_reduced_into_results.py D2 [E M ...]
 """
 from __future__ import annotations
 
@@ -28,13 +17,12 @@ from log_parser import (TIMEOUT_SEC, AbortType, Result, parse_bbm_instances,
 
 RESULTS_DIR = Path(RESULTS_DIRNAME)
 SOLVER_DIRS = {Solver.FASP_CONJ: "fasp_conj", Solver.FASP_SRC: "fasp_src", Solver.HYBRID_BMSA: "hybrid_bmsa"}
-# table: (BBM or fASP instances, CPU times or fixed points)
 TABLES = {
     "cpu.csv": ("bbm", True),
     "fixed_points.csv": ("bbm", False),
     "cpu_fasp.csv": ("fasp", True),
     "fixed_points_fasp.csv": ("fasp", False),
-    "cpu_selected.csv": ("fasp", True),  # regen_solved_csv.py reads it with the columns of cpu.csv
+    "cpu_selected.csv": ("fasp", True),
 }
 
 

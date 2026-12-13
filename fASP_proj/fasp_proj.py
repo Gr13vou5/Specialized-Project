@@ -203,7 +203,7 @@ def asp_program(nw, P, shown):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description="Projected fixed-point enumeration for Boolean networks.")
     ap.add_argument("infile", help="BoolNet (.bnet) file")
     ap.add_argument("-t", "--time", type=int, default=0, help="clingo time limit in seconds (0: none)")
     ap.add_argument("--clingo", default="clingo", help="clingo executable")
@@ -254,7 +254,7 @@ def main():
                 expect_model = True
         rc = proc.wait()
     if not stopped and rc not in (20, 30):
-        sys.exit(f"clingo stopped with exit code {rc} after {answers} answers (time limit?)")
+        sys.exit(f"clingo did not complete enumeration (exit code {rc})")
     print(f"# answer sets = {answers}")
     print(f"# time = {time.perf_counter() - start:.2f}s")
     if args.list:
